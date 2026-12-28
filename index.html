@@ -385,7 +385,7 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <div class="hero">
 <div>
 <h2>مراجعة اليوم</h2>
-<div class="cnt" aria-live="polite" aria-atomic="true"><span class="big" id="hTotal">0</span><span id="hTotalTxt">بطاقة جاهزة</span></div>
+<div class="cnt" aria-live="polite" aria-atomic="true"><span class="big" id="hTotal">0</span><span id="hTotalTxt">كلمة عملتها اليوم</span></div>
 <p class="mut" id="hSplit"></p>
 <button class="btn main go" id="hStart">ابدأ مراجعة اليوم<svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
 <p class="small mut" id="hMeta"></p>
@@ -394,7 +394,6 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <div class="row">
 <div><label for="hTopic">الموضوع</label><select id="hTopic"></select></div>
 <div><label for="hLevel">المستوى</label><select id="hLevel"></select></div>
-<div><label for="hNew">كلمات جديدة باليوم</label><select id="hNew"><option>5</option><option>10</option><option>15</option><option>20</option></select></div>
 </div>
 </details>
 </div>
@@ -424,7 +423,7 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <details class="help">
 <summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 .8-1 1.5M12 17h.01"/></svg>كيف بستخدم التطبيق؟</summary>
 <ul>
-<li>بلّش بمراجعة اليوم. من الإعدادات فيك تختار الموضوع والمستوى وعدد الكلمات الجديدة.</li>
+<li>بلّش بمراجعة اليوم: الكلمات بتضل تيجي قد ما بدك، والتطبيق بيعدّلك كم كلمة عملت. بس تخلص اضغط «خلّصت». من الإعدادات فيك تختار الموضوع والمستوى.</li>
 <li>بدّك كلمات جديدة؟ اكتب موضوع بخانة البحث هون. بتلاقي المجلدات والبطاقات والإملاء بقسم «كلماتي».</li>
 <li>من «اختبار» فيك تختبر حالك أو تراجع مهارات الآيلتس الأربع.</li>
 <li>من «احكي» درّب نطقك أو جرّب الجزء التاني والتالت من المحادثة. للتسجيل، اسمح للتطبيق يستخدم المايك.</li>
@@ -4817,22 +4816,25 @@ const I=[0,1,2,4,8,16,32,64];
 const dayTxt=n=>n<=0?'اليوم':n==1?'بكرا':n==2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يوم`;
 const next=(id,r)=>{const s=S.p[id]||{b:0};if(r==0)return 0;if(r==1){const b=Math.max(1,s.b);return Math.max(1,Math.round(I[b]/2))}return I[Math.min(7,s.b+1)]};
 const newToday=()=>S.newDay.d==today()?S.newDay:{d:today(),n:0,x:0};
+/* words done today on the cards: w[id] = 1 right the first time, 0 not; days keeps each day's total */
+const dayRec=()=>{if(!isRecord(S.day)||S.day.d!=today()||!isRecord(S.day.w))S.day={d:today(),w:{},n:0};return S.day};
+const doneOn=d=>d==today()?Object.keys(dayRec().w).length:isRecord(S.days)&&+S.days[d]||0;
 const dueList=t=>inTopic(t).filter(w=>S.p[w.id]&&S.p[w.id].due<=today()).sort((a,b)=>S.p[a.id].due-S.p[b.id].due);
-const newList=t=>{const nd=newToday();const left=Math.max(0,+S.newPerDay+nd.x-nd.n);return pool(t).filter(w=>!S.p[w.id]).slice(0,left)};
+const newList=(t,skip)=>pool(t).filter(w=>!S.p[w.id]&&!(skip&&skip.has(w.id))).slice(0,10);
 const streak=()=>{let d=today(),n=0;if(!S.log[d])d--;while(S.log[d]){n++;d--}return n};
 
 /* ---------- home ---------- */
 function home(){
  if(!T.some(t=>t.k==S.topic)&&S.topic!='all')S.topic='all';
- $('hTopic').innerHTML=topicOpts(S.topic);$('hNew').value=S.newPerDay;$('hLevel').innerHTML=lvOpts(S.level);
+ $('hTopic').innerHTML=topicOpts(S.topic);$('hLevel').innerHTML=lvOpts(S.level);
  const P=S.placement,tp=T.find(t=>t.k==S.topic);
  const due=dueList(S.topic).length,nw=newList(S.topic).length;
- $('hTotal').textContent=due+nw;
- $('hTotalTxt').textContent=due+nw>1&&due+nw<=10?'بطاقات جاهزة':'بطاقة جاهزة';
- $('hSplit').textContent=(due+nw?`${due} للمراجعة و${nw} جديدة`:'خلصت مراجعة اليوم، ارجع بكرا أو جرّب اختبار.')+(tp?' · موضوع '+tp.ar:'');
+ const did=doneOn(today()),yd=doneOn(today()-1);
+ $('hTotal').textContent=did;$('hTotalTxt').textContent=kal(did)+' عملتها اليوم';
+ $('hSplit').textContent=(due+nw?[due?`${due} للمراجعة`:'',nw?'كلمات جديدة قد ما بدك':''].filter(Boolean).join(' · '):'خلصت كل الكلمات هون، ارجع بكرا أو غيّر الموضوع.')+(tp?' · موضوع '+tp.ar:'');
  $('hStart').disabled=!(due+nw);
  const st=streak();
- $('hMeta').innerHTML=[st>1?`${st} أيام دراسة ورا بعض`:'',P?`مستواك بالكلمات: <b dir="ltr">${P.passed?LVS[P.passed]:'أقل من B2'}</b>`:''].filter(Boolean).join(' · ');
+ $('hMeta').innerHTML=[yd?`مبارح: ${yd} ${kal(yd)}`:'',st>1?`${st} أيام دراسة ورا بعض`:'',P?`مستواك بالكلمات: <b dir="ltr">${P.passed?LVS[P.passed]:'أقل من B2'}</b>`:''].filter(Boolean).join(' · ');
  const ST=['لسا ما بلّشت فيها','بدأت','تتحسّن','محفوظة'];
  const tally=P=>{const c=[0,0,0,0];P.forEach(w=>c[lvl(w)]++);return c};
  const A=pool('all'),c=tally(A),N=A.length||1;let a=0;
@@ -4857,7 +4859,6 @@ function home(){
 }
 $('hSheetBox').ontoggle=()=>{if(S.sheetOpen!=$('hSheetBox').open){S.sheetOpen=$('hSheetBox').open;save()}};
 $('hTopic').onchange=e=>{S.topic=e.target.value;save();home()};
-$('hNew').onchange=e=>{S.newPerDay=+e.target.value;save();home()};
 $('hLevel').onchange=e=>{S.level=e.target.value;save();home()};
 $('hSheet').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.topic=S.topic==b.dataset.t?'all':b.dataset.t;save();home()};
 $('hStart').onclick=()=>{startSession();location.hash='cards';cards()};
@@ -5040,7 +5041,7 @@ $('fRes').onclick=e=>{
  if(r){S.topic=r.dataset.frev;save();startSession();location.hash='cards';cards()}
  if(s){wT=s.dataset.fsee;wN=150;$('wSearch').value='';location.hash='words'}};
 /* ---------- flashcards ---------- */
-let Q=[],qi=0,total=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false;
+let Q=[],qi=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false,endless=true,ended=false;
 /* ---------- word families ---------- */
 const FAM=`
 achieve|achievement|achievable|-
@@ -5694,7 +5695,12 @@ $('dTopic').onchange=()=>{S.dTopic=$('dTopic').value;save();dNew(false)};
 $('dLevel').onchange=()=>{S.dLevel=$('dLevel').value;save();dNew(false)};
 $('dAcc').onchange=()=>{S.dAcc=$('dAcc').value;save()};
 
-function startSession(){Q=dueList(S.topic).map(w=>w.id).concat(shuffle(newList(S.topic).map(w=>w.id)));qi=0;total=Q.length;cPick=null;cFor=''}
+function startSession(){Q=dueList(S.topic).map(w=>w.id);qi=0;cPick=null;cFor='';endless=true;ended=false;refill()}
+function refill(){if(endless&&Q.length-qi<8)Q=Q.concat(shuffle(newList(S.topic,new Set(Q)).map(w=>w.id)))}
+function cardsDone(box){
+ const W=Object.values(dayRec().w),n=W.length,ok=W.filter(Boolean).length,more=ended||!endless&&(dueList(S.topic).length||newList(S.topic).length);
+ box.innerHTML=`<div class="done"><h2>${n?'أحسنت!':'ما في بطاقات هلّق'}</h2>${n?`<p>عملت اليوم</p><div class="score">${n}</div><p>${kal(n)}</p><p class="mut">${ok} صح من أول مرة · ${n-ok} بدها مراجعة · ${dayRec().n} جديدة</p>`:''}${more?'':`<p class="mut">خلصت كل الكلمات هون. ارجع بكرا أو غيّر الموضوع من الرئيسية.</p>`}<div class="row" style="justify-content:center;margin-top:16px">${more?'<button class="btn main" id="cMore">كمّل</button>':''}<a class="btn" href="#quiz" style="text-decoration:none;display:inline-flex;align-items:center">اختبر نفسك</a><a class="btn" href="#home" style="text-decoration:none;display:inline-flex;align-items:center">الرئيسية</a></div></div>`;
+ if($('cMore'))$('cMore').onclick=()=>{startSession();cards()}}
 function cardOpts(w){
  const key=rev?x=>x.w:x=>x.a,A=all(),same=A.filter(x=>x.t==w.t&&x.id!=w.id),oth=A.filter(x=>x.t!=w.t);
  const ord=shuffle(same.filter(x=>x.p==w.p)).concat(shuffle(same.filter(x=>x.p!=w.p)),shuffle(oth.filter(x=>x.p==w.p)),shuffle(oth.filter(x=>x.p!=w.p)));
@@ -5702,11 +5708,7 @@ function cardOpts(w){
  return shuffle(o)}
 function cards(){
  const box=$('fc');
- if(qi>=Q.length){
-  const more=pool(S.topic).some(w=>!S.p[w.id]);
-  box.innerHTML=`<div class="done"><h2>${total?'أحسنت! خلصت مراجعة اليوم':'ما في بطاقات هلّق'}</h2><p class="mut">${total?`راجعت ${total} بطاقة. البطاقات رح ترجع بمواعيدها.`:'ابدأ مراجعة من الرئيسية أو زيد كلمات جديدة.'}</p><div class="row" style="justify-content:center;margin-top:16px">${more?'<button class="btn y" id="cMore">زيد 10 كلمات جديدة</button>':''}<a class="btn main" href="#quiz" style="text-decoration:none;display:inline-flex;align-items:center">اختبر نفسك</a><a class="btn" href="#home" style="text-decoration:none;display:inline-flex;align-items:center">الرئيسية</a></div></div>`;
-  if(more)$('cMore').onclick=()=>{const nd=newToday();nd.x+=10;S.newDay=nd;save();startSession();cards()};
-  return}
+ refill();if(ended||qi>=Q.length)return cardsDone(box);
  const w=byId(Q[qi]);if(!w){qi++;return cards()}
  if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cNew=!S.p[w.id];if(!rev)sayBoth(w.w);else quiet()}
  const isNew=cNew,t=T.find(x=>x.k==w.t),ans=rev?w.w:w.a,ok=cPick!=null&&cOpts[cPick]==ans;
@@ -5715,22 +5717,23 @@ function cards(){
  const ex=w.e?`<div class="ex" lang="en" dir="ltr">${exHTML(w.e)} ${spkBtn(exPlain(w.e))}</div>`:'';
  const opts=cOpts.map((o,i)=>`<button class="opt${cPick==null?'':o==ans?' right':i==cPick?' wrong':''}" data-o="${i}"${cPick==null?'':' disabled'}><span class="bb">${'ABCD'[i]}</span><span${rev?' lang="en" dir="ltr"':''}>${esc(o)}</span></button>`).join('');
  const said=cPick==null?`<p class="mut small" style="margin:4px 0 0">${rev?'شو الكلمة بالإنجليزي؟ اختار الجواب':'شو معناها؟ اختار الجواب'}</p>`:`${rev?en:''}${ex}<p class="vd ${ok?'good':'bad'}" role="status">${ok?'صح، أحسنت!':`${cPick<0?'الجواب':'غلط، الجواب الصح'}: <bdi>${esc(ans)}</bdi>`}</p>${famLine(w)}`;
- box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${qi+1} من ${Q.length} · ${esc(t?t.ar:'')}${isNew?' · <b>كلمة جديدة</b>':''}</span><button class="chip" id="cDir">${rev?'العربي أولاً':'الإنجليزي أولاً'}</button></div>
- <div class="bar"><i style="width:${Math.round(qi/Math.max(1,Q.length)*100)}%"></i></div>
+ box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${endless?`اليوم: <b>${doneOn(today())} ${kal(doneOn(today()))}</b>`:`${qi+1} من ${Q.length}`} · ${esc(t?t.ar:'')}${isNew?' · <b>كلمة جديدة</b>':''}</span><span class="row" style="gap:8px"><button class="chip" id="cDir">${rev?'العربي أولاً':'الإنجليزي أولاً'}</button><button class="chip" id="cEnd">خلّصت</button></span></div>
+ ${endless?'<div style="height:14px"></div>':`<div class="bar"><i style="width:${Math.round(qi/Math.max(1,Q.length)*100)}%"></i></div>`}
  <div class="card cq">${rev?ar:en}${said}</div>
  <div class="opts fco">${opts}</div>
  ${cPick==null?'<button class="cidk" id="cIdk">ما بعرفها، ورّيني الجواب</button><p class="hint">لوحة المفاتيح: 1 / 2 / 3 / 4 للاختيار</p>':'<div class="nxt"><button class="btn main" id="cNext">التالي</button></div>'}`;
  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));
  if($('cIdk'))$('cIdk').onclick=()=>pickOpt(-1);
- $('cDir').disabled=cPick!=null;$('cDir').onclick=()=>{rev=!rev;cFor='';cards()};
+ $('cDir').disabled=cPick!=null;$('cDir').onclick=()=>{rev=!rev;cFor='';cards()};$('cEnd').onclick=()=>{ended=true;quiet();cards();scrollTo(0,0)};
  const nx=$('cNext');if(nx){nx.onclick=()=>{qi++;cPick=null;cards()};nx.focus({preventScroll:true})}
 }
 function pickOpt(i){if(cPick!=null||qi>=Q.length||i>=cOpts.length)return;const w=byId(Q[qi]);if(!w)return;cPick=i;const ok=i>=0&&cOpts[i]==(rev?w.w:w.a);quiet();chime(ok);if(rev)utT=setTimeout(()=>sayBoth(w.w),650);grade(w.id,ok);cards()}
 function grade(id,ok){
  const td=today();let s=S.p[id];
- if(!s){s=S.p[id]={b:0,due:td};const nd=newToday();nd.n++;S.newDay=nd}
+ const D=dayRec();if(!s){s=S.p[id]={b:0,due:td};D.n++;const nd=newToday();nd.n++;S.newDay=nd}
+ if(!(id in D.w))D.w[id]=ok?1:0;if(!isRecord(S.days))S.days={};S.days[td]=Object.keys(D.w).length;
  const d=next(id,ok?2:0);
- if(ok)s.b=Math.min(7,s.b+1);else{s.b=0;Q.push(id);missAdd(id,1)}
+ if(ok)s.b=Math.min(7,s.b+1);else{s.b=0;Q.splice(Math.min(Q.length,qi+7),0,id);missAdd(id,1)}
  s.due=td+d;S.log[td]=(S.log[td]||0)+1;save();
 }
 document.addEventListener('keydown',e=>{if(location.hash!='#cards'||e.repeat||e.key.length!=1||e.target.matches('input,textarea,select')||qi>=Q.length)return;
@@ -5794,7 +5797,7 @@ function words(){
 }
 $('wSearch').oninput=()=>{wN=150;words()};$('wLevel').innerHTML=lvOpts('all');$('wLevel').onchange=()=>{wN=150;words()};
 $('wChips').onclick=e=>{const r=e.target.closest('[data-r]');if(r){wR=r.dataset.r;wN=150;words();return}const b=e.target.closest('[data-t]');if(b){wT=b.dataset.t;wR='all';wN=150;words()}};
-$('wList').onclick=e=>{if(e.target.closest('#wMore')){wN+=150;words();return}if(e.target.closest('#wRev')){Q=shuffle(inTopic(wT).map(w=>w.id)).slice(0,30);qi=0;total=Q.length;cPick=null;cFor='';location.hash='cards';return}const u=e.target.closest('[data-unhard]');if(u){delete MISS()[u.dataset.unhard];save();toast('انشالت من «كلماتي الصعبة»');words();return}const b=e.target.closest('[data-del]');if(!b)return;S.custom=S.custom.filter(w=>w.id!=b.dataset.del);delete S.p[b.dataset.del];save();words();toast('انحذفت')};
+$('wList').onclick=e=>{if(e.target.closest('#wMore')){wN+=150;words();return}if(e.target.closest('#wRev')){Q=shuffle(inTopic(wT).map(w=>w.id)).slice(0,30);qi=0;endless=false;ended=false;cPick=null;cFor='';location.hash='cards';return}const u=e.target.closest('[data-unhard]');if(u){delete MISS()[u.dataset.unhard];save();toast('انشالت من «كلماتي الصعبة»');words();return}const b=e.target.closest('[data-del]');if(!b)return;S.custom=S.custom.filter(w=>w.id!=b.dataset.del);delete S.p[b.dataset.del];save();words();toast('انحذفت')};
 $('wAdd').onsubmit=e=>{e.preventDefault();const w=$('aW').value.trim(),a=$('aA').value.trim();let ex=$('aE').value.trim();if(!w||!a)return;
  if(all().some(x=>x.w.toLowerCase()==w.toLowerCase())){toast('الكلمة موجودة أصلاً');return}
  ex=ex.replace(/\|/g,'');S.custom.push({id:'c'+Date.now(),w,p:'',a,e:ex,t:'mine'});save();e.target.reset();wT='mine';words();toast('انضافت لكلماتك')};
@@ -6190,7 +6193,7 @@ function route(event){
  V.forEach(x=>$('v-'+x).hidden=x!=v);
  updateNav(v);
  if(v=='home')home();
- if(v=='cards'){if(qi>=Q.length)startSession();cards()}
+ if(v=='cards'){if(ended||qi>=Q.length)startSession();cards()}
  if(v=='quiz')quizSetup(),quiz();
  if(v=='words')words();
  if(v=='dict')dictSetup();
