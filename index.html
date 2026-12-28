@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IELTS كلماتي</title>
 <meta name="claude:search" content="An Arabic-language IELTS study app with about 3,700 IELTS words (B1 to C2) in 35 topics, including the most common words, 560 British and American slang words and a favourites folder, each with its Arabic meaning, an example sentence and British or American pronunciation. Learners search for a topic to see its words or fetch new ones from Claude or free online dictionaries, review with multiple-choice flashcards and spaced repetition, take a placement test and quizzes, sit four full mock IELTS exams, and check their pronunciation by speaking. Teal and coral design; like Anki.">
@@ -4771,10 +4772,14 @@ const capUse=n=>{try{return window.claude&&window.claude.use?Promise.resolve(win
 const accLang=a=>a=='us'?'en-US':'en-GB';
 const FEMV=/zira|hazel|susan|libby|sonia|maisie|jenny|aria|ava\b|emma|michelle|ana\b|ashley|cora|elizabeth|jane|nancy|sara|amber|monica|samantha|karen|moira|tessa|kate|serena|stephanie|martha|fiona|victoria|allison|catherine|natasha|clara|linda|eva\b|female|abbi|hollie|olivia|sienna|bella|emily|heera/i,MALV=/david|mark|guy|davis|andrew|brian|christopher|eric|roger|steffan|george|ryan|thomas|oliver|alfie|elliot|ethan|noah|daniel|alex\b|fred|tom\b|aaron|arthur|male|james|richard|william|tony|jason|ralph|liam|evan/i;
 const vSex=v=>FEMV.test(v.name)?'f':MALV.test(v.name)?'m':'';
-const pickVoice=a=>{try{const want=a=='us'?'m':'f',lg=accLang(a).toLowerCase(),EN=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)),L=v=>String(v.lang).replace('_','-').toLowerCase(),best=A=>A.find(v=>/natural|online|google/i.test(v.name))||A[0];
- return best(EN.filter(v=>L(v)==lg&&vSex(v)==want))||(a=='gb'?best(EN.filter(v=>L(v)==lg))||best(EN.filter(v=>vSex(v)==want)):best(EN.filter(v=>vSex(v)==want)))||best(EN.filter(v=>L(v)==lg&&!vSex(v)))||null}catch(e){return null}};
+const ODDV=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|ralph|junior|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const pickVoice=a=>{try{const want=a=='us'?'m':'f',lg=accLang(a).toLowerCase(),EN=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!ODDV.test(v.name)),L=v=>String(v.lang).replace('_','-').toLowerCase(),best=A=>A.find(v=>/natural|online|google/i.test(v.name))||A[0];
+ return best(EN.filter(v=>L(v)==lg&&vSex(v)==want))||best(EN.filter(v=>L(v)==lg))||best(EN.filter(v=>vSex(v)==want))||null}catch(e){return null}};
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
-const synth=(t,a,sl)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=accLang(a);const v=pickVoice(a);if(v)u.voice=v;u.rate=sl?.6:.9;speechSynthesis.speak(u)}catch(e){}};
+let UT=[],utT=0;
+const hush=()=>{clearTimeout(utT);try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();return true}}catch(e){}return false};
+const synthAll=list=>{const wait=hush(),go=()=>{try{UT=list.map(([t,a,sl])=>{const u=new SpeechSynthesisUtterance(t);u.lang=accLang(a);const v=pickVoice(a);if(v)u.voice=v;u.rate=sl?.6:.9;return u});speechSynthesis.resume();UT.forEach(u=>speechSynthesis.speak(u))}catch(e){}};if(wait)utT=setTimeout(go,90);else go()};
+const synth=(t,a,sl)=>synthAll([[t,a,sl]]);
 /* a browser voice with the exact accent wins; otherwise the Claude voice in that accent; otherwise the browser default */
 /* British accent: a British voice on this device if there is one, else Google's online British voice (needs internet), else the Claude voice set to British English */
 const hasGB=()=>{try{return speechSynthesis.getVoices().some(v=>String(v.lang).replace('_','-').toLowerCase()=='en-gb')}catch(e){return false}};
@@ -4782,9 +4787,19 @@ let GA=null;
 const ttsChunks=t=>{const out=[];let cur='';for(const p of String(t).split(/(?<=[.;:?!,])\s+/)){if(cur&&(cur+' '+p).length>180){out.push(cur);cur=p}else cur=(cur+' '+p).trim()}if(cur)out.push(cur);return out.map(x=>x.slice(0,190))};
 const gbOnline=(t,sl)=>new Promise((ok,no)=>{const P=ttsChunks(t);let first=true;const one=i=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB'+(sl?'&ttsspeed=0.4':'')+'&q='+encodeURIComponent(P[i]));GA=a;let done=false;const fail=()=>{if(!done){done=true;if(first){first=false;no()}}};a.onerror=fail;a.onended=()=>{if(GA===a&&i+1<P.length)one(i+1)};setTimeout(()=>{if(a.readyState<2)fail()},6000);a.play().then(()=>{done=true;if(first){first=false;ok()}},fail)}catch(e){if(first){first=false;no(e)}}};if(!P.length)return ok();one(0)});
 const viaTTS=(t,a,sl)=>{if(!TTS)return synth(t,a,sl);Promise.resolve().then(()=>TTS.speak(t,{language:accLang(a),voice:a=='us'?'rounded':'airy',rate:sl?.7:.9})).catch(e=>{if(!e||e.code!='busy')synth(t,a,sl)})};
-const speak=(t,a,sl)=>{a=a||S.acc||'gb';try{speechSynthesis.cancel()}catch(e){}if(GA){try{GA.pause()}catch(e){}GA=null}
+let sayN=0;
+const quiet=()=>{sayN++;const h=hush();if(GA){try{GA.pause()}catch(e){}GA=null}return h};
+const speak=(t,a,sl)=>{a=a||S.acc||'gb';const cut=quiet();
  if(a=='gb'&&!hasGB())return gbOnline(t,sl).catch(()=>{if(GA){try{GA.pause()}catch(e){}GA=null}viaTTS(t,a,sl)});
- if(pickVoice(a)||!TTS)return synth(t,a,sl);viaTTS(t,a,sl)};
+ if(pickVoice(a)||!TTS){if(cut)utT=setTimeout(()=>synth(t,a,sl),90);else synth(t,a,sl);return}viaTTS(t,a,sl)};
+/* a card's word: British, then American */
+const sayBoth=t=>{const cut=quiet(),n=sayN,both=()=>synthAll([[t,'gb'],[t,'us']]);
+ if(hasGB()){if(cut)utT=setTimeout(both,90);else both();return}
+ gbOnline(t).then(()=>new Promise(r=>{const g=GA;if(!g||g.ended)return r();g.addEventListener('ended',r,{once:true});setTimeout(r,4000)})).then(()=>{if(n==sayN)synth(t,'us')},()=>{if(n==sayN)both()})};
+/* right / wrong sounds */
+let AC=null;
+const audioMode=m=>{try{if(navigator.audioSession)navigator.audioSession.type=m}catch(e){}};
+const chime=ok=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const play=()=>{const t0=AC.currentTime+.02;(ok?[[660,0,.14],[990,.12,.28]]:[[220,0,.18],[165,.16,.32]]).forEach(([f,d,len])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+d;o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.22:.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len+.02)})};if(AC.state=='running')play();else AC.resume().then(play,()=>{})}catch(e){}};
 const spkBtn=w=>`<button class="spk" data-say="${esc(w)}" aria-label="استمع للنطق">${SPK}</button>`;
 const sayBtns=w=>`<span class="say2">${['gb','us'].map(a=>`<button class="spk sa" data-say="${esc(w)}" data-acc="${a}" aria-label="${a=='gb'?'النطق البريطاني':'النطق الأمريكي'}" title="${a=='gb'?'نطق بريطاني':'نطق أمريكي'}">${SPK}<b>${a=='gb'?'UK':'US'}</b></button>`).join('')}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();if(b.dataset.acc&&S.acc!=b.dataset.acc){S.acc=b.dataset.acc;save()}speak(b.dataset.say,b.dataset.acc)}},true);
@@ -5686,7 +5701,7 @@ function cards(){
   if(more)$('cMore').onclick=()=>{const nd=newToday();nd.x+=10;S.newDay=nd;save();startSession();cards()};
   return}
  const w=byId(Q[qi]);if(!w){qi++;return cards()}
- if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cNew=!S.p[w.id]}
+ if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cNew=!S.p[w.id];if(!rev)sayBoth(w.w);else quiet()}
  const isNew=cNew,t=T.find(x=>x.k==w.t),ans=rev?w.w:w.a,ok=cPick!=null&&cOpts[cPick]==ans;
  const en=`<div class="word" lang="en" dir="ltr">${esc(w.w)}</div><div>${sayBtns(w.w)} ${favBtn(w)}</div><div class="pos">${POS[w.p]||esc(w.p||'')}${lvTag(w)}</div>`;
  const ar=`<div class="ar">${esc(w.a)}</div>`;
@@ -5703,7 +5718,7 @@ function cards(){
  $('cDir').disabled=cPick!=null;$('cDir').onclick=()=>{rev=!rev;cFor='';cards()};
  const nx=$('cNext');if(nx){nx.onclick=()=>{qi++;cPick=null;cards()};nx.focus({preventScroll:true})}
 }
-function pickOpt(i){if(cPick!=null||qi>=Q.length||i>=cOpts.length)return;const w=byId(Q[qi]);if(!w)return;cPick=i;grade(w.id,i>=0&&cOpts[i]==(rev?w.w:w.a));cards()}
+function pickOpt(i){if(cPick!=null||qi>=Q.length||i>=cOpts.length)return;const w=byId(Q[qi]);if(!w)return;cPick=i;const ok=i>=0&&cOpts[i]==(rev?w.w:w.a);quiet();chime(ok);if(rev)utT=setTimeout(()=>sayBoth(w.w),650);grade(w.id,ok);cards()}
 function grade(id,ok){
  const td=today();let s=S.p[id];
  if(!s){s=S.p[id]={b:0,due:td};const nd=newToday();nd.n++;S.newDay=nd}
@@ -6159,6 +6174,7 @@ function route(event){
  if(v=='exam'&&!EX)v='exams';
  if(v!='speak'&&SP.st=='listening')stopDic();
  if(v!='exam'){if(REC)stopDic();if(PLAY!==null)stopAudio()}
+ audioMode(v=='cards'?'playback':'auto');if(v!='cards'&&event)quiet();
  if(v!='talk')tLeave();
  if(v=='exams')exams();
  if(v=='exam')exRender();
