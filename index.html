@@ -152,30 +152,15 @@ textarea{width:100%;min-height:90px;direction:ltr}
 .spk.sa{width:auto;min-width:44px;padding:0 12px 0 10px;border-radius:22px;display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink)}
 .spk.sa svg{width:18px;height:18px}
 .spk.sa b{font-weight:700;letter-spacing:.02em}
-.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.rate button{min-height:62px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;line-height:1.2}
-.rate button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
-.rate .r0{border-color:var(--red);color:var(--red)}
-.rate .r2{background:var(--pri);color:var(--onp);border-color:var(--pri)}
-.rate .r2 small{color:inherit;opacity:.75}
 .hint{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
 .card.cq{min-height:200px;cursor:default}
 .fco{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
 .opt:disabled{cursor:default}.opt:disabled:not(.right):not(.wrong){opacity:.55}
 .cidk{all:unset;cursor:pointer;display:block;margin:12px auto 0;padding:0 12px;min-height:44px;line-height:44px;color:var(--mut);text-decoration:underline;text-underline-offset:4px;font-size:15px}
 .cidk:focus-visible{outline:3px solid var(--pen);border-radius:8px}
-dialog.pop{border:0;border-radius:26px;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog.pop::backdrop{background:rgba(8,30,35,.55)}
-.pop.inl{border:1.5px solid var(--line);border-radius:24px;overflow:hidden;margin-top:16px;background:var(--card)}
-.pop .ptop{padding:16px 22px;font-size:20px;font-weight:700;text-align:center}
-.pop .ptop.good{background:color-mix(in srgb,var(--ok) 15%,var(--card));color:var(--ok)}
-.pop .ptop.bad{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
-.pop .pin{padding:18px 22px 20px;text-align:center;display:grid;gap:6px;justify-items:center}
-.pop .word{font-size:clamp(28px,6vw,40px)}
-.pop .ar{font-size:clamp(20px,4vw,26px)}
-.pop .ex{font-size:17px;background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:8px}
-.pop .rate{width:100%;margin-top:6px}
-.rate .rec{box-shadow:0 0 0 3px var(--card),0 0 0 6px color-mix(in srgb,var(--pen) 75%,transparent)}
+.card .vd{margin:0;font-weight:700}.vd.good{color:var(--ok)}.vd.bad{color:var(--red)}
+.card.cq .ex{background:var(--soft);border-radius:14px;padding:12px 16px}
+.nxt{position:sticky;bottom:16px;z-index:5;margin-top:16px}.nxt .btn{width:100%;min-height:54px;font-size:18px}
 .done{text-align:center;padding:30px 0}
 /* quiz */
 .q{max-width:760px;margin:0 auto}
@@ -366,7 +351,7 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
  .exhead{display:grid;grid-template-columns:auto 1fr;column-gap:8px}
  .exhead>div:first-of-type{font-size:13px}.exhead>.row{grid-column:1/-1;justify-content:space-between}
  .find{margin-bottom:12px;gap:6px;padding-inline-start:12px}.find input{font-size:16px}
- .fco{grid-template-columns:minmax(0,1fr)}dialog.pop{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92%}
+ .fco{grid-template-columns:minmax(0,1fr)}.nxt{bottom:calc(80px + env(safe-area-inset-bottom))}
  .trow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.stat{grid-column:1/-1;gap:14px;flex-wrap:wrap}
  .it{grid-template-columns:minmax(0,1fr) auto}.it .m{grid-column:1/-1;grid-row:2}.it .e{grid-column:1/-1}
  .card{min-height:300px}.panel,.prompt{padding:16px}table{font-size:13px}th,td{padding:6px 4px}
@@ -5033,7 +5018,7 @@ $('fRes').onclick=e=>{
  if(r){S.topic=r.dataset.frev;save();startSession();location.hash='cards'}
  if(s){wT=s.dataset.fsee;wN=150;$('wSearch').value='';location.hash='words'}};
 /* ---------- flashcards ---------- */
-let Q=[],qi=0,total=0,rev=false,cPick=null,cOpts=[],cFor='',cNoPop=false;
+let Q=[],qi=0,total=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false;
 /* ---------- word families ---------- */
 const FAM=`
 achieve|achievement|achievable|-
@@ -5701,38 +5686,33 @@ function cards(){
   if(more)$('cMore').onclick=()=>{const nd=newToday();nd.x+=10;S.newDay=nd;save();startSession();cards()};
   return}
  const w=byId(Q[qi]);if(!w){qi++;return cards()}
- if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cNoPop=false}
- const isNew=!S.p[w.id],t=T.find(x=>x.k==w.t),ans=rev?w.w:w.a,ok=cPick!=null&&cOpts[cPick]==ans;
+ if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cNew=!S.p[w.id]}
+ const isNew=cNew,t=T.find(x=>x.k==w.t),ans=rev?w.w:w.a,ok=cPick!=null&&cOpts[cPick]==ans;
  const en=`<div class="word" lang="en" dir="ltr">${esc(w.w)}</div><div>${sayBtns(w.w)} ${favBtn(w)}</div><div class="pos">${POS[w.p]||esc(w.p||'')}${lvTag(w)}</div>`;
  const ar=`<div class="ar">${esc(w.a)}</div>`;
  const ex=w.e?`<div class="ex" lang="en" dir="ltr">${exHTML(w.e)} ${spkBtn(exPlain(w.e))}</div>`:'';
  const opts=cOpts.map((o,i)=>`<button class="opt${cPick==null?'':o==ans?' right':i==cPick?' wrong':''}" data-o="${i}"${cPick==null?'':' disabled'}><span class="bb">${'ABCD'[i]}</span><span${rev?' lang="en" dir="ltr"':''}>${esc(o)}</span></button>`).join('');
- const rec=ok?2:0;
+ const said=cPick==null?`<p class="mut small" style="margin:4px 0 0">${rev?'شو الكلمة بالإنجليزي؟ اختار الجواب':'شو معناها؟ اختار الجواب'}</p>`:`${rev?en:''}${ex}<p class="vd ${ok?'good':'bad'}" role="status">${ok?'صح، أحسنت!':`${cPick<0?'الجواب':'غلط، الجواب الصح'}: <bdi>${esc(ans)}</bdi>`}</p>${famLine(w)}`;
  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${qi+1} من ${Q.length} · ${esc(t?t.ar:'')}${isNew?' · <b>كلمة جديدة</b>':''}</span><button class="chip" id="cDir">${rev?'العربي أولاً':'الإنجليزي أولاً'}</button></div>
  <div class="bar"><i style="width:${Math.round(qi/Math.max(1,Q.length)*100)}%"></i></div>
- <div class="card cq">${rev?ar:en}<p class="mut small" style="margin:4px 0 0">${rev?'شو الكلمة بالإنجليزي؟ اختار الجواب':'شو معناها؟ اختار الجواب'}</p></div>
+ <div class="card cq">${rev?ar:en}${said}</div>
  <div class="opts fco">${opts}</div>
- ${cPick==null?'<button class="cidk" id="cIdk">ما بعرفها، ورّيني الجواب</button><p class="hint">لوحة المفاتيح: 1 / 2 / 3 / 4 للاختيار</p>':''}
- ${cPick==null?'':`${cNoPop?'<div class="pop inl">':'<dialog class="pop" id="cPop" aria-labelledby="cPopT">'}<div class="ptop ${ok?'good':'bad'}" id="cPopT">${ok?'صح، أحسنت!':cPick<0?'هاد هو الجواب':'غلط، الجواب الصح هو:'}</div><div class="pin">${en}${ar}${ex}${famLine(w)}<p class="small mut" style="margin:10px 0 0">قدّيش كانت سهلة عليك؟</p><div class="rate">${[['r0','ما عرفتها'],['r1','صعبة'],['r2','عرفتها']].map(([c,l],r)=>`<button class="${c}${r==rec?' rec':''}" data-r="${r}">${l}<small>${dayTxt(next(w.id,r))}</small></button>`).join('')}</div><p class="hint" style="margin:0">لوحة المفاتيح: 1 / 2 / 3</p></div>${cNoPop?'</div>':'</dialog>'}`}`;
+ ${cPick==null?'<button class="cidk" id="cIdk">ما بعرفها، ورّيني الجواب</button><p class="hint">لوحة المفاتيح: 1 / 2 / 3 / 4 للاختيار</p>':'<div class="nxt"><button class="btn main" id="cNext">التالي</button></div>'}`;
  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));
  if($('cIdk'))$('cIdk').onclick=()=>pickOpt(-1);
- $('cDir').onclick=()=>{rev=!rev;cFor='';cards()};
- const d=$('cPop');
- box.querySelectorAll('.pop [data-r]').forEach(b=>b.onclick=()=>rate(w.id,+b.dataset.r));
- if(d){const k=cFor;d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('close',()=>{if(cFor==k&&cPick!=null&&d.isConnected){cNoPop=true;cards()}});try{d.showModal()}catch(e){cNoPop=true;return cards()}const f=d.querySelector('.rec');if(f)f.focus()}
+ $('cDir').disabled=cPick!=null;$('cDir').onclick=()=>{rev=!rev;cFor='';cards()};
+ const nx=$('cNext');if(nx){nx.onclick=()=>{qi++;cPick=null;cards()};nx.focus({preventScroll:true})}
 }
-let cMiss=null;
-function pickOpt(i){if(cPick!=null||qi>=Q.length||i>=cOpts.length)return;cPick=i;const w=byId(Q[qi]);if(w&&(i<0||cOpts[i]!=(rev?w.w:w.a))){cMiss=w.id;missAdd(w.id,1);save()}cards()}
-function rate(id,r){
+function pickOpt(i){if(cPick!=null||qi>=Q.length||i>=cOpts.length)return;const w=byId(Q[qi]);if(!w)return;cPick=i;grade(w.id,i>=0&&cOpts[i]==(rev?w.w:w.a));cards()}
+function grade(id,ok){
  const td=today();let s=S.p[id];
  if(!s){s=S.p[id]={b:0,due:td};const nd=newToday();nd.n++;S.newDay=nd}
- const d=next(id,r);
- if(r==0){s.b=0;Q.push(id)}else if(r==1){s.b=Math.max(1,s.b)}else{s.b=Math.min(7,s.b+1)}
- s.due=td+d;if(r==0&&cMiss!==id)missAdd(id,1);cMiss=null;S.log[td]=(S.log[td]||0)+1;save();qi++;cPick=null;cards();
+ const d=next(id,ok?2:0);
+ if(ok)s.b=Math.min(7,s.b+1);else{s.b=0;Q.push(id);missAdd(id,1)}
+ s.due=td+d;S.log[td]=(S.log[td]||0)+1;save();
 }
 document.addEventListener('keydown',e=>{if(location.hash!='#cards'||e.repeat||e.key.length!=1||e.target.matches('input,textarea,select')||qi>=Q.length)return;
- if(cPick==null){if('1234'.includes(e.key)){e.preventDefault();pickOpt(+e.key-1)}}
- else if('123'.includes(e.key)){e.preventDefault();rate(Q[qi],+e.key-1)}});
+ if(cPick==null&&'1234'.includes(e.key)){e.preventDefault();pickOpt(+e.key-1)}});
 
 /* ---------- quiz ---------- */
 let QZ=null;
