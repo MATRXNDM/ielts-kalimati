@@ -111,6 +111,8 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 .fw .e{grid-column:1/-1;font-size:14px;color:var(--mut);direction:ltr;text-align:left}
 .gen{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:16px}
 .gen p{margin:0 0 10px}
+.pick{margin-top:18px}.pick .row>div{flex:1 1 9em}.pick select,.wpick select{width:100%}.pick .chips{margin:6px 0 0}#hSugT{margin:12px 0 0}
+.wpick>div{flex:1 1 8em;max-width:20em}#wGen .gen{margin:0 0 16px}
 @media(max-width:600px){.fw{grid-template-columns:minmax(0,1fr) auto}.fw .m{grid-column:1/-1;grid-row:2}.find .btn{padding-inline:14px}}
 .sheet{border:1.5px solid var(--line);border-radius:20px;padding:2px 20px;background:var(--card)}
 .sheet>summary{font-weight:700;font-size:17px}
@@ -392,13 +394,14 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <p class="mut" id="hSplit"></p>
 <button class="btn main go" id="hStart">ابدأ مراجعة اليوم<svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
 <p class="small mut" id="hMeta"></p>
-<details class="set">
-<summary>إعدادات المراجعة</summary>
+<div class="pick">
 <div class="row">
-<div><label for="hTopic">الموضوع</label><select id="hTopic"></select></div>
 <div><label for="hLevel">المستوى</label><select id="hLevel"></select></div>
+<div><label for="hTopic">الموضوع</label><select id="hTopic"></select></div>
 </div>
-</details>
+<p class="small mut" id="hSugT">مقترحات إلك</p>
+<div class="chips" id="hSug" role="group" aria-labelledby="hSugT"></div>
+</div>
 </div>
 <div class="prog"><div class="ring" id="hRing"></div><div class="key" id="hKey"></div></div>
 </div>
@@ -410,9 +413,10 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <form class="find" id="fForm" role="search">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <label for="fQ" class="vh">دوّر على كلمات حسب الموضوع</label>
-<input id="fQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="موضوع، متل الصحة">
+<input id="fQ" type="search" list="tIdeas" autocomplete="off" enterkeyhint="search" placeholder="اكتب أي موضوع بدك كلماته">
 <button class="btn main" type="submit">ابحث</button>
 </form>
+<datalist id="tIdeas"></datalist>
 <div id="fRes" aria-live="polite"></div>
 <div class="utilities">
 <details class="more">
@@ -426,8 +430,8 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <details class="help">
 <summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 .8-1 1.5M12 17h.01"/></svg>كيف بستخدم التطبيق؟</summary>
 <ul>
-<li>بلّش بمراجعة اليوم: الكلمات بتضل تيجي قد ما بدك، والتطبيق بيعدّلك كم كلمة عملت. بس تخلص اضغط «خلّصت». من الإعدادات فيك تختار الموضوع والمستوى.</li>
-<li>بدّك كلمات جديدة؟ اكتب موضوع بخانة البحث هون. بتلاقي المجلدات والبطاقات والإملاء بقسم «كلماتي».</li>
+<li>بلّش بمراجعة اليوم: الكلمات بتضل تيجي قد ما بدك، والتطبيق بيعدّلك كم كلمة عملت. بس تخلص اضغط «خلّصت». فوق الزر فيك تختار المستوى والموضوع، أو تضغط على مقترح.</li>
+<li>بدّك كلمات جديدة؟ اكتب أي موضوع بخانة البحث هون أو ببنك الكلمات. بتلاقي المجلدات والبطاقات والإملاء بقسم «كلماتي».</li>
 <li>من «اختبار» فيك تختبر حالك أو تراجع مهارات الآيلتس الأربع.</li>
 <li>من «احكي» درّب نطقك أو جرّب الجزء التاني والتالت من المحادثة. للتسجيل، اسمح للتطبيق يستخدم المايك.</li>
 <li>من «امتحانات» حدّد مستواك أو جرّب نموذج آيلتس.</li>
@@ -463,8 +467,15 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <section id="v-words" hidden>
 <h2>بنك الكلمات</h2>
 <p class="mut" id="wCount"></p>
-<div class="row"><div style="flex:1 1 260px"><label for="wSearch">بحث بالإنجليزي أو العربي</label><input id="wSearch" type="search" style="width:100%" placeholder="مثلاً: pollution أو تلوّث"></div><div><label for="wLevel">المستوى</label><select id="wLevel"></select></div></div>
+<form class="find" id="wForm" role="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="wSearch" class="vh">ابحث عن كلمة أو أي موضوع</label>
+<input id="wSearch" type="search" list="tIdeas" autocomplete="off" enterkeyhint="search" placeholder="كلمة أو أي موضوع بدك إياه">
+<button class="btn main" type="submit">ابحث</button>
+</form>
+<div class="row wpick"><div><label for="wTopic">الموضوع</label><select id="wTopic"></select></div><div><label for="wLevel">المستوى</label><select id="wLevel"></select></div></div>
 <div class="chips" id="wChips"></div>
+<div id="wGen" aria-live="polite"></div>
 <div class="list" id="wList"></div>
 <details id="wAddBox">
 <summary>أضف كلمة من عندك</summary>
@@ -4812,7 +4823,17 @@ addEventListener('click',()=>{if(!isIOS()||UT.length)return;try{const u=new Spee
 const spkBtn=w=>`<button class="spk" data-say="${esc(w)}" aria-label="استمع للنطق">${SPK}</button>`;
 const sayBtns=w=>`<span class="say2">${['gb','us'].map(a=>`<button class="spk sa" data-say="${esc(w)}" data-acc="${a}" aria-label="${a=='gb'?'النطق البريطاني':'النطق الأمريكي'}" title="${a=='gb'?'نطق بريطاني':'نطق أمريكي'}">${SPK}<b>${a=='gb'?'UK':'US'}</b></button>`).join('')}</span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();if(b.dataset.acc&&S.acc!=b.dataset.acc){S.acc=b.dataset.acc;save()}speak(b.dataset.say,b.dataset.acc)}},true);
-const topicOpts=sel=>`<option value="all">كل المواضيع</option>`+T.filter(t=>(t.k!='mine'||S.custom.some(w=>w.t=='mine'))&&(t.k!='fav'||FAV().length)&&(t.k!='hard'||hardN())).map(t=>`<option value="${t.k}"${t.k==sel?' selected':''}>${esc(t.ar)}</option>`).join('');
+const SPC=['core','hard','fav','slang','mine'];
+const topicOpts=(sel,L)=>{const ok=T.filter(t=>t.k==sel||((t.k!='mine'||S.custom.some(w=>w.t=='mine'))&&(t.k!='fav'||FAV().length)&&(t.k!='hard'||hardN())&&(!L||pool(t.k,L).length))),
+  opt=t=>`<option value="${t.k}"${t.k==sel?' selected':''}>${esc(t.ar)}${L?` (${pool(t.k,L).length})`:''}</option>`,own=t=>S.utopics.some(u=>u.k==t.k),
+  grp=(n,A)=>A.length?`<optgroup label="${n}">${A.map(opt).join('')}</optgroup>`:'';
+ return`<option value="all">كل المواضيع</option>`+grp('مجموعات',ok.filter(t=>SPC.includes(t.k)))+grp('مواضيع ضفتها',ok.filter(own))+grp('مواضيع الآيلتس',ok.filter(t=>!SPC.includes(t.k)&&!own(t)))};
+/* suggested topics for the chosen level: your weak words, what you started and did not finish, then common IELTS topics */
+const sugTopics=()=>{const left=k=>pool(k).filter(w=>!S.p[w.id]).length,A=[];
+ if(pool('hard').length)A.push('hard');
+ const half=T.filter(t=>!SPC.includes(t.k)).map(t=>({k:t.k,n:pool(t.k).filter(w=>S.p[w.id]).length})).filter(x=>x.n&&left(x.k)).sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.k);
+ A.push(...half,...S.utopics.slice(-1).map(u=>u.k),...['core','edu','env','health','tech','work','soc','speak','awl'].filter(k=>left(k)));
+ return[...new Set(A)].filter(k=>pool(k).length).slice(0,5).map(k=>T.find(t=>t.k==k)).filter(Boolean)};
 
 /* spaced repetition: box -> days until next review */
 const I=[0,1,2,4,8,16,32,64];
@@ -4829,7 +4850,8 @@ const streak=()=>{let d=today(),n=0;if(!S.log[d])d--;while(S.log[d]){n++;d--}ret
 /* ---------- home ---------- */
 function home(){
  if(!T.some(t=>t.k==S.topic)&&S.topic!='all')S.topic='all';
- $('hTopic').innerHTML=topicOpts(S.topic);$('hLevel').innerHTML=lvOpts(S.level);
+ $('hTopic').innerHTML=topicOpts(S.topic,S.level)+'<option value="__new">موضوع تاني، بكتبه أنا…</option>';$('hLevel').innerHTML=lvOpts(S.level);
+ $('hSug').innerHTML=sugTopics().map(t=>`<button type="button" class="chip${S.topic==t.k?' on':''}" aria-pressed="${S.topic==t.k}" data-t="${t.k}">${esc(t.ar)}</button>`).join('');
  const P=S.placement,tp=T.find(t=>t.k==S.topic);
  const due=dueList(S.topic).length,nw=newList(S.topic).length;
  const did=doneOn(today()),yd=doneOn(today()-1);
@@ -4861,7 +4883,8 @@ function home(){
  $('hSheet').innerHTML=T.filter(t=>pool(t.k).length).map(t=>srow(t.ar,pool(t.k),t.k)).join('')+'<p class="small mut" style="margin:10px 0 0">اضغط على اسم الموضوع لتراجع كلماته بس، واضغط عليه مرة تانية لترجع لكل المواضيع.</p>';
 }
 $('hSheetBox').ontoggle=()=>{if(S.sheetOpen!=$('hSheetBox').open){S.sheetOpen=$('hSheetBox').open;save()}};
-$('hTopic').onchange=e=>{S.topic=e.target.value;save();dropSession();home()};
+$('hSug').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;S.topic=S.topic==k?'all':k;save();dropSession();home();const n=$('hSug').querySelector(`[data-t="${k}"]`);if(n)n.focus({preventScroll:true})};
+$('hTopic').onchange=e=>{if(e.target.value=='__new'){e.target.value=S.topic;$('fQ').scrollIntoView({block:'center'});$('fQ').focus();return}S.topic=e.target.value;save();dropSession();home()};
 $('hLevel').onchange=e=>{S.level=e.target.value;save();dropSession();home()};
 $('hSheet').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.topic=S.topic==b.dataset.t?'all':b.dataset.t;save();dropSession();home()};
 $('hStart').onclick=()=>{startSession();location.hash='cards';cards()};
@@ -4941,17 +4964,25 @@ const KW={edu:'تعليم مدرسه مدارس جامعه دراسه طالب �
  core:'اكثر استعمال شائعه شائع مهمه اهم اساسيه اساسي common frequent important basic essential core most',
  slang:'عاميه عامي شارع سلانج بريطانيه امريكيه انجليزي بريطاني امريكي slang informal british american colloquial street'};
 const ftoks=q=>norm(q).split(' ').map(x=>x.replace(/^(وال|بال|لل|ال)(?=..)/,'')).filter(x=>x.length>=2);
+/* built-in topics that fit what was typed, best first */
+const tkIn=(H,x)=>H.some(h=>h==x||h==x+'s'||(x.length>3||/[\u0600-\u06ff]/.test(x))&&h.startsWith(x)),topicWords=t=>ftoks(t.ar+' '+t.en+' '+(KW[t.k]||''));
+const topicHits=q=>{const tk=ftoks(q).filter(x=>x.length>=3);return T.map(t=>{const H=topicWords(t);return{t,s:tk.filter(x=>tkIn(H,x)).length}}).filter(x=>x.s&&inTopic(x.t.k).length).sort((a,b)=>b.s-a.s).filter((x,i,A)=>x.s==A[0].s).map(x=>x.t)};
+const IDEAS={'الصحة العامة':'public health','الذكاء الاصطناعي':'artificial intelligence','تغيّر المناخ':'climate change','العمل عن بعد':'remote work','السوشال ميديا':'social media','التعليم أونلاين':'online education','الطاقة المتجددة':'renewable energy','الأكل الصحي':'healthy diet','الهجرة':'immigration','الشيخوخة':'ageing population','الازدحام المروري':'traffic congestion','حقوق الإنسان':'human rights','السياحة البيئية':'ecotourism','البطالة':'unemployment','الضغط النفسي':'anxiety','الموضة':'fashion','كرة القدم':'football'};
+$('tIdeas').innerHTML=[...new Set(Object.keys(IDEAS).concat(T.filter(t=>!SPC.includes(t.k)).map(t=>t.ar)))].map(x=>`<option value="${esc(x)}">`).join('');
+/* true when the app already has this topic, or several words that say exactly this */
+const covers=q=>{const tk=ftoks(q);return topicHits(q).some(t=>{const H=topicWords(t);return tk.every(x=>tkIn(H,x))})||all().filter(w=>{const en=w.w.toLowerCase(),ar=norm(w.a);return tk.every(x=>en.includes(x)||ar.includes(x))}).length>=5||all().some(w=>w.w.toLowerCase()==norm(q))};
+const genBox=q=>`<div class="gen" id="fGen"><p><b>بدك كلمات جديدة عن «${esc(q)}»؟</b><br><span class="small mut">بجيبلك حوالي 15 كلمة عن هالموضوع مع المعنى بالعربي، وبتشوفها قبل ما تنضاف.</span></p><button class="btn y" id="fGenBtn">جيب كلمات جديدة</button></div>`;
 function findRender(q){
- q=String(q||'').trim();const box=$('fRes');box.dataset.q=q;
+ genN++;q=String(q||'').trim();const box=$('fRes');box.dataset.q=q;
  if(q.length<2){box.innerHTML='';return}
  const tk=ftoks(q);if(!tk.length){box.innerHTML='';return}
- const tops=T.map(t=>{const hay=norm(t.ar+' '+t.en+' '+(KW[t.k]||''));return{t,s:tk.filter(x=>x.length>=3&&hay.includes(x)).length}}).filter(x=>x.s&&inTopic(x.t.k).length).sort((a,b)=>b.s-a.s).map(x=>x.t);
+ const tops=topicHits(q);
  const qn=norm(q),ws=all().map(w=>{const en=w.w.toLowerCase(),ar=norm(w.a);let s=en==qn?5:en.startsWith(qn)?3:en.includes(qn)?2:0;if(!s&&tk.some(x=>x.length>=2&&ar.includes(x)))s=1;return{w,s}}).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.w);
  let o=`<button class="chip fx" id="fClose">إغلاق</button>`;
  if(tops.length)o+='<h3>مواضيع</h3>'+tops.map(t=>{const P=inTopic(t.k),st=P.filter(w=>S.p[w.id]).length;return`<div class="ftop"><div><b>${esc(t.ar)}</b><div class="small mut">${P.length} كلمة · بلّشت بـ ${st}</div></div><div class="row"><button class="btn main" data-frev="${t.k}">راجعها بالبطاقات</button><button class="btn" data-fsee="${t.k}">شوف كلماتها</button></div></div>`}).join('');
  if(ws.length)o+='<h3>كلمات</h3>'+ws.map(w=>{const t=T.find(x=>x.k==w.t);return`<div class="fw"><div class="w" lang="en">${esc(w.w)}<small>${esc(t?t.ar:'')}</small></div><div class="m">${esc(w.a)}</div><div>${sayBtns(w.w)}</div></div>`}).join('');
  if(!tops.length&&!ws.length)o+=`<p class="mut" style="margin-top:14px">ما لقيت موضوع أو كلمة عن «${esc(q)}» بالتطبيق.</p>`;
- o+=`<div class="gen" id="fGen"><p><b>بدك كلمات جديدة عن «${esc(q)}»؟</b><br><span class="small mut">بجيبلك حوالي 15 كلمة عن هالموضوع مع المعنى بالعربي، من Claude أو من قواميس الإنترنت، وبتنضاف لموضوع جديد بالتطبيق.</span></p><button class="btn y" id="fGenBtn">جيب كلمات جديدة</button></div>`;
+ o+=genBox(q);$('wGen').innerHTML='';
  box.innerHTML='<div class="fres">'+o+'</div>';
  $('fGenBtn').onclick=()=>genWords(q);
 }
@@ -4967,37 +4998,54 @@ async function claudeWords(s,q){
  else{const r=await s(askPrompt(q),{modelTier:'default'});const m=/\{[\s\S]*\}/.exec(r&&r.text||'');v=m?JSON.parse(m[0]):null}
  return{ar:String(v&&v.topic_ar||q),en:String(v&&v.topic_en||q),src:'claude',words:v&&Array.isArray(v.words)?v.words:[]}}
 /* internet dictionaries: these work in a copy of the app saved on your device (claude.ai pages may not fetch other sites) */
-const getJ=async(u,ms=10000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw{code:'http'};return await r.json()}finally{clearTimeout(t)}};
-async function trans(text,sl,tl){
- try{const j=await getJ(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`);const s=(j&&j[0]||[]).map(x=>x&&x[0]||'').join('').trim();if(s)return s}catch(e){}
- try{const j=await getJ(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sl}|${tl}`);const s=String(j&&j.responseData&&j.responseData.translatedText||'').trim();if(s&&!/MYMEMORY|INVALID|QUERY LENGTH/i.test(s))return s}catch(e){}
- return ''}
+const getJ=async(u,ms=10000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw{code:r.status==429?'rate_limited':'http'};return await r.json()}finally{clearTimeout(t)}};
+async function mm(s,sl,tl){
+ const d=await getJ(`https://api.mymemory.translated.net/get?langpair=${sl}%7C${tl}&mt=1&q=${encodeURIComponent(s)}`);
+ if(+d.responseStatus==429||d.quotaFinished)throw{code:'quota'};if(+d.responseStatus!=200)throw{code:'http'};
+ const k=x=>String(x||'').trim().toLowerCase(),M=(d.matches||[]).filter(x=>x&&k(x.segment)==k(s)),m=M.find(x=>x['created-by']=='MT!')||M[0],a=String(m&&m.translation||'').trim();
+ if(!(tl=='ar'?/[\u0600-\u06ff]/:/[a-z]/i).test(a))throw{code:'empty'};return a}
+async function trans(text,sl,tl){try{return await mm(text,sl,tl)}catch(e){return ''}}
+/* Wiktionary: Arabic meanings and example sentences written by people, many words in one request */
+async function wikPages(c){const P={};let more={};for(let k=0;k<4;k++){
+  const d=await getJ('https://en.wiktionary.org/w/api.php?'+new URLSearchParams({action:'query',prop:'revisions',rvprop:'content',rvslots:'main',format:'json',formatversion:2,origin:'*',titles:c.flatMap(w=>[w,w+'/translations']).join('|'),...more}));
+  (d&&d.query&&d.query.pages||[]).forEach(p=>{if(p.revisions)P[p.title]=String(p.revisions[0].slots.main.content||'')});if(!d||!d.continue)break;more=d.continue}
+ return P}
+const WPOS={Noun:'n',Verb:'v',Adjective:'adj',Adverb:'adv'};
+const BADEX=/\b(illegals?|fuck\w*|shit\w*|sex\w*|rap(e|ed|ist)|whores?|bitch\w*|nigg\w*|damn\w*|drunk|kill\w*|murder\w*|suicid\w*|breasts?|naked|slaves?|jews?|muslims?)\b/i;
+function wikRead(w,p,P){
+ const en=((P[w]||'').split(/^==English==\s*$/m)[1]||'').split(/^==[^=].*==\s*$/m)[0],S1={};
+ for(const src of [en,P[w+'/translations']||'']){const a=src.split(/^={3,5}\s*(Noun|Verb|Adjective|Adverb)\s*={3,5}\s*$/m);for(let i=1;i<a.length;i+=2){const k=WPOS[a[i]];S1[k]=(S1[k]||'')+'\n'+a[i+1]}}
+ const ar=s=>{const m=/^\*:? ?Arabic: ?(.*\{\{t.*)$/m.exec(s||'');return m?[...new Set([...m[1].matchAll(/\{\{t\+?\|ar\|([^|}]+)/g)].map(x=>x[1].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/[\u064B-\u0650\u0652\u0670]/g,'').replace(/ٱ/g,'ا').trim()))].slice(0,3).join('، '):''};
+ const k=[p,'n','v','adj','adv'].find(x=>ar(S1[x]));if(!k)return null;
+ const stem=w.slice(0,Math.max(4,w.length-2)).replace(/[^a-z' -]/g,'');let e='';
+ for(const m of S1[k].matchAll(/\{\{(?:ux|uxi|usex)\|en\|([^{}\n]+)/g)){
+  const s=m[1].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').split('|')[0].replace(/'{2,3}/g,'').replace(/&nbsp;/g,' ').trim(),n=s.split(' ').length;
+  if(n<5||n>18||!/^[A-Z].*[.!?]$/.test(s)||/[\[\]&<>=;]/.test(s)||BADEX.test(s))continue;
+  const h=new RegExp('\\b('+stem+'[a-z]*)','i').exec(s);if(h){e=s.slice(0,h.index)+'{'+h[1]+'}'+s.slice(h.index+h[1].length);break}}
+ return{p:k,a:ar(S1[k]),e}}
 async function webWords(q,prog){
  let en=q.trim();
- if(/[\u0600-\u06FF]/.test(en)){prog('عم ترجم الموضوع للإنجليزي…');en=await trans(en,'ar','en');if(!en)throw{code:'net'}}
+ if(/[\u0600-\u06FF]/.test(en)){prog('عم ترجم الموضوع للإنجليزي…');const kn=Object.keys(IDEAS).find(k=>norm(k)==norm(en))||T.find(t=>norm(t.ar)==norm(en));en=kn?IDEAS[kn]||kn.en:await trans(en,'ar','en');if(!en)throw{code:'net'}}
  en=en.toLowerCase().replace(/[^a-z\s'-]/g,' ').replace(/\s+/g,' ').trim();if(!en)throw{code:'empty'};
- prog(`عم دوّر بقواميس الإنترنت على كلمات عن «${en}»…`);
+ prog(`عم دوّر على كلمات عن «${en}»…`);
  const main=en.split(' ').filter(x=>x.length>2&&!['the','and','for','with','about'].includes(x));
- const qs=[`ml=${encodeURIComponent(en)}`,...main.slice(0,3).map(m=>`rel_trg=${encodeURIComponent(m)}`),`ml=${encodeURIComponent(en)}&topics=${encodeURIComponent(main.join(','))}`];
+ const qs=[`ml=${encodeURIComponent(en)}`,...main.slice(0,3).map(m=>`rel_trg=${encodeURIComponent(m)}`)];
  const res=await Promise.all(qs.map(x=>getJ(`https://api.datamuse.com/words?${x}&max=100&md=dpf`).catch(()=>null)));
  if(res.every(r=>!r))throw{code:'net'};
- const have=new Set(all().map(w=>w.w.toLowerCase())),M=new Map();
- res.forEach((L,qi)=>(Array.isArray(L)?L:[]).forEach((x,i)=>{const w=String(x&&x.word||''),tg=x&&x.tags||[];if(!/^[a-z][a-z' -]{3,26}$/.test(w)||main.includes(w)||have.has(w)||tg.includes('prop'))return;
+ const have=new Set(all().map(w=>w.w.toLowerCase()).concat(SHOWN[norm(q)]||[])),M=new Map();
+ main.forEach(w=>{if(!have.has(w))M.set(w,{w,f:9,p:'n',s:300})});
+ res.forEach((L,qi)=>(Array.isArray(L)?L:[]).forEach((x,i)=>{const w=String(x&&x.word||''),tg=x&&x.tags||[];if(!/^[a-z][a-z' -]{2,26}$/.test(w)||BADEX.test(w)||have.has(w)||tg.includes('prop'))return;
   const fr=+(tg.find(t=>/^f:/.test(t))||'f:0').slice(2),p=tg.find(t=>['n','v','adj','adv'].includes(t));if(fr<0.4||fr>80||!p)return;
-  const m=M.get(w)||{w,f:fr,p,s:0};m.s+=100-i+(qi?0:20);M.set(w,m)}));
- let L=[...M.values()].filter(x=>!(x.w.endsWith('s')&&M.has(x.w.slice(0,-1)))).sort((a,b)=>b.s-a.s).slice(0,16);
+  const m=M.get(w)||{w,f:fr,p,s:0};m.s+=100-i;M.set(w,m)}));
+ let L=[...M.values()].filter(x=>!(x.w.endsWith('s')&&M.has(x.w.slice(0,-1)))).sort((a,b)=>b.s-a.s).slice(0,60);
  if(!L.length)throw{code:'empty'};
- let done=0;prog(`عم جيب المعاني والأمثلة… (0 من ${L.length})`);
- const one=async x=>{
-  x.a=await trans(x.w,'en','ar');x.e='';
-  try{const d=await getJ(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(x.w)}`,8000);
-   const PP={noun:'n',verb:'v',adjective:'adj',adverb:'adv'},ex=[];(Array.isArray(d)?d:[]).forEach(en=>(en.meanings||[]).forEach(m=>(m.definitions||[]).forEach(df=>{const s=String(df&&df.example||'');if(s.split(' ').length>=5&&/^[A-Z]/.test(s))ex.push([PP[m.partOfSpeech]==x.p?0:1,s])})));ex.sort((p,q)=>p[0]-q[0]);
-   const stem=x.w.toLowerCase().slice(0,Math.max(4,x.w.length-2)).replace(/[^a-z' -]/g,'');
-   for(const [,s] of ex){const m=new RegExp('\\b('+stem+'[a-z]*)','i').exec(s);if(m&&s.length<=170){x.e=s.slice(0,m.index)+'{'+m[1]+'}'+s.slice(m.index+m[1].length);break}}
-  }catch(e){}
-  x.lv=x.f>=15?1:x.f>=3?2:3;prog(`عم جيب المعاني والأمثلة… (${++done} من ${L.length})`)};
- for(let i=0;i<L.length;i+=4)await Promise.all(L.slice(i,i+4).map(one));
- L=L.filter(x=>x.a&&x.a.toLowerCase()!=x.w);
+ prog(`عم جيب المعاني والأمثلة عن «${en}»…`);
+ /* 25 words a request, and stop as soon as there are enough: the dictionary limits how often it can be asked */
+ const C=L;L=[];
+ for(let i=0;i<C.length&&L.length<12;i+=25){let P;try{P=await wikPages(C.slice(i,i+25).map(x=>x.w))}catch(e){if(L.length>=3)break;throw e}
+  C.slice(i,i+25).forEach(x=>{const r=wikRead(x.w,x.p,P);if(r)L.push({...x,...r,lv:x.f>=15?1:x.f>=3?2:3})})}
+ L=L.slice(0,16);
+ if(L.length<3)throw{code:'empty'};
  const ar=/[\u0600-\u06FF]/.test(q)?q.trim():(await trans(en,'en','ar'))||q;
  return{ar,en,src:'web',words:L.map(x=>({w:x.w,p:x.p,a:x.a,e:x.e,lv:x.lv}))}}
 function cleanWords(list){
@@ -5008,22 +5056,25 @@ function cleanWords(list){
   if(e&&((e.match(/\{/g)||[]).length!=1||(e.match(/\}/g)||[]).length!=1)){e=e.replace(/[{}]/g,'');const i=e.toLowerCase().indexOf(w.toLowerCase());e=i>=0?e.slice(0,i)+'{'+e.slice(i,i+w.length)+'}'+e.slice(i+w.length):''}
   L.push({w,p:POS[x.p]?x.p:'',a,e,lv:[1,2,3].includes(+x.lv)?+x.lv:2})}
  return L}
+let genN=0;const SHOWN={};
 async function genWords(q){
- const box=$('fGen');if(!box)return;
- const prog=t=>{if($('fGen'))$('fGen').innerHTML=`<p class="mut">${esc(t)}</p>`};
- prog(`عم جهّز كلمات عن «${q}»… ممكن تاخد شي نص دقيقة.`);
+ const box=$('fGen');if(!box)return;const run=++genN;
+ const prog=t=>{if(run==genN&&$('fGen'))$('fGen').innerHTML=`<p class="mut">${esc(t)}</p>`};
+ prog(`عم جهّز كلمات عن «${q}»… ثواني بس.`);
  const inClaude=!!(window.claude&&window.claude.use);let s=SMP,r=null,err=null;
  if(!s&&inClaude){try{s=await Promise.race([Promise.resolve(window.claude.use('sample')),new Promise(z=>setTimeout(()=>z(null),8000))])}catch(e){s=null}if(s)SMP=s}
  if(s){try{r=await claudeWords(s,q);if(!cleanWords(r.words).length)r=null}catch(e){err=e;r=null;if(e&&e.code=='not_granted')SMP=null}}
  if(!r){try{r=await webWords(q,prog)}catch(e){err=err||e;r=null}}
  const L=r?cleanWords(r.words):[];
- if(!$('fGen'))return;
+ if(run!=genN||!$('fGen'))return;
  if(!L.length){
   const c=err&&err.code;
   $('fGen').innerHTML=`<p class="mut">${c=='rate_limited'?'طلبت كتير ورا بعض. استنى شوي وجرّب كمان مرة.':inClaude&&!s?'هون على claude.ai ما قدرت أوصل لـ Claude، والصفحات هون ممنوع تفتح مواقع تانية، فما زبط البحث بالإنترنت. جرّب كمان شوي، أو استعمل نسخة التطبيق المحفوظة على جهازك: هي بتجيب الكلمات من قواميس الإنترنت.':c=='net'?'ما قدرت أوصل لقواميس الإنترنت. تأكّد إنك متصل بالإنترنت وجرّب كمان مرة.':c=='empty'?'ما لقيت كلمات مناسبة. جرّب تكتب الموضوع بكلمة تانية، أو بالإنجليزي.':'ما زبط جيب الكلمات هالمرة. جرّب كمان مرة.'}</p><button class="btn" id="fRetry">جرّب كمان مرة</button>`;
   $('fRetry').onclick=()=>genWords(q);return}
+ (SHOWN[norm(q)]=SHOWN[norm(q)]||[]).push(...L.map(x=>x.w.toLowerCase()));
  GEN={q,ar:String(r.ar||q).trim().slice(0,40),en:String(r.en||q).trim().slice(0,40),words:L};
- $('fGen').innerHTML=`<p><b>${L.length} ${L.length<=10?'كلمات':'كلمة'} جديدة عن «${esc(GEN.ar)}»</b><br><span class="small mut">${r.src=='web'?'من قواميس الإنترنت. المعاني ترجمة آلية، فاتطلّع عليها قبل ما تضيفها.':'جهّزها Claude.'}</span></p>`+L.map(w=>`<div class="fw"><div class="w" lang="en">${esc(w.w)}${lvTag(w)}</div><div class="m">${esc(w.a)}</div><div>${sayBtns(w.w)}</div>${w.e?`<div class="e" lang="en">${exHTML(w.e)}</div>`:''}</div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn main" id="fAdd">أضفهم لموضوع «${esc(GEN.ar)}»</button><button class="btn" id="fAgain">جيب غيرهم</button></div>`;
+ $('fGen').innerHTML=`<p><b>${L.length} ${L.length<=10?'كلمات':'كلمة'} جديدة عن «${esc(GEN.ar)}»</b><br><span class="small mut">${r.src=='web'?'من قواميس الإنترنت. اتطلّع على المعاني، وشيل أي كلمة ما بدك إياها قبل ما تضيفهم.':'جهّزها Claude.'}</span></p>`+L.map(w=>`<div class="fw"><div class="w" lang="en">${esc(w.w)}${lvTag(w)}</div><div class="m">${esc(w.a)}</div><div>${sayBtns(w.w)} <button class="x" data-gx="${esc(w.w)}" aria-label="شيل ${esc(w.w)}">شيلها</button></div>${w.e?`<div class="e" lang="en">${exHTML(w.e)}</div>`:''}</div>`).join('')+`<div class="row" style="margin-top:14px"><button class="btn main" id="fAdd">أضفهم لموضوع «${esc(GEN.ar)}»</button><button class="btn" id="fAgain">جيب غيرهم</button></div>`;
+ $('fGen').querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{if(!GEN)return;GEN.words=GEN.words.filter(x=>x.w!=b.dataset.gx);b.closest('.fw').remove();$('fAdd').disabled=!GEN.words.length});
  $('fAdd').onclick=addGen;$('fAgain').onclick=()=>genWords(q);
 }
 function addGen(){
@@ -5034,15 +5085,16 @@ function addGen(){
  GEN.words.forEach((x,i)=>{if(have.has(x.w.toLowerCase()))return;S.custom.push({id:'c'+Date.now().toString(36)+i,w:x.w,p:x.p,a:x.a,e:x.e,t:t.k,lv:x.lv});n++});
  save();GEN=null;toast(`انضافت ${n} ${n>2&&n<=10?'كلمات':'كلمة'} لموضوع «${t.ar}»`);
  $('fGen').innerHTML=`<p><b>انضافوا لموضوع «${esc(t.ar)}».</b> بتلاقيه كمان بورقة التقدّم وبنك الكلمات.</p><div class="row"><button class="btn main" data-frev="${t.k}">راجعهم بالبطاقات</button><button class="btn" data-fsee="${t.k}">شوف الكلمات</button></div>`;
- home();
+ home();if(location.hash=='#words')words();
 }
-$('fForm').onsubmit=e=>{e.preventDefault();clearTimeout(findRender.h);findRender($('fQ').value);const r=$('fRes');if(r.firstChild)r.scrollIntoView({block:'nearest'})};
+$('fForm').onsubmit=e=>{e.preventDefault();clearTimeout(findRender.h);const q=$('fQ').value.trim();findRender(q);const r=$('fRes');if(!r.firstChild)return;r.scrollIntoView({block:'nearest'});if(!covers(q))genWords(q)};
 $('fQ').oninput=()=>{clearTimeout(findRender.h);findRender.h=setTimeout(()=>findRender($('fQ').value),300)};
-$('fRes').onclick=e=>{
+$('fRes').onclick=$('wGen').onclick=e=>{
  if(e.target.closest('#fClose')){$('fQ').value='';findRender('');return}
  const r=e.target.closest('[data-frev]'),s=e.target.closest('[data-fsee]');
- if(r){S.topic=r.dataset.frev;save();startSession();location.hash='cards';cards()}
- if(s){wT=s.dataset.fsee;wN=150;$('wSearch').value='';location.hash='words'}};
+ if(r)revTopic(r.dataset.frev);
+ if(s){wT=s.dataset.fsee;wN=150;$('wSearch').value='';$('wLevel').value='all';$('wGen').innerHTML='';if(location.hash=='#words')words();else location.hash='words'}};
+const revTopic=k=>{S.topic=k;if(!pool(k).length)S.level='all';save();startSession();location.hash='cards';cards()};
 /* ---------- flashcards ---------- */
 let Q=[],qi=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false,cSent=false,cTr=false,endless=true,ended=false;
 /* ---------- word families ---------- */
@@ -5711,16 +5763,11 @@ function cardOpts(w){
  const o=[key(w)];for(const x of ord){if(o.length==4)break;const v=key(x);if(v&&!o.includes(v))o.push(v)}
  return shuffle(o)}
 const TRK='ielts-kalimati-tr';let TR={};try{TR=JSON.parse(localStorage.getItem(TRK))||{}}catch(e){}
-async function trGet(s){if(TR[s])return TR[s];
-  const d=await getJ('https://api.mymemory.translated.net/get?langpair=en%7Car&mt=1&q='+encodeURIComponent(s));
-  if(+d.responseStatus==429||d.quotaFinished)throw{code:'quota'};if(+d.responseStatus!=200)throw{code:'http'};
-  const same=x=>String(x&&x.segment||'').trim().toLowerCase()==s.trim().toLowerCase(),M=(d.matches||[]).filter(same),m=M.find(x=>x['created-by']=='MT!')||M[0],a=String(m&&m.translation||'').trim();
-  if(!/[\u0600-\u06ff]/.test(a))throw{code:'empty'};
-  TR[s]=a;try{localStorage.setItem(TRK,JSON.stringify(TR))}catch(e){}return a}
+async function trGet(s){if(TR[s])return TR[s];const a=await mm(s,'en','ar');TR[s]=a;try{localStorage.setItem(TRK,JSON.stringify(TR))}catch(e){}return a}
 const trBox=()=>`<div class="trw"><button class="chip" id="cTr" aria-expanded="${cTr}" aria-controls="cTrT">${cTr?'إخفاء الترجمة':'إظهار الترجمة'}</button><p class="trt" id="cTrT" lang="ar" dir="rtl" aria-live="polite"${cTr?'':' hidden'}></p></div>`;
 function trFill(w){const el=$('cTrT');if(!el||!cTr)return;const s=exPlain(w.e);if(TR[s]){el.textContent=TR[s];return}
   el.textContent='عم بترجم...';
-  trGet(s).then(a=>{if(el.isConnected)el.textContent=a},e=>{if(el.isConnected)el.textContent=e&&(e.code=='quota'||e.code=='http')?'خدمة الترجمة المجانية وصلت حدها اليوم أو مشغولة. جرّب بعدين.':'ما قدرت أجيب الترجمة. تأكد من الإنترنت، واضغط إخفاء وبعدها إظهار لتجرّب مرة تانية.'})}
+  trGet(s).then(a=>{if(el.isConnected)el.textContent=a},e=>{if(el.isConnected)el.textContent=e&&(e.code=='quota'||e.code=='http'||e.code=='rate_limited')?'خدمة الترجمة المجانية وصلت حدها اليوم أو مشغولة. جرّب بعدين.':'ما قدرت أجيب الترجمة. تأكد من الإنترنت، واضغط إخفاء وبعدها إظهار لتجرّب مرة تانية.'})}
 function cards(){
  const box=$('fc');
  refill();if(ended||qi>=Q.length)return cardsDone(box);
@@ -5804,20 +5851,33 @@ function answer(k){
 $('qStart').onclick=makeQuiz;
 
 /* ---------- word bank ---------- */
-let wT='all',wN=150,wR='all';
+let wT='all',wN=150,wR='all',wL=[];
+const wFind=(P,q)=>{const qn=norm(q),tk=ftoks(q);if(!tk.length)return P;
+ const hit=P.map(w=>{const en=w.w.toLowerCase(),ar=norm(w.a),ex=norm(exPlain(w.e||''));
+  return{w,s:en==qn?5:en.startsWith(qn)?4:tk.every(x=>en.includes(x)||ar.includes(x))?3:tk.every(x=>ex.includes(x))?1:0}}).filter(x=>x.s).sort((a,b)=>b.s-a.s).map(x=>x.w);
+ const K=new Set(topicHits(q).map(t=>t.k)),seen=new Set(hit),more=K.size?P.filter(w=>!seen.has(w)&&(K.has(w.t)||K.has('core')&&CORE_ALSO.has(w.id)||K.has('hard')&&isHard(w.id)||K.has('fav')&&FAV().includes(w.id))):[];
+ return hit.concat(more)};
 function words(){
- const q=$('wSearch').value.trim().toLowerCase();
- $('wCount').textContent=`${all().length} كلمة بـ${T.filter(t=>inTopic(t.k).length).length} مواضيع. اضغط على السمّاعة لتسمع النطق.`;
- const spc=['fav','hard','core','slang'],TT=T.filter(t=>t.k!='mine'||S.custom.some(w=>w.t=='mine'));
- $('wChips').innerHTML=[{k:'all',ar:'الكل'}].concat(TT.filter(t=>spc.includes(t.k)).sort((a,b)=>spc.indexOf(a.k)-spc.indexOf(b.k)),TT.filter(t=>!spc.includes(t.k))).map(t=>`<button class="chip${wT==t.k?' on':''}${spc.includes(t.k)&&wT!=t.k?' hot2':''}" data-t="${t.k}">${esc(t.ar)}</button>`).join('')+(wT=='slang'?`<div class="chips2"><span class="small mut" style="align-self:center">وين بتنقال؟</span>${[['all','الكل'],['uk','بريطانية'],['us','أمريكية'],['both','بالتنتين']].map(([k,ar])=>`<button class="chip${wR==k?' on':''}" data-r="${k}">${ar}</button>`).join('')}</div>`:'');
- const L=pool(wT,$('wLevel').value).filter(w=>wT!='slang'||wR=='all'||w.r==wR).filter(w=>!q||w.w.toLowerCase().includes(q)||w.a.includes(q)||w.e.toLowerCase().includes(q));
+ const q=$('wSearch').value.trim();
+ if(wT!='all'&&!T.some(t=>t.k==wT))wT='all';
+ $('wCount').textContent=`${all().length} كلمة بـ ${T.filter(t=>inTopic(t.k).length).length} موضوع. اكتب أي موضوع، وإذا مش موجود بجيبلك كلماته.`;
+ $('wTopic').innerHTML=topicOpts(wT);
+ $('wChips').innerHTML=[['all','الكل'],['fav','المفضّلة'],['hard','الصعبة'],['core','الأكثر استعمالاً'],['slang','العامية']].map(([k,ar])=>`<button class="chip${wT==k?' on':''}" aria-pressed="${wT==k}" data-t="${k}">${ar}</button>`).join('')+(wT=='slang'?`<div class="chips2"><span class="small mut" style="align-self:center">وين بتنقال؟</span>${[['all','الكل'],['uk','بريطانية'],['us','أمريكية'],['both','بالتنتين']].map(([k,ar])=>`<button class="chip${wR==k?' on':''}" data-r="${k}">${ar}</button>`).join('')}</div>`:'');
+ const L=wL=wFind(pool(wT,$('wLevel').value).filter(w=>wT!='slang'||wR=='all'||w.r==wR),q),tp=q?topicHits(q):[];
  const st=['جديدة','بدأت','تتحسّن','محفوظة'];
  if(wT=='hard')L.sort((a,b)=>(MISS()[b.id]||0)-(MISS()[a.id]||0));
- $('wList').innerHTML=(L.length&&(wT=='hard'||wT=='fav')?`<div class="row" style="margin-bottom:12px;align-items:center"><button class="btn main" id="wRev">راجع هالكلمات بالبطاقات</button><span class="small mut">${wT=='hard'?'مرتّبة حسب عدد الغلطات. الكلمة بتضل هون لحد ما تكبس «شيلها» جنبها.':''}</span></div>`:'')+(L.length?L.slice(0,wN).map(w=>`<div class="it"><div><div class="w" lang="en">${esc(w.w)}<small>${esc(w.p||'')}</small>${lvTag(w)}</div></div><div class="m"><div>${esc(w.a)}</div>${w.e?`<div class="e" lang="en">${exHTML(w.e)}</div>`:''}${famLine(w,'sm')}</div><div class="side"><i class="bb l${lvl(w)}" title="${st[lvl(w)]}"></i>${favBtn(w)}${sayBtns(w.w)}${wT=='hard'?`<span class="small mut" title="عدد الغلطات">×${MISS()[w.id]||1}</span><button class="x" data-unhard="${esc(w.id)}">شيلها</button>`:''}${S.custom.includes(w)?`<button class="x" data-del="${esc(w.id)}">حذف</button>`:''}</div></div>`).join('')+(L.length>wN?`<button class="btn" id="wMore" style="margin-top:14px">اعرض ${Math.min(150,L.length-wN)} كمان (من أصل ${L.length})</button>`:''):`<p class="mut" style="padding:16px 0">${wT=='fav'&&!FAV().length?'لسا ما في كلمات مفضّلة. اضغط على النجمة ☆ جنب أي كلمة (هون أو بالبطاقات) لتنضاف لهالمجلد.':wT=='hard'&&!hardN()?'لسا ما في كلمات صعبة. أي كلمة بتغلط فيها ولو مرة وحدة (بالبطاقات أو الاختبار أو الإملاء) بتنضاف هون لحالها، وبتضل لحد ما تشيلها إنت.':'ما في نتائج.'}</p>`);
+ $('wList').innerHTML=(L.length&&(q||wT!='all')?`<div class="row" style="margin:12px 0;align-items:center"><button class="btn main" id="wRev">راجعها بالبطاقات</button><span class="small mut">${L.length} ${kal(L.length)}${q&&tp.length?' · من موضوع '+tp.map(t=>esc(t.ar)).join(' و'):''}${wT=='hard'?' · مرتّبة حسب عدد الغلطات، والكلمة بتضل هون لحد ما تكبس «شيلها» جنبها.':''}</span></div>`:'')+(L.length?L.slice(0,wN).map(w=>`<div class="it"><div><div class="w" lang="en">${esc(w.w)}<small>${esc(w.p||'')}</small>${lvTag(w)}</div></div><div class="m"><div>${esc(w.a)}</div>${w.e?`<div class="e" lang="en">${exHTML(w.e)}</div>`:''}${famLine(w,'sm')}</div><div class="side"><i class="bb l${lvl(w)}" title="${st[lvl(w)]}"></i>${favBtn(w)}${sayBtns(w.w)}${wT=='hard'?`<span class="small mut" title="عدد الغلطات">×${MISS()[w.id]||1}</span><button class="x" data-unhard="${esc(w.id)}">شيلها</button>`:''}${S.custom.includes(w)?`<button class="x" data-del="${esc(w.id)}">حذف</button>`:''}</div></div>`).join('')+(L.length>wN?`<button class="btn" id="wMore" style="margin-top:14px">اعرض ${Math.min(150,L.length-wN)} كمان (من أصل ${L.length})</button>`:''):`<p class="mut" style="padding:16px 0">${wT=='fav'&&!FAV().length?'لسا ما في كلمات مفضّلة. اضغط على النجمة ☆ جنب أي كلمة (هون أو بالبطاقات) لتنضاف لهالمجلد.':wT=='hard'&&!hardN()?'لسا ما في كلمات صعبة. أي كلمة بتغلط فيها ولو مرة وحدة (بالبطاقات أو الاختبار أو الإملاء) بتنضاف هون لحالها، وبتضل لحد ما تشيلها إنت.':q?'ما في كلمات محفوظة عن هالشي. اضغط «ابحث» وبجيبلك كلمات جديدة.':'ما في كلمات هون بهالمستوى.'}</p>`);
 }
-$('wSearch').oninput=()=>{wN=150;words()};$('wLevel').innerHTML=lvOpts('all');$('wLevel').onchange=()=>{wN=150;words()};
-$('wChips').onclick=e=>{const r=e.target.closest('[data-r]');if(r){wR=r.dataset.r;wN=150;words();return}const b=e.target.closest('[data-t]');if(b){wT=b.dataset.t;wR='all';wN=150;words()}};
-$('wList').onclick=e=>{if(e.target.closest('#wMore')){wN+=150;words();return}if(e.target.closest('#wRev')){Q=shuffle(inTopic(wT).map(w=>w.id)).slice(0,30);qi=0;endless=false;ended=false;cPick=null;cFor='';location.hash='cards';return}const u=e.target.closest('[data-unhard]');if(u){delete MISS()[u.dataset.unhard];save();toast('انشالت من «كلماتي الصعبة»');words();return}const b=e.target.closest('[data-del]');if(!b)return;S.custom=S.custom.filter(w=>w.id!=b.dataset.del);delete S.p[b.dataset.del];save();words();toast('انحذفت')};
+/* typing looks everywhere; the box above the list offers new words on whatever was typed */
+const wAsk=q=>{genN++;$('fRes').innerHTML='';$('fRes').dataset.q='';$('wGen').innerHTML=q.length<2?'':genBox(q);if($('fGenBtn'))$('fGenBtn').onclick=()=>genWords(q)};
+const wGo=()=>{wN=150;const q=$('wSearch').value.trim();if(q)wT='all';words();wAsk(q)};
+$('wSearch').oninput=()=>{clearTimeout(wGo.h);wGo.h=setTimeout(wGo,250)};
+$('wForm').onsubmit=e=>{e.preventDefault();clearTimeout(wGo.h);wGo();const q=$('wSearch').value.trim();if(q.length>1&&!covers(q))genWords(q)};
+const wPick=k=>{clearTimeout(wGo.h);wT=k;wR='all';wN=150;$('wSearch').value='';$('wGen').innerHTML='';words()};
+$('wTopic').onchange=e=>wPick(e.target.value);
+$('wLevel').innerHTML=lvOpts('all');$('wLevel').onchange=()=>{wN=150;words()};
+$('wChips').onclick=e=>{const r=e.target.closest('[data-r]');if(r){wR=r.dataset.r;wN=150;words();return}const b=e.target.closest('[data-t]');if(b)wPick(b.dataset.t)};
+$('wList').onclick=e=>{if(e.target.closest('#wMore')){wN+=150;words();return}if(e.target.closest('#wRev')){if(!$('wSearch').value.trim()&&wT!='hard'&&wT!='fav'){S.level=$('wLevel').value;revTopic(wT);return}Q=($('wSearch').value.trim()?wL.slice(0,30):shuffle(wL).slice(0,30)).map(w=>w.id);qi=0;endless=false;ended=false;cPick=null;cFor='';location.hash='cards';return}const u=e.target.closest('[data-unhard]');if(u){delete MISS()[u.dataset.unhard];save();toast('انشالت من «كلماتي الصعبة»');words();return}const b=e.target.closest('[data-del]');if(!b)return;S.custom=S.custom.filter(w=>w.id!=b.dataset.del);delete S.p[b.dataset.del];save();words();toast('انحذفت')};
 $('wAdd').onsubmit=e=>{e.preventDefault();const w=$('aW').value.trim(),a=$('aA').value.trim();let ex=$('aE').value.trim();if(!w||!a)return;
  if(all().some(x=>x.w.toLowerCase()==w.toLowerCase())){toast('الكلمة موجودة أصلاً');return}
  ex=ex.replace(/\|/g,'');S.custom.push({id:'c'+Date.now(),w,p:'',a,e:ex,t:'mine'});save();e.target.reset();wT='mine';words();toast('انضافت لكلماتك')};
