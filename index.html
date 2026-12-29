@@ -162,6 +162,7 @@ textarea{width:100%;min-height:90px;direction:ltr}
 .card .vd{margin:0;font-weight:700}.vd.good{color:var(--ok)}.vd.bad{color:var(--red)}
 .card.cq .ex{background:var(--soft);border-radius:14px;padding:12px 16px}
 .clv{min-height:44px;border-radius:999px;font-size:14px;padding-block:0;max-width:11em}
+.trw{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}.trt{margin:0;font-size:17px;line-height:1.7;max-width:34em}
 .sopt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}.sopt .chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onp)}
 .nxt{position:sticky;bottom:16px;z-index:5;margin-top:16px}.nxt .btn{width:100%;min-height:54px;font-size:18px}
 .done{text-align:center;padding:30px 0}
@@ -5043,7 +5044,7 @@ $('fRes').onclick=e=>{
  if(r){S.topic=r.dataset.frev;save();startSession();location.hash='cards';cards()}
  if(s){wT=s.dataset.fsee;wN=150;$('wSearch').value='';location.hash='words'}};
 /* ---------- flashcards ---------- */
-let Q=[],qi=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false,cSent=false,endless=true,ended=false;
+let Q=[],qi=0,rev=false,cPick=null,cOpts=[],cFor='',cNew=false,cSent=false,cTr=false,endless=true,ended=false;
 /* ---------- word families ---------- */
 const FAM=`
 achieve|achievement|achievable|-
@@ -5709,17 +5710,28 @@ function cardOpts(w){
  const ord=shuffle(same.filter(x=>x.p==w.p)).concat(shuffle(same.filter(x=>x.p!=w.p)),shuffle(oth.filter(x=>x.p==w.p)),shuffle(oth.filter(x=>x.p!=w.p)));
  const o=[key(w)];for(const x of ord){if(o.length==4)break;const v=key(x);if(v&&!o.includes(v))o.push(v)}
  return shuffle(o)}
+const TRK='ielts-kalimati-tr';let TR={};try{TR=JSON.parse(localStorage.getItem(TRK))||{}}catch(e){}
+async function trGet(s){if(TR[s])return TR[s];
+  const d=await getJ('https://api.mymemory.translated.net/get?langpair=en%7Car&mt=1&q='+encodeURIComponent(s));
+  if(+d.responseStatus==429||d.quotaFinished)throw{code:'quota'};if(+d.responseStatus!=200)throw{code:'http'};
+  const same=x=>String(x&&x.segment||'').trim().toLowerCase()==s.trim().toLowerCase(),M=(d.matches||[]).filter(same),m=M.find(x=>x['created-by']=='MT!')||M[0],a=String(m&&m.translation||'').trim();
+  if(!/[\u0600-\u06ff]/.test(a))throw{code:'empty'};
+  TR[s]=a;try{localStorage.setItem(TRK,JSON.stringify(TR))}catch(e){}return a}
+const trBox=()=>`<div class="trw"><button class="chip" id="cTr" aria-expanded="${cTr}" aria-controls="cTrT">${cTr?'إخفاء الترجمة':'إظهار الترجمة'}</button><p class="trt" id="cTrT" lang="ar" dir="rtl" aria-live="polite"${cTr?'':' hidden'}></p></div>`;
+function trFill(w){const el=$('cTrT');if(!el||!cTr)return;const s=exPlain(w.e);if(TR[s]){el.textContent=TR[s];return}
+  el.textContent='عم بترجم...';
+  trGet(s).then(a=>{if(el.isConnected)el.textContent=a},e=>{if(el.isConnected)el.textContent=e&&(e.code=='quota'||e.code=='http')?'خدمة الترجمة المجانية وصلت حدها اليوم أو مشغولة. جرّب بعدين.':'ما قدرت أجيب الترجمة. تأكد من الإنترنت، واضغط إخفاء وبعدها إظهار لتجرّب مرة تانية.'})}
 function cards(){
  const box=$('fc');
  refill();if(ended||qi>=Q.length)return cardsDone(box);
  const w=byId(Q[qi]);if(!w){qi++;return cards()}
- if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cSent=false;cNew=!S.p[w.id];if(!rev)sayBoth(w.w);else quiet()}
+ if(cFor!=qi+'|'+w.id){cFor=qi+'|'+w.id;cOpts=cardOpts(w);cPick=null;cSent=false;cTr=false;cNew=!S.p[w.id];if(!rev)sayBoth(w.w);else quiet()}
  const isNew=cNew,t=T.find(x=>x.k==w.t),ans=rev?w.w:w.a,ok=cPick!=null&&cOpts[cPick]==ans;
  const en=`<div class="word" lang="en" dir="ltr">${esc(w.w)}</div><div>${sayBtns(w.w)} ${favBtn(w)}</div><div class="pos">${POS[w.p]||esc(w.p||'')}${lvTag(w)}</div>`;
  const ar=`<div class="ar">${esc(w.a)}</div>`;
- const ex=w.e?`<div class="ex" lang="en" dir="ltr">${exHTML(w.e)} ${spkBtn(exPlain(w.e))}</div>`:'';
+ const ex=w.e?`<div class="ex" lang="en" dir="ltr">${exHTML(w.e)} ${spkBtn(exPlain(w.e))}</div>${trBox()}`:'';
  const opts=cOpts.map((o,i)=>`<button class="opt${cPick==null?'':o==ans?' right':i==cPick?' wrong':''}" data-o="${i}"${cPick==null?'':' disabled'}><span class="bb">${'ABCD'[i]}</span><span${rev?' lang="en" dir="ltr"':''}>${esc(o)}</span></button>`).join('');
- const pre=w.e&&(S.sent||cSent)?rev?`<div class="ex" lang="en" dir="ltr">${esc(w.e).replace(/\{.+?\}/g,'_____')}</div>`:ex:'';
+ const pre=w.e&&(S.sent||cSent)?rev?`<div class="ex" lang="en" dir="ltr">${esc(w.e).replace(/\{.+?\}/g,'_____')}</div>${trBox()}`:ex:'';
  const said=cPick==null?`${pre}<p class="mut small" style="margin:4px 0 0">${rev?'شو الكلمة بالإنجليزي؟ اختار الجواب':'شو معناها؟ اختار الجواب'}</p><div class="sopt">${w.e&&!S.sent?`<button class="chip" id="cS1" aria-pressed="${cSent}">هالكلمة بجملة</button>`:''}<button class="chip" id="cSA" aria-pressed="${!!S.sent}">كل الكلمات بجمل</button></div>`:`${rev?en:''}${ex}<p class="vd ${ok?'good':'bad'}" role="status">${ok?'صح، أحسنت!':`${cPick<0?'الجواب':'غلط، الجواب الصح'}: <bdi>${esc(ans)}</bdi>`}</p>${famLine(w)}`;
  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${endless?`اليوم: <b>${doneOn(today())} ${kal(doneOn(today()))}</b>`:`${qi+1} من ${Q.length}`} · ${esc(t?t.ar:'')}${isNew?' · <b>كلمة جديدة</b>':''}</span><span class="row" style="gap:8px"><button class="chip" id="cDir">${rev?'العربي أولاً':'الإنجليزي أولاً'}</button>${endless?`<select id="cLv" class="clv" aria-label="المستوى">${lvOpts(S.level)}</select>`:''}<button class="chip" id="cEnd">خلّصت</button></span></div>
  ${endless?'<div style="height:14px"></div>':`<div class="bar"><i style="width:${Math.round(qi/Math.max(1,Q.length)*100)}%"></i></div>`}
@@ -5730,6 +5742,7 @@ function cards(){
  if($('cIdk'))$('cIdk').onclick=()=>pickOpt(-1);
  if($('cS1'))$('cS1').onclick=()=>{cSent=!cSent;cards();$('cS1').focus({preventScroll:true})};
  if($('cSA'))$('cSA').onclick=()=>{S.sent=!S.sent;cSent=false;save();cards();$('cSA').focus({preventScroll:true})};
+ if($('cTr')){$('cTr').onclick=()=>{cTr=!cTr;const b=$('cTr');b.textContent=cTr?'إخفاء الترجمة':'إظهار الترجمة';b.setAttribute('aria-expanded',cTr);$('cTrT').hidden=!cTr;trFill(w)};trFill(w)}
  if($('cLv'))$('cLv').onchange=e=>{S.level=e.target.value;save();startSession();cards()};
  $('cDir').disabled=cPick!=null;$('cDir').onclick=()=>{rev=!rev;cFor='';cards()};$('cEnd').onclick=()=>{ended=true;quiet();cards();scrollTo(0,0)};
  const nx=$('cNext');if(nx){nx.onclick=()=>{qi++;cPick=null;cards()};nx.focus({preventScroll:true})}
