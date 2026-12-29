@@ -6352,7 +6352,7 @@ $('v-grammar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const
  else if(d.mix)gMix(+d.mix);else if(d.fix)gFix();else if(d.i)gOpen(d.i)};
 function gramLesson(){
  const x=GX,A=GRAM.filter(y=>y.l==x.l),nx=A[A.indexOf(x)+1],n=gDone(x);
- $('gmBox').innerHTML=`<a class="gback" href="#grammar">→ كل القواعد</a><h2>${gName(x)}</h2><p class="mut" lang="en" dir="ltr" style="text-align:right">${esc(x.e)}</p>
+ $('gmBox').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><a class="gback" href="#grammar">→ كل القواعد</a>${GT&&GT.i<GT.qs.length?'<a class="btn main gbtn" href="#gtest">ارجع للتدريب</a>':''}</div><h2>${gName(x)}</h2><p class="mut" lang="en" dir="ltr" style="text-align:right">${esc(x.e)}</p>
  <div class="panel gsec">${x.x.map(t=>`<p>${gAr(t)}</p>`).join('')}</div>
  <h3>التركيب</h3><div class="tpl">${x.f.map(t=>`<div dir="auto">${esc(t)}</div>`).join('')}</div>
  <h3>أمثلة</h3><div class="list">${x.s.map(([e,a])=>`<div class="gex"><div><div class="ex" lang="en" dir="ltr">${esc(e).replace(/\{(.+?)\}/g,"<b>$1</b>")}</div><div class="small mut">${gAr(a)}</div></div>${/→/.test(e)?'':spkBtn(exPlain(e))}</div>`).join('')}</div>
@@ -6376,8 +6376,8 @@ function gramTest(){
  <div class="prompt"><p class="mut small">${k=='s'?'أي جملة صح؟':k=='c'?'اختار الجواب الصح':'اكتب الجواب بالفراغ'}</p>${k=='s'?'':`<div class="ex" lang="en" dir="ltr" style="margin:auto;font-size:20px">${fill(st)}</div>`}${hint?`<p class="small mut" style="margin:8px 0 0">${gAr(hint)}</p>`:''}</div>
  ${k=='t'?`<form id="gF" class="row gform"><input id="gI" aria-label="جوابك" lang="en" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="type here"${done?` disabled value="${esc(o.pick)}"`:''}>${done?'':'<button class="btn main" type="submit">افحص</button><button class="btn" type="button" id="gIdk">ما بعرف</button>'}</form>`
  :`<div class="opts">${o.opts.map((z,j)=>`<button class="opt ${done?(z==acc[0]?'right':z==o.pick?'wrong':''):''}" data-k="${j}"${done?' disabled':''}><span class="bb">${'ABC'[j]}</span><span lang="en" dir="${/بدون/.test(z)?'rtl':'ltr'}">${esc(z)}</span></button>`).join('')}</div>`}
- ${done?`<div class="fb" role="status">${o.ok?'<b style="color:var(--ok)">صح!</b>':`<b style="color:var(--red)">غلط.</b> الجواب: <b class="ge" lang="en" dir="ltr">${esc(acc[0])}</b>`}<p style="margin:6px 0">${gAr(why)}</p><span class="small mut">القاعدة: ${gName(o.x)}</span></div><div class="row" style="margin-top:14px"><button class="btn main" id="gN">${t.i+1<t.qs.length?'السؤال التالي':'شوف النتيجة'}</button></div>`:''}`;
- if(done){$('gN').onclick=()=>{t.i++;gramTest();scrollTo(0,0)};$('gN').focus({preventScroll:true});$('gN').scrollIntoView({block:'nearest'});return}
+ ${done?`<div class="fb" role="status">${o.ok?'<b style="color:var(--ok)">صح!</b>':`<b style="color:var(--red)">غلط.</b> الجواب: <b class="ge" lang="en" dir="ltr">${esc(acc[0])}</b>`}<p style="margin:6px 0">${gAr(why)}</p><span class="small mut">القاعدة: ${gName(o.x)}</span></div><div class="row" style="margin-top:14px"><button class="btn main" id="gN">${t.i+1<t.qs.length?'السؤال التالي':'شوف النتيجة'}</button><button class="btn" id="gWhy">شرح القاعدة</button></div>`:''}`;
+ if(done){$('gWhy').onclick=()=>gOpen(o.x.i);$('gN').onclick=()=>{t.i++;gramTest();scrollTo(0,0)};$('gN').focus({preventScroll:true});$('gN').scrollIntoView({block:'nearest'});return}
  const ans=(v,ok)=>{o.pick=v;o.ok=ok;chime(ok);gS().p[o.id]=ok?1:0;S.log[today()]=(S.log[today()]||0)+1;save();gramTest()};
  if(k=='t'){$('gF').onsubmit=e=>{e.preventDefault();const v=$('gI').value;if(!gNorm(v)){$('gI').focus();return}ans(v,acc.some(a=>gNorm(a)==gNorm(v)))};$('gIdk').onclick=()=>ans('',false);if(t.i)$('gI').focus({preventScroll:true})}
  else box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=o.opts[+b.dataset.k];ans(v,v==acc[0])});
