@@ -446,6 +446,35 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 @media(max-width:350px){#subnav a{padding-inline:6px;font-size:14px}}
 @media(max-width:600px){.tband.five{gap:5px}.tband.five b{font-size:19px}.tband.five span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.mic.on{animation:none}.btn:hover{transform:none}}
+
+/* daily lesson, notebook, report, reading, games, interview */
+.htoday{background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:16px}
+.htoday h2{color:var(--pri);margin:0 0 8px}.htoday .go{width:100%;margin-top:4px}
+.tdots{display:flex;flex-wrap:wrap;gap:6px}.tdots span{background:var(--card);border-radius:999px;padding:3px 13px;font-size:14px}.tdots .ok{color:var(--ok);font-weight:600}
+.tplan{display:flex;align-items:center;justify-content:center;min-height:var(--tap);margin-top:6px;color:var(--pri);font-weight:500}
+.hgo .btn.main.go{background:var(--pri);color:var(--onp);font-size:16px;min-height:48px}.hgo .hcard{background:var(--card);border:1px solid var(--line)}
+#lesBar:not([hidden]){position:sticky;top:0;z-index:7;background:var(--soft);border-bottom:1px solid var(--line)}
+#lesBar .wrap{display:flex;align-items:center;gap:8px;padding-block:6px;font-size:15px}#lesBar span{flex:1}#lesBar .btn{min-height:44px;padding:4px 16px;flex:none}
+.lbx{all:unset;cursor:pointer;min-width:44px;min-height:44px;text-align:center;font-size:24px;line-height:44px;color:var(--mut);flex:none}.lbx:focus-visible{outline:3px solid var(--pri);border-radius:8px}
+.tstep{cursor:default}.tstep:hover{border-color:var(--line)}.tstep.ok{opacity:.75}.tstep.ok i{color:var(--ok);font-weight:700}#tdGo{margin:14px 0}
+.tset{margin-top:22px}.tset .row>div{flex:1 1 9em}.tset select,.tset input{width:100%}
+.tweek>div{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}.tweek b{font-weight:600}
+.erow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.erow>div{flex:1}.erow>.say2,.erow>.btn{flex:none}.erow p{margin:0}.erow .en{text-align:right;font-size:17px}.erow .wfix .en{font-size:16px}
+.wbars{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1.5vw,14px);align-items:end;min-height:140px;margin:0 0 8px}.wbars div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:clamp(11px,3vw,14px)}.wbars i{display:block;width:100%;max-width:46px;background:var(--pri);border-radius:6px 6px 0 0}.wbars span{color:var(--mut)}
+.wsk{display:grid;grid-template-columns:7.5em 5.5em minmax(40px,1fr) 3em 3.2em;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.wsk .bar{margin:0}.wsk .bar i{background:var(--pri)}.wsk small{white-space:nowrap}
+.rtext{text-align:left;margin:14px 0}.rpar{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}.rpar p{flex:1;margin:0;font-size:18px;line-height:2}.rpar .spk{flex:none}
+.tk{cursor:pointer;border-radius:5px}.tk:hover{background:var(--soft)}.tk.on{background:var(--pen);color:#1b1b1b}
+.rq{margin:0 0 22px}.rq .en{margin-bottom:8px}.rq .opt{font-size:16px;min-height:50px;direction:ltr;text-align:left}.rq .fb{margin-top:8px}
+button.gback{min-height:var(--tap);text-decoration:none}
+#rdPop:not([hidden]){position:fixed;inset:auto 0 0;margin:0 auto 18px;width:min(94%,620px);z-index:12;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--pri);border-radius:18px;padding:12px 14px;box-shadow:0 10px 40px #0004}#rdPop>div{flex:1 1 9em}#rdPop p{margin:2px 0 0;font-size:18px}#rdPop .en{display:inline-block;font-size:19px}
+#rdAdd{order:3;flex:1 0 100%}#wkBox .tstats{grid-template-columns:repeat(4,1fr);gap:8px}
+.gmt{text-align:center;font-size:18px;margin:10px 0}.gmm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gmm>div{display:grid;gap:8px;grid-auto-rows:1fr}
+.gmb{min-height:58px;padding:6px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:16px;line-height:1.35}.gmb:hover{border-color:var(--pri)}.gmb.on{background:var(--pri);border-color:var(--pri);color:var(--onp)}.gmb.no{border-color:var(--red);color:var(--red)}.gmb.ok{opacity:.3;cursor:default}
+.gml{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}.gml span{width:clamp(24px,7.5vw,42px);height:48px;display:grid;place-items:center;border-bottom:3px solid var(--mut);font-size:25px;font-weight:700}.gml span.ok{color:var(--ok);border-color:var(--ok)}.gml span.no{color:var(--red);border-color:var(--red)}
+.gmk button{width:50px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:22px;font-weight:600;cursor:pointer}.gmk button:disabled{opacity:.2}
+#mkTy,#mkN{text-align:left;margin-top:8px}#v-mock .rec{text-align:left}
+@media(max-width:760px){#rdPop:not([hidden]){margin-bottom:calc(var(--dock) + 8px)}}
+@media(max-width:600px){#subnav.five{width:100%;gap:2px}#subnav.five a{font-size:clamp(12px,3.5vw,14px);padding-inline:2px}.wsk{grid-template-columns:6.3em minmax(30px,1fr) 2.7em 2.7em;font-size:14px}.wsk .mut{display:none}.erow .en{font-size:16px}}
 </style>
 </head>
 <body>
@@ -468,10 +497,12 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 </div></header>
 
 <p id="netBar" role="status" hidden>ما في نت. الكلمات والقواعد والكتابة شغالين، بس المايك والـ AI والبحث بدهم نت.</p>
+<div id="lesBar" role="region" aria-label="درس اليوم" hidden></div>
 <main class="wrap">
 <nav id="subnav" aria-label="تمارين القسم" hidden></nav>
 
 <section id="v-home" hidden>
+<div class="htoday" id="hT"></div>
 <div class="hgo">
 <div class="hcard">
 <h2><svg class="sym" aria-hidden="true"><use href="#iBook"/></svg>الكلمات</h2>
@@ -500,11 +531,11 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 </details>
 <p class="hlv" id="hMeta"></p>
 <div class="quick">
-<a href="#speak"><svg class="sym" aria-hidden="true"><use href="#iMic"/></svg>النطق</a>
-<a href="#part1"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v9H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-6"/></svg>المحادثة</a>
+<a href="#mock"><svg class="sym" aria-hidden="true"><use href="#iMic"/></svg>مقابلة</a>
+<a href="#read"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 9h8M8 13h8M8 17h5"/></svg>القراءة</a>
 <a href="#write"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>الكتابة</a>
-<a href="#quiz"><svg class="sym" aria-hidden="true"><use href="#iQuiz"/></svg>اختبر نفسك</a>
-<a href="#exams"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6M22 9v7"/></svg>امتحان</a>
+<a href="#games"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.500 1.600L15 15H9l-1.500 1.600A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5zM8 10v4M6 12h4M16 12h.01"/></svg>ألعاب</a>
+<a href="#errs"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 9l5 5M15 9l-5 5"/></svg>أخطائي</a>
 <a href="#ask"><svg class="sym" aria-hidden="true"><use href="#iAsk"/></svg>اسأل AI</a>
 </div>
 <div class="utilities">
@@ -517,19 +548,23 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 <details class="help">
 <summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 .8-1 1.5M12 17h.01"/></svg>كيف بستخدم التطبيق؟</summary>
 <ul>
-<li><b>الكلمات:</b> اضغط «ابدأ مراجعة اليوم». الكلمات بتضل تيجي قد ما بدك، ولما تكتفي اضغط «خلّصت».</li>
-<li><b>المستوى والموضوع:</b> اضغط «غيّر» تحت البطاقتين. وفيك تكتب أي موضوع بدك كلماته.</li>
+<li><b>درس اليوم:</b> زر واحد بيمشّيك خطوة خطوة. ومن تحته بتحط موعد امتحانك ووقتك.</li>
+<li><b>الكلمات:</b> بتضل تيجي قد ما بدك، ولما تكتفي اضغط «خلّصت». المستوى والموضوع من «غيّر».</li>
 <li><b>القواعد:</b> اقرأ الدرس الجاي، وبعده تدرّب عليه.</li>
-<li><b>النطق والمحادثة:</b> بالنطق لازم تنسمع الكلمة نفسها بوضوح لتنحسب صح. وبالمحادثة بتتدرّب على الأجزاء التلاتة.</li>
-<li><b>الكتابة:</b> اكتب جملة بكلمة عم تتعلّمها، أو مقال كامل، وAI بيصحّحلك.</li>
-<li><b>اسأل AI:</b> اكتب أي سؤال عن قاعدة أو كلمة، وبيشرحلك لحد ما تفهم.</li>
-<li><b>البنك والبطاقات والإملاء والاختبار</b> كلهم بقسم «الكلمات» بالشريط. و<b>تحديد المستوى والنصائح</b> بقسم «امتحانات».</li>
+<li><b>المقابلة:</b> ممتحن بيسألك بصوته وبتجاوب بالمايك. وباقي أجزاء المحادثة والنطق والكتابة بقسم «احكي واكتب».</li>
+<li><b>القراءة:</b> اضغط على أي كلمة بالنص لتشوف معناها وتضيفها لكلماتك.</li>
+<li><b>أخطائي:</b> كل غلطة بترجع تنسأل عنها لحد ما تتقنها. وجنبها «تقرير الأسبوع».</li>
+<li><b>البنك والإملاء والاختبار والألعاب</b> بقسم «الكلمات». و<b>النماذج وتحديد المستوى</b> بقسم «امتحانات».</li>
 </ul>
 </details>
 <details id="insD">
 <summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>حطّه كتطبيق على جهازك</summary>
 <p class="small mut">بيصير أيقونة متل أي تطبيق، وبيفتح حتى بدون نت.</p>
 <div id="insBox"></div>
+</details>
+<details id="syD">
+<summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></svg>نفس التقدّم عالكمبيوتر والجوال</summary>
+<div id="syBox"></div>
 </details>
 <details class="bk">
 <summary><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a5 5 0 0 1 0-10 6 6 0 0 1 11.6 1A4.5 4.5 0 0 1 18 18M12 21V11m-4 4 4-4 4 4"/></svg>نسخ احتياطي لتقدّمك</summary>
@@ -722,6 +757,12 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 </section>
 <section id="v-part1" hidden><div class="q"><h2>المحادثة: الجزء الأول</h2><p class="mut">أسئلة قصيرة عنك. جاوب كل سؤال بجملتين أو تلاتة مع سبب.</p><div id="p1Box"></div></div></section>
 <section id="v-write" hidden><div class="q"><h2>الكتابة</h2><div id="wrBox"></div></div></section>
+<section id="v-mock" hidden><div class="q" id="mkBox"></div></section>
+<section id="v-today" hidden><div class="q" id="tdBox"></div></section>
+<section id="v-errs" hidden><div class="q" id="erBox"></div></section>
+<section id="v-week" hidden><div class="q" id="wkBox"></div></section>
+<section id="v-read" hidden><div class="q" id="rdBox"></div></section>
+<section id="v-games" hidden><div class="q" id="gaBox"></div></section>
 <section id="v-talk" hidden>
 <div class="q">
 <h2>محادثة الجزء التاني والتالت</h2>
@@ -743,6 +784,7 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 </section>
 
 </main>
+<div id="rdPop" role="dialog" aria-label="معنى الكلمة" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -4853,7 +4895,7 @@ function mergeProgress(o){
 try{const o=JSON.parse(localStorage.getItem(KEY));if(isRecord(o))S=mergeProgress(o)}catch(e){}
 const save=(verify=false)=>{
  try{
-  const text=JSON.stringify(S);localStorage.setItem(KEY,text);
+  S.ut=Date.now();const text=JSON.stringify(S);localStorage.setItem(KEY,text);
   return !verify||localStorage.getItem(KEY)===text;
  }catch(e){return false}
 };
@@ -4870,7 +4912,7 @@ const CORE_ALSO=new Set(["achieve","actually","allow","almost","already","althou
 const FAV=()=>(S.fav=Array.isArray(S.fav)?S.fav:[]);
 const MISS=()=>(S.miss=S.miss&&typeof S.miss=='object'&&!Array.isArray(S.miss)?S.miss:{});
 const isHard=id=>(MISS()[id]||0)>=1,hardN=()=>Object.values(MISS()).filter(n=>n>=1).length;
-const missAdd=(id,d)=>{if(!(d>0))return;const M=MISS(),was=isHard(id);M[id]=Math.min(99,(M[id]||0)+d);if(!was&&isHard(id))setTimeout(()=>toast('انضافت لـ«كلماتي الصعبة»'),400)};
+const missAdd=(id,d)=>{if(!(d>0))return;errNew('w:'+id);const M=MISS(),was=isHard(id);M[id]=Math.min(99,(M[id]||0)+d);if(!was&&isHard(id))setTimeout(()=>toast('انضافت لـ«كلماتي الصعبة»'),400)};
 const inTopic=(t)=>{const F=t=='fav'?new Set(FAV()):null;return all().filter(w=>t=='all'||w.t==t||(t=='core'&&CORE_ALSO.has(w.id))||(F&&F.has(w.id))||(t=='hard'&&isHard(w.id)))};
 const favBtn=w=>{const on=FAV().includes(w.id);return`<button class="favb${on?' on':''}" data-fav="${esc(w.id)}" aria-pressed="${on}" aria-label="أضف للمفضّلة" title="المفضّلة">${on?'★':'☆'}</button>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.stopPropagation();const id=b.dataset.fav,F=FAV(),k=F.indexOf(id),on=k<0;if(on)F.push(id);else F.splice(k,1);save();document.querySelectorAll('[data-fav]').forEach(x=>{if(x.dataset.fav==id){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.textContent=on?'★':'☆'}});toast(on?'انضافت للمفضّلة':'انشالت من المفضّلة');if(location.hash=='#words'&&wT=='fav')words()},true);
@@ -5713,7 +5755,7 @@ function tTimer(){clearInterval(TK.iv);TK.iv=setInterval(()=>{const left=TK.end-
  else{clearInterval(TK.iv);TK.iv=null}},250)}
 function tPrep(){TK.ph='prep';TK.end=Date.now()+60000;tTimer();tRender();const n=$('tNotes');if(n)n.focus()}
 function tSpeak(){TK.ph='speak';TK.t0=Date.now();TK.end=TK.t0+120000;TK.text='';TK.typed='';TK.ai=null;TK.micOff=false;tTimer();if(DIC)tMic('p2');else tRender()}
-function tFinish(){if(TK.ph!='speak')return;TK.secs=Math.min(120,Math.round((Date.now()-TK.t0)/1000));TK.ph='done';clearInterval(TK.iv);TK.iv=null;TALK().n++;if(aiReady()=='claude')puterLoad().catch(()=>{});if(TK.rec&&TK.rec.key=='p2')stopDic();tSave();tRender()}
+function tFinish(){if(TK.ph!='speak')return;TK.secs=Math.min(120,Math.round((Date.now()-TK.t0)/1000));TK.ph='done';clearInterval(TK.iv);TK.iv=null;TALK().n++;act('p2');if(aiReady()=='claude')puterLoad().catch(()=>{});if(TK.rec&&TK.rec.key=='p2')stopDic();tSave();tRender()}
 function tSave(){const txt=(TK.text||TK.typed).trim();TALK().done[TK.id]={secs:TK.secs,words:wc(txt),d:today()};save();tOpts()}
 function tMic(key){if(!DIC)return;if(TK.rec){stopDic();return}
  if(key=='p2')TK.micOff=false;dicSink=talkSink;TK.rec={key,text:'',partial:'',t0:Date.now()};
@@ -5758,7 +5800,7 @@ async function tAI(){
  try{const p=tPrompt(c,txt,TK.secs);let v;
   if(!s)v=await aiJSON('You are an IELTS Speaking examiner.',p);else
   if(typeof s.json=='function')v=await s.json(p,{modelTier:'default'});else{const r=await s(p,{modelTier:'default'});const m=/\{[\s\S]*\}/.exec(r&&r.text||'');v=m?JSON.parse(m[0]):null}
-  if(!v||v.overall==null)throw{code:'empty'};if(TK.id!==id)return;TK.ai=v}
+  if(!v||v.overall==null)throw{code:'empty'};if(TK.id!==id)return;TK.ai=v;arr(v.better).forEach(x=>{if(x&&x.from&&txt.toLowerCase().includes(String(x.from).toLowerCase().trim()))fxAdd(x.from,x.to,'')});save()}
  catch(e){if(TK.id!==id)return;if(e&&e.code=='not_granted')SMP=null;TK.aiErr=s?'ما قدر AI يقيّم هلّق، جرّب كمان شوي.':aiFail(e)}
  TK.aiBusy=false;if(location.hash=='#talk')tRender()}
 function tAIHTML(){const v=TK.ai,L=x=>Array.isArray(x)?x.filter(y=>y).slice(0,5):[];
@@ -5846,7 +5888,7 @@ function dCheck(){
  const R=dRef(q.w.e),res=dAlign(R,T);q.res=res;
  const ok=res.filter(x=>x.c=='ok').length,tgBad=res.some(x=>x.r&&x.r.tg&&x.c!='ok');
  S.dict=S.dict||{n:0,ok:0,tot:0};S.dict.n++;S.dict.ok+=ok;S.dict.tot+=R.length;
- missAdd(q.w.id,tgBad?1:-1);S.log[today()]=(S.log[today()]||0)+1;save();dRender()}
+ missAdd(q.w.id,tgBad?1:-1);act('d',ok>=R.length*.9);S.log[today()]=(S.log[today()]||0)+1;save();dRender()}
 $('dTopic').onchange=()=>{S.dTopic=$('dTopic').value;save();dNew(false)};
 $('dLevel').onchange=()=>{S.dLevel=$('dLevel').value;save();dNew(false)};
 $('dAcc').onchange=()=>{S.dAcc=$('dAcc').value;save()};
@@ -5902,7 +5944,7 @@ function grade(id,ok){
  if(!(id in D.w))D.w[id]=ok?1:0;if(!isRecord(S.days))S.days={};S.days[td]=Object.keys(D.w).length;
  const d=next(id,ok?2:0);
  if(ok)s.b=Math.min(7,s.b+1);else{s.b=0;Q.splice(Math.min(Q.length,qi+7),0,id);missAdd(id,1)}
- s.due=td+d;S.log[td]=(S.log[td]||0)+1;save();
+ s.due=td+d;s.u=Math.round(Date.now()/1000);act('w',ok);S.log[td]=(S.log[td]||0)+1;save();
 }
 document.addEventListener('keydown',e=>{if(location.hash!='#cards'||e.repeat||e.key.length!=1||e.target.matches('input,textarea,select')||qi>=Q.length)return;
  if(cPick==null&&'1234'.includes(e.key)){e.preventDefault();pickOpt(+e.key-1)}});
@@ -5946,8 +5988,8 @@ function quiz(){
 }
 function answer(k){
  const q=QZ.qs[QZ.i];q.pick=k;const ok=q.opts[k]==q.ans;
- S.quiz.n++;if(ok){S.quiz.ok++;QZ.ok++}else{QZ.wrong.push(q.w);if(!q.w.fam){const s=S.p[q.w.id];S.p[q.w.id]={b:0,due:today()};if(!s){const nd=newToday();nd.n++;S.newDay=nd}}}
- if(!q.w.fam)missAdd(q.w.id,ok?-1:1);S.log[today()]=(S.log[today()]||0)+1;save();quiz();
+ S.quiz.n++;if(ok){S.quiz.ok++;QZ.ok++}else{QZ.wrong.push(q.w);if(!q.w.fam){const s=S.p[q.w.id];S.p[q.w.id]={b:0,due:today(),u:Math.round(Date.now()/1000)};if(!s){const nd=newToday();nd.n++;S.newDay=nd}}}
+ if(!q.w.fam)missAdd(q.w.id,ok?-1:1);act('q',ok);S.log[today()]=(S.log[today()]||0)+1;save();quiz();
 }
 $('qStart').onclick=makeQuiz;
 
@@ -6127,7 +6169,7 @@ function spEval(reason){
  if(SP.mode=='sent'){words=match(SP.text,h);pct=Math.round(words.filter(r=>r[1]).length/words.length*100);v=pct==100?'ok':pct>=70?'near':'no'}
  else{v=judge(SP.text,SP.alts.length&&!late?SP.alts:[{t:h,c:0}]);pct=v=='ok'?100:v=='near'?60:0;if(many&&v!='ok'){const m=match(SP.text,h);if(!m.every(r=>r[1]))words=m}}
  SP.res={v,words,pct,tip:v=='ok'||SP.mode=='sent'?'':SP.pair?SND[+S.spSnd||0].t:many?'':spTip(SP.text,h)};chime(v=='ok');
- const D=spDay();D.n++;if(v=='ok')D.ok++;
+ const D=spDay();D.n++;if(v=='ok')D.ok++;act('s',v=='ok');
  if(SP.w){const o=S.pron[SP.w.id]||{n:0,best:0};o.n++;o.last=pct;o.best=Math.max(o.best,pct);S.pron[SP.w.id]=o}
  S.log[today()]=(S.log[today()]||0)+1;save();
 }
@@ -6145,7 +6187,7 @@ const BRAVE_WHY='إنت فاتح الموقع على Brave، وBrave بيمنع 
 const braveTip=()=>isBrave?`<p class="small" style="color:var(--red);margin-top:10px;text-align:start">ملاحظة: على Brave المايك غالباً ما رح يشتغل. استعمل Edge أو Chrome لاختبار النطق.</p>`:'';
 const STOP_OK=['stopped','viewer_stopped','completed','hidden',undefined,null,''];
 const stopWhy=r=>STOP_OK.includes(r)?'':' (السبب: '+String(r).slice(0,40)+')'+(isBrave?' — على Brave هاد متوقّع، جرّب Edge أو Chrome.':'');
-const capRefresh=()=>{if(location.hash=='#speak')spRender();if(location.hash=='#exam')exRender();if(location.hash=='#talk')tRender();if(location.hash=='#part1')p1Render()};
+const capRefresh=()=>{if(location.hash=='#speak')spRender();if(location.hash=='#exam')exRender();if(location.hash=='#talk')tRender();if(location.hash=='#part1')p1Render();if(location.hash=='#mock')mkRender()};
 function micNote(){
  if(capState=='wait')return'<p class="mut small" style="margin-top:12px">عم جهّز المايك… ممكن ياخد لحد دقيقة أول مرة.</p>';
  let why;
@@ -6344,7 +6386,7 @@ function qHTML(q,key){
  return`<div class="qq">${n}<div style="flex:1"><div lang="en" dir="ltr">${esc(q.q)}</div><div class="ch" lang="en" dir="ltr">${opts.map((o,j)=>`<label class="${ch&&j==q.a?'right':ch&&v==j?'wrong':''}"><input type="radio" name="${key}" value="${j}" data-a="${key}"${v==j?' checked':''}${ch?' disabled':''}> ${q.t=='mc'?'ABCD'[j]+'  ':''}${esc(o)}</label>`).join('')}</div></div>${mark}</div>`;
 }
 function allQs(){let n=0;const L=[];if(EX.k=='L')EX.t.L.forEach(p=>p.qs.forEach(q=>L.push([q,'q-'+(++n)])));if(EX.k=='R')EX.t.R.groups.forEach(g=>g.qs.forEach(q=>L.push([q,'q-'+(++n)])));return L}
-function exCheck(){const L=allQs();let s=0;L.forEach(([q,k])=>{const v=EX.ans[k];if(q.t=='gap'?q.a.map(normA).includes(normA(v||'')):v==q.a)s++});EX.checked=true;EX.score=s+' / '+L.length;S.exs=S.exs||{};S.exs[EX.t.id+EX.k]=EX.score;save();stopAudio();exRender();scrollTo(0,0)}
+function exCheck(){const L=allQs();let s=0;L.forEach(([q,k])=>{const v=EX.ans[k];if(q.t=='gap'?q.a.map(normA).includes(normA(v||'')):v==q.a)s++});EX.checked=true;EX.score=s+' / '+L.length;S.exs=S.exs||{};S.exs[EX.t.id+EX.k]=EX.score;act('ex');save();stopAudio();exRender();scrollTo(0,0)}
 function recBtn(key){if(!DIC)return'';const on=REC&&REC.key==key;return`<button class="btn${on?' recon':''}" data-rec="${key}">${on?'وقّف التسجيل':'سجّل جوابك'}</button>`}
 function recOut(key){const r=(S.spk||{})[key],live=REC&&REC.key==key;
  if(live)return`<div class="rec" id="rec-live" lang="en" dir="ltr">${esc((REC.text+' '+REC.partial).trim())||'…'}</div>`;
@@ -6527,7 +6569,7 @@ function gramTest(){
  :`<div class="opts">${o.opts.map((z,j)=>`<button class="opt ${done?(z==acc[0]?'right':z==o.pick?'wrong':''):''}" data-k="${j}"${done?' disabled':''}><span class="bb">${'ABC'[j]}</span><span lang="en" dir="${/بدون/.test(z)?'rtl':'ltr'}">${esc(z)}</span></button>`).join('')}</div>`}
  ${done?`<div class="fb" role="status">${o.ok?'<b style="color:var(--ok)">صح!</b>':`<b style="color:var(--red)">غلط.</b> الجواب: <b class="ge" lang="en" dir="ltr">${esc(acc[0])}</b>`}<p style="margin:6px 0">${gAr(why)}</p><span class="small mut">القاعدة: ${gName(o.x)}</span></div><div class="row" style="margin-top:14px"><button class="btn main" id="gN">${t.i+1<t.qs.length?'السؤال التالي':'شوف النتيجة'}</button><button class="btn" id="gWhy">شرح القاعدة</button><button class="btn aibtn" id="gAsk"><svg class="sym" aria-hidden="true"><use href="#iAsk"/></svg>اسأل AI</button></div>`:''}`;
  if(done){$('gAsk').onclick=()=>aiQuestion(o);$('gWhy').onclick=()=>gOpen(o.x.i);$('gN').onclick=()=>{t.i++;gramTest();scrollTo(0,0)};$('gN').focus({preventScroll:true});$('gN').scrollIntoView({block:'nearest'});return}
- const ans=(v,ok)=>{o.pick=v;o.ok=ok;chime(ok);gS().p[o.id]=ok?1:0;S.log[today()]=(S.log[today()]||0)+1;save();gramTest()};
+ const ans=(v,ok)=>{o.pick=v;o.ok=ok;chime(ok);gS().p[o.id]=ok?1:0;if(!ok)errNew('g:'+o.id);act('g',ok);S.log[today()]=(S.log[today()]||0)+1;save();gramTest()};
  if(k=='t'){$('gF').onsubmit=e=>{e.preventDefault();const v=$('gI').value;if(!gNorm(v)){$('gI').focus();return}ans(v,acc.some(a=>gNorm(a)==gNorm(v)))};$('gIdk').onclick=()=>ans('',false);if(t.i)$('gI').focus({preventScroll:true})}
  else box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=o.opts[+b.dataset.k];ans(v,v==acc[0])});
 }
@@ -6721,7 +6763,7 @@ async function essGo(key,task,data,min,draw){
  const txt=(S.wd[key]||'').trim();if(WR.busy||wc(txt)<20){if(!WR.busy)toast('اكتب 20 كلمة على الأقل');return}
  WR.busy=key;WR.err='';draw();
  try{const v=await aiJSON('You are an experienced IELTS Writing examiner.',essPrompt(task,txt,data,min));if(v.overall==null)throw{code:'empty'};
-  const r=wrS().r;delete r[key];r[key]={v,t:txt,d:today()};Object.keys(r).slice(0,-12).forEach(k=>delete r[k]);wrS().n++;S.log[today()]=(S.log[today()]||0)+1;save()}
+  const r=wrS().r;delete r[key];r[key]={v,t:txt,d:today()};Object.keys(r).slice(0,-12).forEach(k=>delete r[k]);arr(v.errors).forEach(x=>{if(x&&x.from&&txt.toLowerCase().includes(String(x.from).toLowerCase().trim()))fxAdd(x.from,x.to,x.why)});wrS().n++;S.log[today()]=(S.log[today()]||0)+1;save()}
  catch(e){WR.err=aiFail(e);WR.errK=key}
  WR.busy=false;draw()}
 const essOut=(key)=>{const r=wrS().r[key],b=WR.busy==key;return`<div class="row" style="margin-top:10px">${aiReady()?`<button class="btn main" data-ess="${key}"${WR.busy?' disabled':''}>${b?'AI عم يصحّح… ممكن ياخد شوي':'خلّي AI يصحّح'}</button>`:''}</div>${aiReady()?'':aiOff}${WR.err&&WR.errK==key?`<p class="small" role="alert" style="color:var(--red)">${esc(WR.err)}</p>`:''}${r&&isRecord(r.v)?(r.t!=(S.wd[key]||'').trim()?'<p class="small mut">عدّلت المقال بعد هالتصحيح. اضغط كمان مرة لتصحيح جديد.</p>':'')+essHTML(r.v,String(r.t||'')):''}`};
@@ -6749,9 +6791,9 @@ async function wrOne(){
  const tips=wCheck(t);if(!usesWord(t,w.w))tips.unshift(`ما استعملت الكلمة <bdi lang="en">${esc(w.w)}</bdi>.`);WR.err='';WR.res={tips};
  if(aiReady()){WR.busy='one';WR.res=null;wrRender();
   try{const v=await aiJSON('You are a precise, kind English teacher for Arabic speakers.',`The learner had to write one sentence using "${w.w}" (${w.p||''}, meaning: ${w.a}).\nSentence: """${t}"""\nIs it correct English, with this word used correctly and in this meaning? Ignore small style choices. Return JSON only:\n{"ok":true,"corrected":"...","why":"...","natural":"..."}\n"corrected": the sentence with the fewest changes needed (the same sentence if it is correct). "why": one or two short sentences in simple Levantine Arabic explaining the mistake, or what was good. "natural": one more natural or stronger version in English.`);
-   if(typeof v.ok!='boolean')throw{code:'empty'};if(WR.w!==w)return;WR.res={tips:v.ok?tips.filter(x=>!/ما استعملت/.test(x)):tips,v,good:v.ok};chime(v.ok);wrS().n++;S.log[today()]=(S.log[today()]||0)+1;save()}
-  catch(e){if(WR.w!==w)return;WR.err=aiFail(e);WR.errK='one';WR.res={tips}}
-  finally{WR.busy=false}}
+   if(typeof v.ok!='boolean')throw{code:'empty'};if(WR.w!==w)return;WR.res={tips:v.ok?tips.filter(x=>!/ما استعملت/.test(x)):tips,v,good:v.ok};chime(v.ok);act('wr',v.ok);if(!v.ok)fxAdd(t,v.corrected,v.why);wrS().n++;S.log[today()]=(S.log[today()]||0)+1;save()}
+  catch(e){if(WR.w!==w)return;WR.err=aiFail(e);WR.errK='one';WR.res={tips};act('wr')}
+  finally{WR.busy=false}}else act('wr');
  if(location.hash=='#write')wrRender()}
 const wrOpen=()=>{wrRender();if(aiReady()=='claude')puterLoad().catch(()=>{})};
 $('wrBox').addEventListener('submit',e=>{e.preventDefault();wrOne()});
@@ -6759,7 +6801,7 @@ $('wrBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.wm){WR.mode=d.wm;WR.err='';wrRender()}else if(d.wnext){wrWord();wrRender();$('wrT').focus()}
  else if(d.wchk){const t=$('wrX').value;$('wrC').innerHTML=wc(t)<5?'<p class="small mut">اكتب شوي بالأول.</p>':wTips(wCheck(t,true))}
  else if(d.ess){const x=ESS.find(x=>'w'+x.id==d.ess);essGo(d.ess,x.q,'',250,()=>{if(location.hash=='#write'&&WR.mode=='ess')wrRender()})}});
-$('wrBox').addEventListener('input',e=>{if(e.target.id=='wrT')WR.txt=e.target.value;if(e.target.id=='wrX'){const n=wc(e.target.value);S.wd['w'+WR.id]=e.target.value;wrS().last=WR.id;save();$('wrN').textContent=n;$('wrB').style.width=Math.min(100,n/2.5)+'%'}});
+$('wrBox').addEventListener('input',e=>{if(e.target.id=='wrT')WR.txt=e.target.value;if(e.target.id=='wrX'){const n=wc(e.target.value);S.wd['w'+WR.id]=e.target.value;wrS().last=WR.id;save();$('wrN').textContent=n;$('wrB').style.width=Math.min(100,n/2.5)+'%';if(n>=200&&wrS().ed!=WR.id+today()){wrS().ed=WR.id+today();act('es')}}});
 $('wrBox').addEventListener('change',e=>{if(e.target.id=='wrE'){WR.id=wrS().last=e.target.value;save();wrRender()}});
 
 /* ---------- speaking part 1 ---------- */
@@ -6782,7 +6824,7 @@ const p1Rec=i=>{if(!DIC)return;if(P1.rec){stopDic();return}quiet();dicSink=p1Sin
  Promise.resolve(p).catch(e=>{P1.rec=null;micFail(e);if(capWhy!='denied')toast('ما قدرت أشغّل المايك'+micCode(e));p1Render()})};
 const p1Live=()=>{const r=P1.rec,el=$('p1Live');if(r&&el)el.textContent=(r.text+' '+r.part).trim()||'…'};
 const p1Sink={partial:t=>{if(P1.rec){P1.rec.part=t;p1Live()}},final:t=>{if(P1.rec){P1.rec.text=(P1.rec.text+' '+t).trim();P1.rec.part='';p1Live()}},
- state:(s,w)=>{if(s!='idle'||!P1.rec)return;const r=P1.rec;P1.rec=null;const t=(r.text+' '+r.part).trim();if(t){P1.a[r.i]={t,s:Math.round((Date.now()-r.t0)/1000)};P1.res=null;S.log[today()]=(S.log[today()]||0)+1;save()}else toast('ما سمعت شي'+stopWhy(w));if(location.hash=='#part1')p1Render()}};
+ state:(s,w)=>{if(s!='idle'||!P1.rec)return;const r=P1.rec;P1.rec=null;const t=(r.text+' '+r.part).trim();if(t){P1.a[r.i]={t,s:Math.round((Date.now()-r.t0)/1000)};P1.res=null;act('p1');S.log[today()]=(S.log[today()]||0)+1;save()}else toast('ما سمعت شي'+stopWhy(w));if(location.hash=='#part1')p1Render()}};
 const p1Tip=a=>{const n=wc(a.t);return n<10?'قصير. زيد سبب أو مثال.':n>70?'طويل شوي. بالجزء الأول جملتين لتلاتة بيكفّوا.':/\b(because|since|so|for example|for instance|as)\b/i.test(a.t)?'طول ممتاز، وفيه سبب أو مثال.':'الطول منيح. زيد because أو for example.'};
 function p1Render(){
  const box=$('p1Box'),T1=PQ[P1.t],q=T1.q[P1.i],a=P1.a[P1.i],on=!!P1.rec,end=P1.i>=T1.q.length,done=Object.keys(P1.a).length;
@@ -6804,6 +6846,470 @@ $('p1Box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.pm)p1Rec(P1.i);else if(d.pn){if(P1.rec)stopDic();P1.i++;if(P1.i>=PQ[P1.t].q.length&&aiReady()=='claude')puterLoad().catch(()=>{});p1Render()}else if(d.pg)p1Grade();else if(d.pr){p1Set(P1.t);p1Render()}else if(d.px){p1Set((P1.t+1)%PQ.length);p1Render()}});
 $('p1Box').addEventListener('change',e=>{if(e.target.id=='p1T'){p1Set(+e.target.value);p1Render()}});
 
+/* ---------- what was done each day, skill by skill: used by the daily lesson and the weekly report ---------- */
+/* act[day][skill] = [times, right, times that could be right or wrong]; act[day].t = seconds of study */
+const actS=()=>{if(!isRecord(S.act))S.act={};return S.act};
+const actD=(d=today())=>{const A=actS();if(!isRecord(A[d])){if(d!=today())return{};A[d]={};Object.keys(A).forEach(k=>{if(+k<d-62)delete A[k]})}return A[d]};
+const act=(k,ok)=>{const D=actD(),r=Array.isArray(D[k])?D[k]:(D[k]=[0,0,0]);r[0]++;if(ok!=null){r[2]++;if(ok)r[1]++}setTimeout(()=>{save();lesBar()},0)};
+let lastUse=Date.now();['pointerdown','keydown','scroll'].forEach(n=>addEventListener(n,()=>{lastUse=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.hidden||Date.now()-lastUse>150000)return;const D=actD();D.t=(D.t||0)+15;save()},15000);
+
+/* ---------- plan and the daily lesson ---------- */
+const planS=()=>{const p=S.plan=isRecord(S.plan)?S.plan:{};if(![10,15,30].includes(p.min))p.min=15;if(!(p.goal>=5&&p.goal<=9))p.goal=7;if(!(+p.exam>0))p.exam=0;return p};
+const daysTo=()=>{const e=planS().exam;return e&&e>=today()?e-today():null};
+const dayStr=d=>new Date(d*864e5).toISOString().slice(0,10),dayNum=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:0};
+const wkDay=(d,w='long')=>new Date(d*864e5).toLocaleDateString('ar',{weekday:w,timeZone:'UTC'});
+const dys=n=>n==1?'يوم واحد':n==2?'يومين':n<=10?n+' أيام':n+' يوم';
+const micable=()=>!!DIC||!!(window.SpeechRecognition||window.webkitSpeechRecognition)&&!isBrave&&capWhy!='denied'&&navigator.onLine!==false;
+const toView=h=>{if(location.hash=='#'+h)route(true);else location.hash=h};
+const ST={
+ w:{t:'كلمات',u:n=>n+' '+kal(n),v:['cards'],go:()=>{startSession();toView('cards')}},
+ fx:{t:'أخطاءك السابقة',u:n=>n+(n<=10?' أسئلة':' سؤال'),v:['errs'],go:s=>{const L=errDue().length,left=s.n-stepN(s);if(!L||left<1){s.x=1;save();tlGo();return}errStart(left)}},
+ g:{t:'قواعد',u:n=>n+(n<=10?' أسئلة':' سؤال'),v:['gram','gtest'],go:s=>{if(GT&&GT.i<GT.qs.length)return toView('gtest');const g=gS(),lv=g.lv=='all'?'B1':g.lv,A=GRAM.filter(x=>x.l==lv),nx=A.find(x=>x.i==g.last&&!gRead(x))||A.find(x=>!gRead(x));if(nx&&!stepN(s))gOpen(nx.i);else gMix(Math.max(1,s.n-stepN(s)))}},
+ s:{t:'نطق',u:n=>n+' '+kal(n),v:['speak'],go:()=>toView('speak')},
+ wr:{t:'كتابة',u:n=>n==2?'جملتين':n+' جمل',v:['write'],go:()=>{WR.mode='one';toView('write')}},
+ rd:{t:'قراءة',u:()=>'نص وأسئلته',v:['read'],go:()=>{rdPick();toView('read')}},
+ p1:{t:'محادثة',u:n=>n+' أجوبة قصيرة',v:['part1'],go:()=>toView('part1')},
+ d:{t:'إملاء استماع',u:n=>n+' جمل',v:['dict'],go:()=>toView('dict')},
+ mk:{t:'مقابلة قصيرة',u:()=>'حوالي 5 دقايق',v:['mock'],go:()=>toView('mock')},
+ es:{t:'مقال',u:()=>'200 كلمة أو أكتر',v:['write'],go:()=>{WR.mode='ess';toView('write')}},
+ ex:{t:'نموذج امتحان',u:()=>'قسم استماع أو قراءة',v:['exams','exam'],go:()=>toView('exams')}};
+const stepN=s=>s.k=='w'?doneOn(today()):(actD()[s.k]||[0])[0],stepOK=s=>!!s.x||stepN(s)>=s.n;
+const nearExam=d=>{const e=planS().exam;return!!e&&e>=d&&e-d<=21};
+/* one skill a day, so the week covers everything; the last three weeks lean on exam work */
+const skillOf=d=>{const m=planS().min;let k=(nearExam(d)?['ex','mk','es','rd','ex','wr','mk']:['rd','wr','p1','d','rd','wr','mk'])[d%7];
+ if(m==10)k={mk:'p1',es:'wr',ex:'rd'}[k]||k;
+ if((k=='p1'||k=='mk')&&!micable())k=d%2?'wr':'rd';if(k=='d'&&navigator.onLine===false&&!hasGB())k='wr';return k};
+const SKN={wr:2,rd:1,p1:3,d:3,mk:1,es:1,ex:1};
+const wordGoal=()=>{const p=planS(),b={10:8,15:12,30:20}[p.min],d=daysTo();return d?Math.min(Math.round(b*1.5),Math.max(b,Math.ceil(pool('all').filter(w=>!S.p[w.id]).length/d))):b};
+function tlS(){
+ if(isRecord(S.tl)&&S.tl.d==today()&&Array.isArray(S.tl.s)&&S.tl.s.length&&S.tl.s.every(x=>x&&ST[x.k]))return S.tl;
+ const m=planS().min,t=today(),L=[],add=(k,n)=>{if(n>0&&!L.some(x=>x.k==k))L.push({k,n})},av=pool(S.topic).filter(w=>!S.p[w.id]||S.p[w.id].due<=t).length+doneOn(t);
+ add('w',Math.min(wordGoal(),av));add('fx',Math.min(errDue().length,{10:3,15:5,30:10}[m]));
+ if(m>10||t%2)add('g',{10:4,15:6,30:10}[m]);if(m>10&&micable())add('s',m==30?5:3);
+ if(m>10||!(t%2)){const k=skillOf(t);add(k,SKN[k])}if(m==30)for(const k of [skillOf(t+2),'rd','wr'])if(L.length<6&&!L.some(x=>x.k==k)){add(k,SKN[k]);break}
+ S.tl={d:t,s:L,i:0,on:false};return S.tl}
+function tlGo(){const T=tlS(),i=T.s.findIndex(s=>!stepOK(s));if(i<0){T.on=false;save();toView('today');return}T.i=i;T.on=true;save();ST[T.s[i].k].go(T.s[i]);setTimeout(lesBar,0)}
+function lesBar(){
+ const el=$('lesBar'),v=location.hash.slice(1),T=isRecord(S.tl)&&S.tl.d==today()?S.tl:null,s=T&&T.on&&T.s[T.i];
+ el.hidden=!s||!v||['home','today','week'].includes(v)||!V.includes(v);if(el.hidden){el.innerHTML='';return}
+ const ok=stepOK(s),last=T.s.every(stepOK),here=ST[s.k].v.includes(v)&&!(v=='errs'&&!ER),n=Math.min(s.n,stepN(s));
+ const h=`<div class="wrap"><span><b>درس اليوم ${T.i+1}/${T.s.length}</b> · ${ST[s.k].t}${s.n>1?` <bdi dir="ltr">${n}/${s.n}</bdi>`:''}${ok?' ✓':''}</span><button class="btn${ok||!here?' main':''}" data-lb="${ok?'next':here?'skip':'back'}">${ok?(last?'خلّصت!':'الخطوة الجاية'):here?'تخطّى':'ارجع للدرس'}</button><button class="lbx" data-lb="off" aria-label="وقّف الدرس">×</button></div>`;
+ if(el.innerHTML!=h)el.innerHTML=h}
+$('lesBar').onclick=e=>{const b=e.target.closest('[data-lb]');if(!b)return;const T=tlS(),k=b.dataset.lb,s=T.s[T.i];
+ if(k=='off'){T.on=false;save();lesBar();toast('وقف الدرس. بتكمّله من الرئيسية.');return}
+ if(k=='skip')s.x=1;if(k=='back'){ST[s.k].go(s);setTimeout(lesBar,0);return}tlGo()};
+const planLine=()=>{const d=daysTo(),e=planS().exam;return d!=null?(d?`باقي ${dys(d)} عالامتحان`:'امتحانك اليوم، بالتوفيق!'):e?'موعد امتحانك مرق، حط موعد جديد':'حط موعد امتحانك'};
+/* home: one clear thing to do */
+function homeToday(){
+ const T=tlS(),L=T.s,left=L.filter(s=>!stepOK(s)).length,done=L.length-left;
+ $('hT').innerHTML=`<h2>${left?'درس اليوم':'خلّصت درس اليوم ✓'}</h2><p class="tdots">${L.map(s=>`<span class="${stepOK(s)?'ok':''}">${stepOK(s)?'✓ ':''}${ST[s.k].t}</span>`).join('')}</p>
+ <button class="btn main go" data-tg="${left?'go':'more'}">${left?(done?'كمّل الدرس':`ابدأ، حوالي ${planS().min} دقيقة`):'شوف تقرير الأسبوع'}</button>
+ <a class="tplan" href="#today">${planLine()}</a>`}
+$('hT').onclick=e=>{const b=e.target.closest('[data-tg]');if(b)b.dataset.tg=='go'?tlGo():toView('week')};
+function todayRender(){
+ const p=planS(),T=tlS(),left=T.s.filter(s=>!stepOK(s)).length,d=daysTo(),need=p.goal<=6?1:p.goal<=7.5?2:3;
+ $('tdBox').innerHTML=`<h2>${left?'درس اليوم':'خلّصت درس اليوم ✓'}</h2><div class="glist">${T.s.map((s,i)=>`<div class="gitem tstep${stepOK(s)?' ok':''}"><span><b>${ST[s.k].t}</b><small class="aid">${ST[s.k].u(s.n)}</small></span><i>${s.x&&stepN(s)<s.n?'تخطّيتها':stepOK(s)?'✓':s.n>1?`<bdi dir="ltr">${Math.min(s.n,stepN(s))}/${s.n}</bdi>`:''}</i></div>`).join('')}</div>
+ ${left?'<button class="btn main go" style="width:100%" id="tdGo">'+(left<T.s.length?'كمّل الدرس':'ابدأ الدرس')+'</button>':'<p class="wok">أحسنت! ارجع بكرا لدرس جديد.</p>'}
+ <div class="panel tset"><h3 style="margin-top:0">خطتي</h3><div class="row"><div><label for="pEx">موعد الامتحان</label><input type="date" id="pEx" min="${dayStr(today())}" value="${p.exam?dayStr(p.exam):''}"></div><div><label for="pGo">العلامة اللي بدك ياها</label><select id="pGo">${[5,5.5,6,6.5,7,7.5,8,8.5,9].map(x=>`<option${x==p.goal?' selected':''}>${x}</option>`).join('')}</select></div><div><label for="pMi">وقتك كل يوم</label><select id="pMi">${[10,15,30].map(x=>`<option value="${x}"${x==p.min?' selected':''}>${x} دقيقة</option>`).join('')}</select></div></div>
+ <p class="small mut" style="margin:12px 0 0">${p.exam?planLine()+'. ':'بدون موعد كمان بيمشي الحال. '}${d!=null?(d<=21?'هلّق وقت النماذج والمقابلات.':'بآخر 3 أسابيع بيزيدوا النماذج والمقابلات.')+' ':''}كل يوم ${wordGoal()} ${kal(wordGoal())}.</p>
+ ${S.level!='all'&&+S.level<need?`<p class="small" style="margin:8px 0 0">لعلامة ${p.goal} بتحتاج كمان كلمات <bdi lang="en">${LVS[need]}</bdi>. <button class="alink" id="pLv" data-l="${need}">حوّل مستوى الكلمات</button></p>`:''}</div>
+ <h3>الأيام الجاية</h3><div class="tweek">${[1,2,3,4,5,6,7].map(i=>{const x=today()+i;return`<div><span>${i==1?'بكرا':wkDay(x)}</span><b>${p.exam==x?'الامتحان':ST[skillOf(x)].t}</b></div>`}).join('')}</div><p class="small mut">ومع كل يوم كلمات وقواعد وأخطاءك السابقة.</p>`}
+$('tdBox').onclick=e=>{if(e.target.id=='tdGo')tlGo();if(e.target.id=='pLv'){S.level=e.target.dataset.l;dropSession();S.tl=null;save();todayRender();toast('تغيّر المستوى')}};
+$('tdBox').onchange=e=>{const p=planS(),i=e.target.id;if(i=='pEx'){const d=dayNum(e.target.value);if(d&&d<today()){toast('هالتاريخ مرق');e.target.value='';return}p.exam=d}else if(i=='pGo')p.goal=+e.target.value;else if(i=='pMi')p.min=+e.target.value;else return;
+ const on=S.tl&&S.tl.on;S.tl=null;tlS().on=!!on;S.tl.i=Math.max(0,S.tl.s.findIndex(s=>!stepOK(s)));save();todayRender();const n=$(i);if(n)n.focus({preventScroll:true});toast('انحفظت الخطة')};
+
+/* ---------- mistakes notebook: one view over every place a mistake is kept ---------- */
+/* S.fx: writing and speaking corrections. S.err.m[key]={b,d}: when to ask again. S.err.x: mistakes already mastered or removed */
+const fxS=()=>S.fx=Array.isArray(S.fx)?S.fx.filter(x=>isRecord(x)&&typeof x.f=='string'&&typeof x.t=='string'&&x.i):[];
+const errS=()=>{const e=S.err=isRecord(S.err)?S.err:{};for(const k of ['m','x'])if(!isRecord(e[k]))e[k]={};if(!(e.n>=0))e.n=0;return e};
+const errNew=key=>{const e=errS();e.m[key]={b:0,d:today(),a:today()};delete e.x[key]};
+const fxAdd=(f,t,w)=>{f=String(f||'').trim();t=String(t||'').trim();if(!f||!t||gNorm(f)==gNorm(t)||f.length>200||t.length>240)return;const L=fxS();if(L.some(x=>x.f==f))return;L.push({i:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),f,t,w:String(w||'').slice(0,240)});S.fx=L.slice(-80)};
+const errList=()=>[...Object.keys(MISS()).filter(isHard).map(byId).filter(Boolean).map(w=>({key:'w:'+w.id,k:'w',w})),...gQs(GRAM).filter(o=>gS().p[o.id]===0).map(o=>({key:'g:'+o.id,k:'g',o})),...fxS().map(f=>({key:'s:'+f.i,k:'s',f}))];
+const errDue=()=>{const m=errS().m;return errList().filter(x=>!m[x.key]||m[x.key].d<=today())};
+const errClear=x=>{const e=errS();if(x.k=='w')delete MISS()[x.w.id];else if(x.k=='g')gS().p[x.o.id]=1;else S.fx=fxS().filter(y=>y.i!=x.f.i);delete e.m[x.key];e.x[x.key]=today()};
+let ER=null,erF='all',erN=40;
+const gapQ=w=>gapOf(w.e||'')?esc(w.e).replace(/\{.+?\}/,'_____'):'';
+function errQ(x){
+ const b=(errS().m[x.key]||{}).b||0;let q;
+ if(x.k=='w'){const w=x.w;if(!b){const o=[w.a];for(const y of shuffle(all().filter(y=>y.id!=w.id&&y.a!=w.a)).sort((p,r)=>(r.p==w.p)-(p.p==w.p))){if(o.length==4)break;if(!o.includes(y.a))o.push(y.a)}q={h:'شو معناها؟',big:w.w,en:1,opts:shuffle(o),ans:w.a,rtl:1}}
+  else q={h:'اكتب الكلمة بالإنجليزي',big:w.a,sub:gapQ(w),ans:w.w,ok:[w.w,gapOf(w.e||'')||w.w]};q.why=w.e?`<p class="en" lang="en">${exHTML(w.e)}</p>`:''}
+ else if(x.k=='g'){const[k,st,acc,why]=x.o.q;q={h:k=='s'?'أي جملة صح؟':k=='c'?'اختار الجواب الصح':'اكتب الجواب بالفراغ',big:k=='s'?'':st,en:1,sm:1,ans:acc[0],ok:acc,opts:k=='t'?null:shuffle(x.o.q[2].slice()),why:`<p>${gAr(why)}</p>`}}
+ else{const f=x.f,ty=b&&wc(f.t)<=8;q={h:ty?'صلّح هالغلطة':'أي وحدة صح؟',big:ty?f.f:'',en:1,sm:1,ans:f.t,ok:[f.t],opts:ty?null:shuffle([f.f,f.t]),why:f.w?`<p>${esc(f.w)}</p>`:''}}
+ return{x,...q,pick:null,right:null}}
+function errStart(n){const L=shuffle(errDue()).slice(0,n||10);if(!L.length){toast('ما في أخطاء للمراجعة هلّق');return}ER={L:L.map(errQ),i:0,n:0,ok:0};toView('errs')}
+function errAns(v,ok){
+ const q=ER.L[ER.i],e=errS(),x=q.x;q.pick=v;q.right=ok;ER.n++;chime(ok);
+ if(ok){ER.ok++;const b=q.again?0:((e.m[x.key]||{}).b||0)+1;if(b>=3){errClear(x);e.n++;q.gone=1}else e.m[x.key]={b,d:today()+(q.again?1:[0,2,5][b]),a:today()}}
+ else{e.m[x.key]={b:0,d:today(),a:today()};if(!q.again)ER.L.push({...errQ(x),again:1})}
+ S.log[today()]=(S.log[today()]||0)+1;act('fx',ok);save();errRender()}
+function errRender(){
+ const box=$('erBox'),m=errS().m;
+ if(ER){
+  if(ER.i>=ER.L.length){box.innerHTML=`<div class="prompt"><div class="score">${ER.ok}<span style="font-size:.4em" class="mut"> / ${ER.n}</span></div><p style="margin-top:10px">الغلطات اللي صلّحتها بترجع بعد كم يوم لنتأكد إنك حفظتها.</p></div><div class="row"><button class="btn main" data-eb="list">الدفتر</button></div>`;ER=null;return}
+  const q=ER.L[ER.i],dn=q.right!==null;
+  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${ER.i+1} من ${ER.L.length}</span><button class="chip" data-eb="list">الدفتر</button></div><div class="bar"><i style="width:${ER.i/ER.L.length*100}%"></i></div>
+  <div class="prompt"><p class="mut small">${q.h}</p>${q.big?`<div class="${q.sm?'ex':'word'}"${q.en?' lang="en" dir="ltr"':''} style="margin:auto;${q.sm?'font-size:20px':'font-size:32px'}">${esc(q.big)}</div>`:''}${q.sub?`<p class="ex" lang="en" dir="ltr" style="margin:10px auto 0">${q.sub}</p>`:''}</div>
+  ${q.opts?`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${dn?o==q.ans?'right':o==q.pick?'wrong':'':''}" data-eo="${i}"${dn?' disabled':''}><span class="bb">${'ABCD'[i]}</span><span${q.rtl?'':' lang="en" dir="'+(/بدون/.test(o)?'rtl':'ltr')+'"'}>${esc(o)}</span></button>`).join('')}</div>`:`<form id="erFm" class="row gform"><input id="erI" aria-label="جوابك" lang="en" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type here"${dn?` disabled value="${esc(q.pick)}"`:''}>${dn?'':'<button class="btn main" type="submit">افحص</button><button class="btn" type="button" data-eb="idk">ما بعرف</button>'}</form>`}
+  ${dn?`<div class="fb" role="status"><b style="color:var(--${q.right?'ok':'red'})">${q.right?(q.gone?'صح! أتقنتها وانشالت من الدفتر.':'صح!'):'غلط.'}</b>${q.right?'':` الجواب: <bdi><b>${esc(q.ans)}</b></bdi>`}${q.why||''}</div><div class="row" style="margin-top:14px"><button class="btn main" data-eb="next">التالي</button></div>`:''}`;
+  const n=dn?box.querySelector('[data-eb=next]'):$('erI');if(n)n.focus({preventScroll:true});return}
+ const A=errList(),due=A.filter(x=>!m[x.key]||m[x.key].d<=today()).length,pr=spWeak(),L=A.filter(x=>erF=='all'||x.k==erF),c=k=>A.filter(x=>x.k==k).length,en=errS().n;
+ const tabs=[['all','الكل',A.length],['w','كلمات',c('w')],['g','قواعد',c('g')],['s','كتابة وحكي',c('s')],['p','نطق',pr.length]].filter(t=>t[0]=='all'||t[2]);
+ const row=x=>{const X=`<button class="x" data-ex="${esc(x.key)}">شيلها</button>`;return x.k=='w'?`<div class="erow"><div><p class="en" lang="en"><b>${esc(x.w.w)}</b></p><p class="small mut">${esc(x.w.a)}</p></div>${X}</div>`:x.k=='g'?`<div class="erow"><div><p class="en" lang="en">${esc(x.o.q[0]=='s'?x.o.q[2][0]:x.o.q[1].replace(/\s*\([^()]*[\u0600-\u06FF][^()]*\)\s*$/,'').replace(/___/g,'…'))}</p><p class="small mut">${esc(x.o.x.a)}</p></div>${X}</div>`:`<div class="erow"><div class="wfix" style="border:0;padding:0"><p class="en"><s>${esc(x.f.f)}</s></p><p class="en"><b>${esc(x.f.t)}</b></p>${x.f.w?`<p class="small mut">${esc(x.f.w)}</p>`:''}</div>${X}</div>`};
+ box.innerHTML=`<h2>دفتر أخطائي</h2>${!A.length&&!pr.length?`<p class="mut">الدفتر فاضي${en?`. أتقنت ${en} من أخطائك!`:'. أي غلطة بالكلمات أو القواعد أو الكتابة أو النطق بتتسجّل هون لحالها.'}</p><a class="btn main gbtn" href="#home">الرئيسية</a>`:
+ `<p class="mut">جاوب كل غلطة صح 3 مرات، بأيام مختلفة، وبتنشال لحالها.${en?` أتقنت ${en} لهلّق.`:''}</p>${due?`<button class="btn main big" data-eb="go" style="width:100%">راجع أخطاء اليوم (${Math.min(10,due)}${due>10?` من ${due}`:''})</button>`:A.length?'<p class="wok">ما في أخطاء للمراجعة اليوم.</p>':''}
+ <div class="chips" role="group" aria-label="نوع الأخطاء">${tabs.map(([k,t,n])=>`<button class="chip${erF==k?' on':''}" aria-pressed="${erF==k}" data-ef="${k}">${t} (${n})</button>`).join('')}</div>
+ ${erF=='p'?`<div class="chips">${pr.slice(0,40).map(w=>`<button class="chip" data-say="${esc(w.w)}" lang="en">${esc(w.w)}</button>`).join('')}</div><button class="btn main" data-eb="pron">تدرّب على نطقها</button>`:`<div>${L.slice(0,erN).map(row).join('')}</div>${L.length>erN?'<button class="btn" data-eb="more">اعرض كمان</button>':''}`}`}`}
+$('erBox').onsubmit=e=>{e.preventDefault();const q=ER.L[ER.i],v=$('erI').value.trim();if(!v)return;const n=s=>q.x.k=='w'?toks(s).join(' '):gNorm(s);errAns(v,q.ok.some(a=>n(a)==n(v)))};
+$('erBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.eo!=null){const q=ER.L[ER.i],v=q.opts[+d.eo];errAns(v,v==q.ans)}
+ else if(d.ef){erF=d.ef;erN=40;errRender()}
+ else if(d.ex){const x=errList().find(y=>y.key==d.ex);if(x){errClear(x);save();errRender();toast('انشالت')}}
+ else if(d.eb=='go')errStart(10);else if(d.eb=='idk')errAns('',false);else if(d.eb=='next'){ER.i++;errRender();scrollTo(0,0);lesBar()}else if(d.eb=='more'){erN+=60;errRender()}else if(d.eb=='list'){ER=null;errRender();lesBar()}
+ else if(d.eb=='pron'){SP.mode='weak';spGo();toView('speak')}};
+
+/* ---------- weekly report ---------- */
+const AREA={w:['الكلمات','cards'],g:['القواعد','grammar'],s:['النطق','speak'],d:['الإملاء','dict'],rd:['القراءة','read'],wr:['الكتابة','write'],sp:['المحادثة','mock'],fx:['مراجعة الأخطاء','errs']};
+const AOF={w:['w','q'],wr:['wr','es'],sp:['p1','p2','mk']};
+const actSum=(k,a,b)=>{const r=[0,0,0];for(let d=a;d<=b;d++){const D=actS()[d];if(isRecord(D))for(const x of AOF[k]||[k])(Array.isArray(D[x])?D[x]:[]).forEach((n,i)=>r[i]+=n||0)}return r};
+function weekRender(){
+ const t=today(),a=t-6,D=[...Array(7)].map((_,i)=>a+i),mins=D.map(d=>Math.round((+(actS()[d]||{}).t||0)/60)),mx=Math.max(1,...mins),R={},P={};Object.keys(AREA).forEach(k=>{R[k]=actSum(k,a,t);P[k]=actSum(k,a-7,t-7)});
+ const first=Math.min(t,...Object.keys(actS()).map(Number)),words=D.reduce((n,d)=>n+doneOn(d),0),wp=D.reduce((n,d)=>n+doneOn(d-7),0),days=D.filter(d=>S.log[d]).length,tot=mins.reduce((x,y)=>x+y,0),pc=r=>r[2]?Math.round(r[1]/r[2]*100):null;
+ const weak=Object.keys(AREA).filter(k=>k!='fx'&&R[k][2]>=8&&pc(R[k])<85).sort((x,y)=>pc(R[x])-pc(R[y]))[0],none=['sp','wr','rd','g'].filter(k=>!R[k][0]&&k!=weak).slice(0,weak?1:2),any=Object.values(R).some(r=>r[0])||words;
+ const mk=arr(S.mk).filter(x=>x.o!=null).slice(-2);
+ const tip=(k,x)=>`<div class="erow"><div><p><b>${AREA[k][0]}</b></p><p class="small mut">${x}</p></div><a class="btn gbtn" href="#${AREA[k][1]}">تدرّب</a></div>`;
+ $('wkBox').innerHTML=`<h2>تقرير الأسبوع</h2><p class="mut small">آخر 7 أيام${first>a?`. الوقت والمهارات بينحسبوا من ${first==t?'اليوم':'يوم '+wkDay(first)}، لأن التقرير جديد.`:''}</p>
+ <div class="tstats"><div><b>${tot}</b><span>دقيقة دراسة</span></div><div><b>${days}</b><span>${days>=3&&days<=10?'أيام':'يوم'} من 7</span></div><div><b>${words}</b><span>${kal(words)}${wp?` (قبله ${wp})`:''}</span></div><div><b>${Object.values(errS().x).filter(d=>d>=a).length}</b><span>غلطة انشالت</span></div></div>
+ <h3>دقايق كل يوم</h3><div class="wbars">${D.map((d,i)=>`<div><b>${mins[i]||''}</b><i style="height:${mins[i]?Math.max(4,mins[i]/mx*90):2}px"></i><span>${d==t?'اليوم':wkDay(d).replace(/^ال/,'')}</span></div>`).join('')}</div>
+ <h3>كل مهارة</h3><div>${Object.keys(AREA).map(k=>{const r=R[k],p=pc(r),q=pc(P[k]),n=k=='w'?words+(actSum('q',a,t)[0]):r[0];return`<div class="wsk"><span>${AREA[k][0]}</span><span class="mut small">${n?n+(n>=3&&n<=10?' مرات':' مرة'):'ما تدرّبت'}</span><div class="bar"><i style="width:${p||0}%"></i></div><b>${p==null?'':p+'%'}</b>${p!=null&&q!=null&&P[k][2]>=5&&p!=q?`<small class="${p>q?'vd good':'vd bad'}">${p>q?'↑':'↓'} ${Math.abs(p-q)}</small>`:'<small></small>'}</div>`}).join('')}</div><p class="small mut">النسبة هي أجوبتك الصح${Object.values(P).some(r=>r[2]>=5)?'، والسهم الفرق عن الأسبوع اللي قبله':''}.</p>
+ ${mk.length?`<p>آخر مقابلة: <b>${mk[mk.length-1].o}</b>${mk[1]?` (اللي قبلها ${mk[0].o})`:''}. تقدير تقريبي.</p>`:''}
+ ${any?(weak||none.length?`<h3>ركّز الأسبوع الجاي على</h3>${weak?tip(weak,`${pc(R[weak])}% صح. هاي أضعف مهارة عندك.`):''}${none.map(k=>tip(k,'ما تدرّبت عليها هالأسبوع.')).join('')}`:'<p class="wok">أسبوع متوازن. كمّل هيك!</p>'):'<p>لسا ما في شي لنحسبه. ابدأ بدرس اليوم، وارجع لهون.</p><a class="btn main gbtn" href="#home">درس اليوم</a>'}`}
+
+/* ---------- reading: short texts, tap any word for its meaning ---------- */
+const RDL={1:'سهل',2:'متوسط',3:'متقدّم'};
+const RD=`
+#r1|1|The Wrong Bus|الباص الغلط
+Sami was late for his first day at a new job. He ran to the bus stop and jumped on the first bus he saw. He did not look at the number. After ten minutes, he looked out of the window and did not know any of the streets.
+He asked the driver for help. The driver smiled and said, "You are going the wrong way, but do not worry. My next stop is near the train station." A woman sitting behind him heard this. She told him that she worked in the same building as his new company, and she showed him the quickest way.
+Sami arrived twenty minutes late. He was nervous, but his manager only laughed. "On my first day," she said, "I went to the wrong city." Sami felt much better. Since that day, he always checks the number before he gets on a bus.
+?Why did Sami get on the wrong bus?|He did not check the number|The driver gave him the wrong number|The bus was late|مكتوب إنه ركب أول باص شافه وما طلّع على الرقم.
+?Who showed Sami the quickest way?|A woman on the bus|The bus driver|His manager|المرأة اللي كانت قاعدة وراه هي اللي دلّته على أسرع طريق.
+?How did his manager react?|She laughed and told him her own story|She was angry with him|She told him to go home|المديرة ضحكت وحكت إنها راحت على مدينة غلط بأول يوم إلها.
+#r2|1|A Market That Opens at Night|سوق بيفتح بالليل
+In many hot countries, people do not like to shop in the afternoon. It is too hot to walk outside, so families wait for the evening. This is why night markets are so popular. They usually open at about six o'clock and close after midnight.
+A night market is more than a place to buy things. You can eat fresh food, listen to music and meet your neighbours. Most stalls are small, and the sellers often cook in front of you. Prices are usually low because the sellers do not pay for a shop.
+Not everyone is happy about night markets. People who live near them sometimes complain about the noise and the rubbish. Some cities now ask sellers to clean the street before they leave. With simple rules like this, visitors can enjoy the market and local people can sleep.
+?Why do people in hot countries shop in the evening?|The afternoon is too hot|Shops are closed in the morning|Food is cheaper in the morning|أول فقرة بتقول إن الجو حر كتير بعد الضهر.
+?Why are prices usually low?|Sellers do not pay for a shop|The food is not fresh|The markets are very big|البياعين ما بيدفعوا أجار محل، فالأسعار قليلة.
+?What do some neighbours complain about?|Noise and rubbish|High prices|The heat|آخر فقرة: الضجة والزبالة.
+#r3|1|Learning to Swim at Sixty|تعلّمت تسبح بعمر الستين
+Mona grew up near the sea, but she never learned to swim. When she was a child, a big wave pulled her under the water, and after that she was afraid. For fifty years she sat on the beach and watched her family swim without her.
+On her sixtieth birthday, her granddaughter asked her a simple question: "Why don't you come in with me?" Mona decided that she was tired of saying no. The next week, she joined a class for beginners at the local pool. She was the oldest student there.
+At first she only put her face in the water for a few seconds. Her teacher was patient and never pushed her. After three months, she could swim across the pool. Last summer, she swam in the sea with her granddaughter for the first time. "I was still a little afraid," she says, "but I was more happy than afraid."
+?Why was Mona afraid of the water?|A wave pulled her under when she was young|She could not see the sea|Her family told her it was dangerous|موجة كبيرة سحبتها لتحت المي وهي صغيرة.
+?What made her decide to learn?|A question from her granddaughter|Advice from her doctor|A new pool near her house|حفيدتها سألتها ليش ما بتنزل معها.
+?How did she feel when she swam in the sea?|A little afraid but happy|Angry and tired|Not afraid at all|قالت إنها كانت خايفة شوي، بس مبسوطة أكتر.
+#r4|1|Life Without a Phone for a Week|أسبوع بدون موبايل
+A school in a small town asked its students to do something difficult: give up their phones for seven days. The students put their phones in a box on Sunday evening. Forty of them agreed to try, and thirty-one finished the week.
+The first two days were the hardest. Many students said that they kept reaching for a phone that was not there. They were bored on the bus and did not know what to do before bed. But on the third day, things began to change. Some students started to read. Others played football or talked more with their parents.
+At the end of the week, most students said that they had slept better. They were happy to get their phones back, but many of them made a new rule: no phones in the bedroom. Their teacher was surprised. "I did not ask them to do that," he said. "It was their own idea."
+?How many students finished the week?|Thirty-one|Forty|Seven|أربعين وافقوا يجرّبوا، و31 كمّلوا الأسبوع.
+?When did things begin to change?|On the third day|On the first day|After the week ended|أول يومين كانوا الأصعب، وباليوم التالت بلّش التغيير.
+?Who had the idea of no phones in the bedroom?|The students|The teacher|The parents|المعلّم قال إنها فكرتهم هم، مش فكرته.
+#r5|2|Why Cities Are Planting Trees|ليش المدن عم تزرع شجر؟
+On a summer afternoon, a street without trees can be several degrees hotter than a shady park only a few minutes away. Roads and buildings absorb heat during the day and release it slowly at night, so city centres often stay warm long after sunset. Scientists call this the urban heat island effect.
+Planting trees is one of the cheapest ways to deal with the problem. Leaves provide shade, and as water evaporates from them, the air around the tree becomes cooler. Trees also reduce noise, trap dust and encourage people to walk instead of driving.
+However, planting a tree is the easy part. Young trees need regular water for their first few years, and in many projects a large number of them die because nobody is responsible for looking after them. One possible solution is to let residents adopt a tree on their street and receive a message when it needs water.
+?What is the urban heat island effect?|Cities stay hotter than the areas around them|Parks become hotter than roads|Islands become warmer than cities|الشوارع والبنايات بتمتص الحرارة وبتطلّعها بالليل، فالمدينة بتضل أسخن.
+?How do trees cool the air?|Water evaporates from their leaves|They produce wind|They release heat at night|المي بتتبخّر من الورق، فالهوا حوالين الشجرة بيبرد.
+?Why do many young trees die?|Nobody looks after them|There is too much shade|People cut them down|ما حدا مسؤول يسقيها ويعتني فيها.
+?Trees are more expensive than most other solutions.|False|True|Not Given|النص بيقول إن الشجر من أرخص الطرق، يعني العكس.
+#r6|2|The Real Cost of Cheap Clothes|السعر الحقيقي للأواعي الرخيصة
+A T-shirt that costs less than a cup of coffee seems like a bargain. Over the past few decades, clothes have become cheaper and fashions have changed faster, so many people now buy far more than they actually wear. Some items are worn only a few times before they are thrown away.
+The low price hides other costs. Growing cotton requires a huge amount of water, and the chemicals used to colour fabric can pollute rivers if factories are careless. The people who sew the clothes may work long hours for low wages. In addition, most old clothes are not recycled; many end up in landfill, where some materials take decades to break down.
+Consumers are not powerless. Buying fewer, better items, repairing damaged clothes and choosing second-hand shops can all make a difference. Still, many experts argue that individual choices are not enough, and that companies should be responsible for what happens to their products after they are sold.
+?What does the writer say about clothes today?|People buy more than they wear|People wear the same item for decades|Clothes are more expensive than before|الفقرة الأولى: الناس بتشتري أكتر بكتير من اللي بتلبسه.
+?What can pollute rivers?|Chemicals used to colour fabric|Old cotton plants|Second-hand shops|المواد الكيماوية اللي بيصبغوا فيها القماش.
+?What do many experts believe?|Companies should take responsibility|Individual choices solve the problem|Recycling is a waste of time|بيقولوا إن خيارات الأفراد ما بتكفي، والشركات لازم تتحمّل المسؤولية.
+?Second-hand clothes are always better made than new ones.|Not Given|True|False|النص ذكر محلات المستعمل، بس ما قارن جودتها بالجديد.
+#r7|2|Working Four Days a Week|شغل أربع أيام بالأسبوع
+For decades, a five-day working week has seemed normal in many countries. Recently, however, a growing number of companies have tested a shorter one. Employees work four days but receive the same salary, as long as they complete the same amount of work.
+Supporters claim that the results are encouraging. Staff report less stress and better sleep, and they are less likely to leave their jobs. Companies often discover that much of the old week was wasted on long meetings and constant interruptions. When time is limited, people concentrate on what really matters.
+Critics point out that the idea does not suit every job. A hospital or a restaurant cannot simply close for an extra day, so it would need to hire more workers. Others worry that squeezing five days of work into four could make people exhausted. Many researchers say that longer studies are needed before governments change the law, but few believe that the debate will disappear.
+?What must employees do to keep the same salary?|Complete the same amount of work|Work longer at the weekend|Attend more meetings|الشرط إنهم يخلصوا نفس كمية الشغل.
+?What did companies often discover?|A lot of time was wasted before|Staff needed more meetings|Workers wanted to leave|اكتشفوا إن جزء كبير من الأسبوع القديم كان ضايع باجتماعات ومقاطعات.
+?Why is the idea difficult for hospitals?|They would need more workers|Their staff sleep badly|They have too many meetings|ما فيها تسكّر يوم زيادة، فلازم توظّف ناس أكتر.
+?Many researchers want governments to change the law immediately.|False|True|Not Given|الباحثين بيقولوا لازم دراسات أطول قبل ما الحكومات تغيّر القانون.
+#r8|2|How Maps Shape Our World|كيف الخرايط بتشكّل نظرتنا للعالم
+Every flat map of the world is wrong in some way. The Earth is round, and it is impossible to show a round surface on a flat page without changing the size, the shape or the distance of some places. Map makers have to choose which mistake they prefer.
+The most famous example is a map designed in 1569 by Gerardus Mercator. It was extremely useful for sailors because a straight line on the map showed a constant direction. Unfortunately, it also makes countries far from the equator look much larger than they are. On this map, Greenland appears similar in size to Africa, although Africa is in fact about fourteen times bigger.
+Does this matter? Some teachers believe that it does, because children may assume that larger countries are more important. For this reason, some schools use a different map that shows the true size of each continent. No map is perfect, but it is helpful to know what a map is hiding.
+?Why is every flat map wrong?|A round surface cannot be shown perfectly on a flat page|Map makers are careless|The Earth is changing its shape|الأرض كروية، وما فيك ترسمها على ورقة مسطّحة بدون ما يتغيّر شي.
+?Why did sailors like Mercator's map?|It showed a constant direction|It showed the true size of Africa|It was very small|الخط المستقيم على الخريطة بيعطي اتجاه ثابت.
+?What is true about Greenland on this map?|It looks much bigger than it is|It is smaller than it should be|It is near the equator|بتبيّن قد أفريقيا، بس أفريقيا أكبر منها بحوالي 14 مرة.
+?Why do some schools use a different map?|To show the true size of continents|To save money|To teach children about sailors|بدهم الأولاد يشوفوا الحجم الحقيقي لكل قارة.
+#r9|3|The Trouble with Multitasking|مشكلة عمل كذا شي بنفس الوقت
+Many of us are proud of our ability to do several things at once. We answer emails during meetings, scroll through messages while watching television and listen to podcasts as we study. Research in cognitive psychology, however, suggests that what we call multitasking is largely an illusion. When two tasks both demand attention, the brain generally does not perform them simultaneously; it switches rapidly between them.
+Each switch carries a small cost. The brain needs a moment to recall the rules of the new task and to suppress those of the previous one. Although the delay may last only a fraction of a second, it accumulates, and errors become more frequent. Interruptions are particularly damaging during complex work, since it can take several minutes to regain deep concentration.
+There are exceptions. Activities that have become automatic, such as walking, can be combined with another task relatively easily. Nevertheless, the evidence implies that the most effective strategy is an old-fashioned one: silence the phone, finish one thing and only then begin the next.
+?What does research suggest about multitasking?|The brain switches between tasks|The brain does two demanding tasks at the same time|It improves concentration|الدماغ ما بيعملهم سوا، هو بيتنقّل بسرعة بينهم.
+?Why are interruptions damaging during complex work?|It takes minutes to concentrate deeply again|They make people forget the rules forever|They last for several hours|بدك كم دقيقة لترجع لنفس التركيز.
+?Which activity is easy to combine with another task?|Walking|Answering emails|Reading messages|المشي صار تلقائي، فسهل تعمله مع شي تاني.
+?The writer recommends doing one thing at a time.|True|False|Not Given|آخر جملة: خلّص شغلة، وبعدها ابدأ بالتانية.
+#r10|3|Can Forgetting Be Useful?|معقول النسيان يكون مفيد؟
+Forgetting is usually regarded as a failure of the mind. We apologise when a name escapes us and worry when we misplace our keys. Yet a number of neuroscientists now argue that forgetting is not simply a flaw; it is an active process that allows the brain to function efficiently.
+Consider what would happen if we retained every detail of every day. The colour of a stranger's coat would compete with information that genuinely matters. By discarding trivial details, the brain can identify general patterns and adapt when circumstances change. A person who remembers only the essential features of a past problem may find it easier to recognise a similar one in the future.
+This has practical implications for students. Material that is reviewed at increasing intervals, just as it begins to fade, tends to be remembered far longer than material studied intensively in a single night. The effort of recalling something that is almost forgotten appears to strengthen the memory. In other words, a certain amount of forgetting may be precisely what makes learning last.
+?How do some neuroscientists see forgetting?|As an active and useful process|As a serious illness|As a sign of laziness|بيقولوا إنه عملية نشطة بتخلّي الدماغ يشتغل بكفاءة.
+?What does the brain gain by discarding details?|It can see general patterns|It remembers strangers better|It needs less sleep|لما يرمي التفاصيل التافهة، بيقدر يشوف الأنماط العامة.
+?What kind of review works best?|Reviewing at increasing intervals|Studying all night before the exam|Reading the material once|المراجعة على فترات بتطول شوي شوي.
+?Most students already review in this way.|Not Given|True|False|النص ما حكى شو بيعملوا أغلب الطلاب.
+#r11|3|Languages on the Edge|لغات على حافة الاختفاء
+Roughly seven thousand languages are spoken today, but linguists warn that a large proportion of them may vanish before the end of the century. A language rarely dies because its speakers suddenly disappear. More often, parents decide that a dominant language will offer their children better opportunities, and within two or three generations the original tongue is spoken only by the elderly.
+What is lost is more than vocabulary. Languages contain detailed knowledge of local plants, weather and traditions, much of which has never been written down. They also reveal the remarkable variety of ways in which humans can organise thought. For the communities themselves, losing a language can weaken their sense of identity.
+Decline is not inevitable, though. Hebrew and Welsh are often cited as evidence that a language can recover when there is political will and strong support in schools. Technology may also contribute, since recordings and mobile applications allow young people to learn from speakers they will never meet. Ultimately, however, a language survives only if people choose to use it at home.
+?How do most languages die?|Parents stop passing them to their children|Their speakers suddenly disappear|Governments forbid all of them|الأهل بيختاروا لغة أقوى لأولادهم، وبعد جيلين تلاتة بيبقوا الكبار بس.
+?Why does the writer mention Hebrew and Welsh?|To show that a language can recover|To show that decline is inevitable|To show that they have many speakers|مثالين على لغات رجعت قويت.
+?What is the most important condition for survival?|People use the language at home|There are mobile applications|The language is written down|آخر جملة: اللغة بتعيش بس إذا الناس استعملوها بالبيت.
+?Much local knowledge has never been written down.|True|False|Not Given|الفقرة التانية بتقولها بوضوح.
+#r12|3|Who Should Control the Algorithm?|مين لازم يتحكم بالخوارزمية؟
+Algorithms now influence which news we read, which videos we watch and, in some cases, whether we are offered a loan or a job interview. Their defenders maintain that computers are more objective than humans, since they do not get tired or hold grudges. This argument, however, overlooks the fact that an algorithm learns from data, and data reflects past decisions.
+If a company has historically hired very few women, for example, a system trained on its records may conclude that women are unsuitable candidates. The bias is not deliberate, but it is no less harmful, and it may be harder to detect because the decision appears scientific. Even the engineers who design such systems cannot always explain a particular result.
+Various solutions have been proposed. Some specialists call for independent audits, while others insist that people should have the right to an explanation whenever a machine makes a significant decision about them. Critics of regulation fear that strict rules would discourage innovation. The challenge for lawmakers is to protect citizens without preventing genuine progress.
+?What do defenders of algorithms claim?|Computers are more objective than people|Computers never use data|Computers are cheaper than people|بيقولوا إن الكمبيوتر موضوعي أكتر، لأنه ما بيتعب وما بيحقد.
+?Why might a hiring system be unfair to women?|It learned from unfair past decisions|Engineers wanted it to be unfair|It had no information about women|النظام تعلّم من سجلات قديمة كانت الشركة فيها توظّف نساء قليل.
+?Why is this bias hard to detect?|The decision looks scientific|The records are secret|It happens very rarely|القرار بيبيّن علمي، فالناس ما بتشك فيه.
+?What do critics of regulation fear?|It could slow down innovation|It could create more bias|It could make loans expensive|خايفين القوانين الصارمة توقّف الابتكار.
+`.trim().split(/\n(?=#)/).map(b=>{const[h,...L]=b.split('\n'),[id,lv,t,ar]=h.slice(1).split('|');return{id,lv:+lv,t,ar,p:L.filter(l=>l[0]!='?'),q:L.filter(l=>l[0]=='?').map(l=>{const[q,a,b,c,w]=l.slice(1).split('|');return{q,o:[a,b,c],w}})}});
+const GLO=new Map(`a=أداة نكرة (واحد);ability=قدرة;about=عن / حوالي;absorb=يمتصّ;accumulate=يتراكم;across=عبر (من طرف لطرف);active=نشيط / فعّال;activity=نشاط;addition=إضافة;adopt=يتبنّى;advice=نصيحة;afraid=خايف;africa=أفريقيا;after=بعد;afternoon=بعد الضهر;again=مرة تانية;air=هوا;all=كل;always=دايماً;an=أداة نكرة (واحد);and=و;angry=معصّب;another=واحد تاني;answer=جواب / يجاوب;any=أي;apologise=يعتذر;application=تطبيق;are=يكون (مع الجمع);argument=حجّة / جدال;around=حوالين;as=متل / بما إنّ;ask=يسأل / يطلب;at=عند / بـ;attend=يحضر;attention=انتباه;audit=تدقيق / مراجعة رسمية;automatic=تلقائي;away=بعيد;back=يرجع / ورا;badly=بشكل سيّئ;be=يكون;become=يصير;bed=تخت;been=كان (تصريف be);before=قبل;began=بدأ;begin=يبدأ;beginning=بداية;beginner=مبتدئ;behind=ورا;best=الأفضل;better=أحسن;between=بين;big=كبير;bigger=أكبر;birthday=عيد ميلاد;both=التنين سوا;box=صندوق;break=يكسر;building=بناية;bus=باص;buy=يشتري;by=بواسطة / بحلول;call=يسمّي / يتّصل;can=يقدر;candidate=مرشّح (لوظيفة);cannot=ما بيقدر;careless=مهمل;carry=يحمل;carries=بيحمل / إله;case=حالة;centre=مركز;cheap=رخيص;cheaper=أرخص;cheapest=الأرخص;chemical=مادة كيماوية;check=يتأكّد / يفحص;child=طفل;children=أطفال;circumstance=ظرف (حالة);city=مدينة;class=صف / درس;clean=ينضّف / نضيف;close=يسكّر;clothes=أواعي / ملابس;coat=معطف;coffee=قهوة;colour=لون / يلوّن;combine=يجمع (بين شيئين);come=يجي;complete=يكمّل / كامل;constant=ثابت / مستمر;cooler=أبرد;cotton=قطن;could=كان بيقدر / ممكن;country=بلد;cup=فنجان;cut=يقطع;day=يوم;deal=يتعامل (مع with);debate=نقاش;deep=عميق;defender=مدافع;detect=يكتشف;did=عمل (أو أداة سؤال ونفي بالماضي);didn't=ما (نفي بالماضي);die=يموت;different=مختلف;direction=اتجاه;disappear=يختفي;distance=مسافة;do=يعمل (أو أداة سؤال ونفي);does=يعمل (أو أداة سؤال ونفي);doing=عم يعمل;dominant=مسيطر (الأقوى);don't=ما (نفي);down=لتحت;driver=سوّاق;driving=سواقة;during=خلال;dust=غبار;each=كل واحد;earth=الأرض;easier=أسهل;easy=سهل;eat=ياكل;effective=فعّال;email=إيميل;end=نهاية / ينتهي;engineer=مهندس;enjoy=يستمتع بـ;error=خطأ;escape=يهرب (أو يغيب عن البال);evaporate=يتبخّر;even=حتى;evening=مسا;every=كل;everyone=كل الناس;exam=امتحان;exception=استثناء;exhausted=مرهق كتير;expert=خبير;explanation=شرح / تفسير;extremely=كتير كتير;fabric=قماش;face=وجه;factory=مصنع;fade=يبهت / يختفي شوي شوي;failure=فشل;family=عيلة;famous=مشهور;far=بعيد (ومع مقارنة: بكتير);fashion=موضة;faster=أسرع;feel=يحس;felt=حسّ;few=قليل;fewer=أقل;fifty=خمسين;find=يلاقي;finish=يخلّص;first=أول;five=خمسة;five-day=خمس أيام;flat=مسطّح;flaw=عيب;food=أكل;football=كرة قدم;for=لـ / لمدة;forever=للأبد;forgotten=منسي;forty=أربعين;four=أربعة;fourteen=أربعتعش;fraction=جزء صغير;frequent=متكرّر;fresh=طازة;from=من;front=قدّام;future=مستقبل;gave=أعطى;generation=جيل;gerardus=اسم شخص;get=يحصل على / يصير;give=يعطي;given=معطى;go=يروح;going=رايح;granddaughter=حفيدة;greenland=جرينلاند (جزيرة);grew=كبر;grudge=حقد;had=كان عنده;happy=مبسوط;hard=صعب / بجدّ;harder=أصعب;hardest=الأصعب;has=عنده;have=عنده;he=هو;heard=سمع;hebrew=اللغة العبرية;help=مساعدة / يساعد;helpful=مفيد;her=ها / إلها;hide=يخبّي;hiding=عم يخبّي;high=عالي;him=إله / ـه;his=تبعه;hold=يمسك / يحمل;home=بيت;hot=حرّ / سخن;hotter=أسخن;hour=ساعة;house=بيت;how=كيف;human=إنسان;i=أنا;identity=هويّة;if=إذا;illness=مرض;illusion=وهم;imply=يدلّ على / يلمّح;important=مهم;impossible=مستحيل;in=بـ / جوّا;intensively=بشكل مكثّف;interruption=مقاطعة;interval=فترة بين شيئين;into=لجوّا / إلى;is=يكون;it=هو / هي (لغير الإنسان);item=قطعة / غرض;its=تبعه;jumped=نطّ;just=بس / توّا;keep=يضل / يحتفظ;kept=ضلّ;key=مفتاح;know=يعرف;language=لغة;large=كبير;larger=أكبر;last=آخر / يدوم;late=متأخّر;laugh=يضحك;lawmaker=مُشرّع (اللي بيعمل القوانين);laziness=كسل;learn=يتعلّم;leave=يترك / يطلع;leaves=ورق شجر (أو: بيترك);less=أقل;let=يخلّي / يسمح;limited=محدود;line=خط;listen=يسمع;little=قليل / صغير;live=يعيش;longer=أطول;look=يطلّع / يبيّن;looking=عم يطلّع;lost=ضايع / خسران;lot=كتير (مع a lot of);low=منخفض;machine=آلة;made=عمل / مصنوع;make=يعمل / يخلّي;maker=صانع;many=كتير;map=خريطة;material=مادة;may=ممكن;me=ني / إلي;meet=يلتقي;mercator=اسم شخص;message=رسالة;midnight=نص الليل;might=ممكن;mind=عقل;minute=دقيقة;misplace=يضيّع (ينسى وين حط الشي);mistake=غلطة;mobile=موبايل / متنقّل;mona=منى (اسم);money=مصاري;month=شهر;more=أكتر;morning=الصبح;most=أغلب / الأكتر;much=كتير;multitasking=عمل كذا شي بنفس الوقت;must=لازم;my=تبعي;name=اسم;near=قريب من;need=يحتاج;neuroscientist=عالِم أعصاب;never=أبداً;new=جديد;next=الجاي;night=ليل;no=لا;nobody=ولا حدا;noise=ضجة;normal=عادي;not=مش / ما;now=هلّق;number=رقم / عدد;o'clock=الساعة (وقت);of=من / تبع;old=قديم / كبير بالعمر;old-fashioned=دقّة قديمة;older=أكبر;oldest=الأكبر عمراً;on=على;once=مرة وحدة;one=واحد;only=بس (فقط);open=يفتح / مفتوح;or=أو;original=أصلي;other=تاني / غير;our=تبعنا;out=برّا;outside=برّا;over=فوق / خلال;overlook=يتجاهل (ما ينتبه لـ);page=صفحة;part=جزء;pass=يمرّر / ينقل;past=الماضي;pattern=نمط;pay=يدفع;people=ناس;perfect=مثالي;perform=ينفّذ / يؤدّي;person=شخص;phone=موبايل;place=مكان;plant=نبتة / يزرع;planting=زراعة;played=لعب;political=سياسي;pool=مسبح;powerless=عاجز (ما بإيده شي);progress=تقدّم;project=مشروع;propose=يقترح;psychology=علم النفس;pull=يسحب / يشد;push=يدفع / يضغط على;put=يحط;question=سؤال;quickest=الأسرع;ran=ركض;react=تكون ردّة فعله;read=يقرأ;really=عنجد;recall=يسترجع (من الذاكرة);receive=يستلم;record=سجلّ;recording=تسجيل صوتي;regain=يسترجع;regulation=تنظيم بالقوانين;release=يطلق / يطلّع;researcher=باحث;resident=ساكن (من سكان المنطقة);responsibility=مسؤولية;restaurant=مطعم;right=صح / حقّ;river=نهر;road=طريق;round=مدوّر;rule=قاعدة;said=قال;sailor=بحّار;same=نفس;sami=سامي (اسم);sat=قعد;saw=شاف;say=يقول;school=مدرسة;scientific=علمي;scroll=ينزّل بالشاشة;sea=بحر;second=تاني / ثانية;secret=سرّي;see=يشوف;seller=بيّاع;seven=سبعة;sew=يخيّط;shade=ظلّ;shape=شكل / يشكّل;she=هي;shop=محل / يتسوّق;shorter=أقصر;should=لازم;show=يفرجي / يبيّن;showed=فرجى;shown=معروض / مبيّن;sign=علامة;silence=يسكّت / صمت;simultaneously=بنفس الوقت;since=من وقت / لأنّ;single=واحد بس;sitting=قاعد;six=ستة;sixtieth=الستّين (الترتيب);sleep=ينام / نوم;slept=نام;slow=بطيء / يبطّئ;small=صغير;smaller=أصغر;smile=يبتسم;sold=انباع;some=بعض / شوية;something=شي;sometimes=أحياناً;speaker=متكلّم (بلغة);specialist=مختصّ;spoken=محكي;squeeze=يعصر / يضغط;squeezing=ضغط (حشر);stall=بسطة (كشك);start=يبدأ;station=محطة;stay=يضل;still=لسا;stop=موقف / يوقّف;story=قصة;straight=مستقيم;stranger=شخص غريب;strengthen=يقوّي;strong=قوي;student=طالب;study=يدرس / دراسة;such=هيك / متل (such as);suit=يناسب;summer=صيف;sunday=الأحد;supporter=مؤيّد;suppress=يكبت / يوقّف;surface=سطح;surprised=متفاجئ;survival=بقاء;swam=سبح;swim=يسبح;switch=يبدّل / تبديل;system=نظام;t-shirt=تيشيرت;take=ياخد;talk=يحكي;task=مهمة;teach=يعلّم;teacher=معلّم;television=تلفزيون;ten=عشرة;test=يجرّب / يختبر;than=من (بالمقارنة);that=هداك / إنّ;the=الـ;their=تبعهم;them=هم;themselves=حالهم;then=بعدين;there=هناك / في;they=هم;thing=شي;think=يفكّر / يعتقد;third=تالت;thirty-one=واحد وتلاتين;this=هاد;those=هدول / هدوليك;thought=فكرة / تفكير;thousand=ألف;three=تلاتة;through=من خلال;thrown=مرمي;time=وقت / مرة;tired=تعبان;to=إلى / لـ;today=اليوم;told=حكى لـ / قال لـ;tongue=لغة / لسان;too=كمان / زيادة عن اللزوم;trap=يحبس / فخ;tree=شجرة;true=صحيح;try=يحاول;twenty=عشرين;two=تنين;under=تحت;unfair=مش عادل;unfortunately=للأسف;unsuitable=مش مناسب;up=لفوق;urban=مدني (له علاقة بالمدينة);us=نا / إلنا;use=يستعمل;used=مستعمل;useful=مفيد;vanish=يختفي;variety=تنوّع;very=كتير;video=فيديو;visitor=زائر;wait=يستنى;walk=يمشي;want=بدّه;warm=دافي;warmer=أدفى;was=كان;watch=يتفرّج على;water=مي;wave=موجة;way=طريق / طريقة;we=نحنا;weaken=يضعّف;wear=يلبس;weather=طقس;week=أسبوع;weekend=عطلة الأسبوع;welsh=اللغة الويلزية;went=راح;were=كانوا;what=شو;when=لما / إيمتى;whenever=كل ما;where=وين;which=أي / اللي;who=مين / اللي;why=ليش;will=رح (أو: إرادة);wind=هوا / ريح;with=مع;woman=مرأة;women=نساء;work=شغل / يشتغل;worker=عامل;working=شغل / شغّال;world=العالم;worn=ملبوس;worry=يقلق;would=كان رح / رح;writer=كاتب;written=مكتوب;wrong=غلط;year=سنة;yet=ومع هيك / لسا;you=إنت;young=صغير بالعمر / شاب;your=تبعك;
+change=يتغيّر / يغيّر;degree=درجة;like=يحب / متل;long=طويل;cool=يبرّد;kind=نوع;shady=فيه ظلّ;review=يراجع / مراجعة;demanding=صعب وبدّه تركيز;demand=يتطلّب;regard=يعتبر;challenge=تحدّي;condition=شرط;claim=يقول إنّ (يدّعي);function=يشتغل (يؤدّي وظيفته);gain=يكسب;influence=يأثّر على;maintain=يصرّ على رأيه إنّ;reach=يمد إيده لـ / يوصل;report=يقول / يبلّغ;save=يوفّر;size=حجم;though=مع ذلك;own=تبعه (خاص فيه);point=يشير (point out);feature=صفة أساسية;certain=معيّن;believe=يعتقد;extra=زيادة;so=لهيك;suggest=يدلّ على إنّ;damaged=مخروب;damaging=مؤذي;offer=يقدّم;decline=تراجع;cost=كلفة / يكلّف;train=قطار;trained=متدرّب;order=طلب / ترتيب`.split(/[;\n]/).map(x=>x.trim().split('=')).filter(x=>x[1]));
+const rdS=()=>{const r=S.rd=isRecord(S.rd)?S.rd:{};if(!isRecord(r.r))r.r={};r.ai=arr(r.ai).filter(x=>isRecord(x)&&x.id&&Array.isArray(x.p)&&Array.isArray(x.q));return r};
+const rdAll=()=>RD.concat(rdS().ai);
+let RX=null,rdBusy=false,rdErr='',WIX=null,WIXn=-1,popN=0;
+const wordIx=()=>{const A=all();if(!WIX||WIXn!=A.length){WIX=new Map();A.forEach(w=>{const k=w.w.toLowerCase();if(!WIX.has(k))WIX.set(k,w)});WIXn=A.length}return WIX};
+const stems=t=>{const o=[],a=x=>{if(x.length>2&&!o.includes(x))o.push(x)};a(t.replace(/'s$/,''));if(/ie[sd]$/.test(t))a(t.slice(0,-3)+'y');if(/es$/.test(t))a(t.slice(0,-2));if(/[^s]s$/.test(t))a(t.slice(0,-1));
+ if(/ed$/.test(t)){a(t.slice(0,-1));a(t.slice(0,-2));if(/(.)\1ed$/.test(t))a(t.slice(0,-3))}if(/ing$/.test(t)){a(t.slice(0,-3)+'e');a(t.slice(0,-3));if(/(.)\1ing$/.test(t))a(t.slice(0,-4))}if(/ily$/.test(t))a(t.slice(0,-3)+'y');if(/ly$/.test(t))a(t.slice(0,-2));return o};
+/* meaning in this text first, then the word bank, then the base form of the word */
+const wLook=(t,own)=>{t=t.toLowerCase().replace(/’/g,"'");const B=wordIx(),g=x=>own&&typeof own[x]=='string'&&own[x]||GLO.get(x);for(const x of [t,...stems(t).filter(x=>x!=t)]){const w=B.get(x),a=g(x);if(a||w)return{k:x,a:a||w.a,w}}return{k:t,a:'',w:null}};
+const rdOpen=t=>{RX={t,a:t.q.map(()=>null),o:t.q.map(q=>/^(True|False|Not Given)$/.test(q.o[0])?['True','False','Not Given']:shuffle(q.o.slice())),sv:false}};
+const rdNext=()=>{const r=rdS().r,L=+S.level||1,O=[L,...[1,2,3].filter(x=>x!=L)],A=O.flatMap(l=>RD.filter(t=>t.lv==l));return A.find(t=>!r[t.id]&&t!=(RX&&RX.t))||A.filter(t=>t!=(RX&&RX.t))[Math.floor(Math.random()*(A.length-1))]||A[0]};
+const rdPick=()=>{if(!RX||RX.sv)rdOpen(rdNext())};
+const rdTok=(p,i,own)=>p.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/).map((x,k)=>k%2?`<span class="tk" data-w="${esc(x)}" data-p="${i}">${esc(x)}</span>`:esc(x)).join('');
+const popClose=()=>{popN++;$('rdPop').hidden=true;document.querySelectorAll('.tk.on').forEach(x=>x.classList.remove('on'))};
+function rdRender(){
+ const box=$('rdBox'),r=rdS();popClose();
+ if(!RX){box.innerHTML=`<h2>القراءة</h2><p class="mut">اقرأ، واضغط على أي كلمة لتشوف معناها. وبعدها كم سؤال متل الامتحان.</p>
+  ${[1,2,3].map(l=>`<h3>${RDL[l]} <bdi class="lv" lang="en">${['','A2–B1','B2','C1'][l]}</bdi></h3><div class="glist">${RD.filter(t=>t.lv==l).map(t=>rdItem(t,r)).join('')}</div>`).join('')}
+  <h3>نص من كلماتك</h3><p class="mut small">AI بيكتب نص قصير فيه الكلمات اللي عم تتعلّمها.</p><div class="glist">${r.ai.map(t=>rdItem(t,r)).join('')}</div>${aiReady()?`<button class="btn main" data-rg="ai" style="margin-top:10px"${rdBusy?' disabled':''}>${rdBusy?'AI عم يكتب…':'اكتبلي نص جديد'}</button>`:aiOff}${rdErr?`<p class="small" role="alert" style="color:var(--red);margin-top:8px">${esc(rdErr)}</p>`:''}`;return}
+ const t=RX.t,n=RX.a.filter(x=>x!=null).length,ok=RX.a.filter((x,i)=>x===t.q[i].o[0]).length;
+ box.innerHTML=`<button class="alink gback" data-rg="list">→ كل النصوص</button><h2 class="en" lang="en" style="margin-bottom:2px">${esc(t.t)}</h2><p class="mut">${esc(t.ar)} · ${RDL[t.lv]||''}</p>
+ <div class="rtext" lang="en" dir="ltr">${t.p.map((p,i)=>`<div class="rpar"><p>${rdTok(p,i)}</p>${spkBtn(p)}</div>`).join('')}</div>
+ <h3>أسئلة</h3>${t.q.map((q,i)=>{const d=RX.a[i]!=null;return`<div class="rq"><p class="en" lang="en"><b>${i+1}. ${esc(q.q)}</b></p><div class="opts">${RX.o[i].map((o,j)=>`<button class="opt ${d?o==q.o[0]?'right':o==RX.a[i]?'wrong':'':''}" data-rq="${i}" data-ro="${j}"${d?' disabled':''}><span class="bb">${'ABC'[j]}</span><span class="en" lang="en">${esc(o)}</span></button>`).join('')}</div>${d&&q.w?`<p class="fb small">${esc(q.w)}</p>`:''}</div>`}).join('')}
+ ${n==t.q.length?`<div class="prompt" id="rdEnd"><div class="score">${ok}<span style="font-size:.4em" class="mut"> / ${n}</span></div></div><div class="row"><button class="btn main" data-rg="next">نص تاني</button><button class="btn" data-rg="again">عيد نفس النص</button></div>`:''}`}
+const rdItem=(t,r)=>{const x=r.r[t.id];return`<button class="gitem" data-rt="${esc(t.id)}"><span><b class="en" lang="en">${esc(t.t)}</b><small class="aid">${esc(t.ar)}</small></span><i class="${x?'full':''}">${x?`<bdi dir="ltr">${x.ok}/${x.n}</bdi>`:'اقرأ'}</i></button>`};
+async function popOpen(el){
+ const raw=el.dataset.w,i=+el.dataset.p,t=RX.t;popClose();el.classList.add('on');const run=++popN,L=wLook(raw,t.g),P=$('rdPop');
+ const sent=(t.p[i].split(/(?<=[.!?]["”]?)\s+/).find(s=>new RegExp('(^|[^A-Za-z])'+raw.replace(/[^A-Za-z]/g,'.')+'($|[^A-Za-z])').test(s))||''),
+ draw=a=>{const w=L.w,known=w&&S.p[w.id];P.innerHTML=`<div><b class="en" lang="en">${esc(raw)}</b>${L.k!=raw.toLowerCase()?` <small class="mut" lang="en">(${esc(L.k)})</small>`:''}<p>${a?esc(a):'عم جيب المعنى…'}</p></div>${sayBtns(raw)}${known?'<span class="small mut">عم تتعلّمها</span>':a&&!a.startsWith('ما ')?'<button class="btn main" id="rdAdd">أضفها لكلماتي</button>':''}<button class="lbx" id="rdX" aria-label="إغلاق">×</button>`;P.hidden=false;
+  if($('rdAdd'))$('rdAdd').onclick=()=>{let w=L.w;if(!w){const e=sent.replace(/[{}]/g,''),k=e.search(new RegExp('\\b'+raw.replace(/[^A-Za-z]/g,'.')+'\\b'));w={id:'c'+Date.now().toString(36)+'r',w:L.k,p:'',a,e:k<0?'':e.slice(0,k)+'{'+raw+'}'+e.slice(k+raw.length),t:'mine',lv:t.lv};S.custom.push(w)}S.p[w.id]={b:0,due:today(),u:Math.round(Date.now()/1000)};save();popClose();toast('انضافت. بتطلعلك بمراجعة الكلمات.')}};
+ draw(L.a);if(L.a)return;let a='';try{a=TR[L.k]||await trGet(L.k)}catch(e){}if(run==popN&&!P.hidden)draw(a||'ما لقيت معناها. تأكد من النت.')}
+$('rdPop').onclick=e=>{if(e.target.id=='rdX')popClose()};
+const rdPrompt=(W,lv)=>`Write a short reading text for an Arabic-speaking IELTS learner. Level: ${['','A2 to B1, short simple sentences','B2','C1'][lv]}. Length: 120 to 180 words in 3 paragraphs. An interesting everyday topic or a small true-to-life story. Use these words naturally, in the meaning given: ${W.map(w=>`${w.w} (${w.a})`).join('; ')}.\nReturn JSON only: {"title":"...","title_ar":"...","text":["paragraph 1","paragraph 2","paragraph 3"],"questions":[{"q":"...","right":"...","wrong":["...","..."],"why":"..."}],"gloss":{"word":"معنى"}}\nExactly 3 questions in English about the text, each with one clearly right answer and two clearly wrong ones. "why": one short sentence in simple Levantine Arabic. "gloss": up to 25 of the harder words exactly as they appear in the text, in lower case, each with a short Arabic meaning that fits the text.`;
+async function rdAI(){
+ if(rdBusy)return;const lv=+S.level||1,L=all().filter(w=>S.p[w.id]&&w.t!='slang'&&w.w.length<25),H=shuffle(L.filter(w=>isHard(w.id))).concat(shuffle(L.filter(w=>!isHard(w.id)))),W=(H.length>3?H:shuffle(pool('all').slice())).slice(0,8);rdBusy=true;rdErr='';rdRender();
+ try{const v=await aiJSON('You write clear, correct reading texts for English learners.',rdPrompt(W,lv)),str=x=>typeof x=='string'&&x.trim();const p=arr(v.text).filter(str),q=arr(v.questions).filter(x=>str(x.q)&&str(x.right)&&arr(x.wrong).filter(str).length>1&&!arr(x.wrong).includes(x.right)).slice(0,4).map(x=>({q:x.q,o:[x.right,...arr(x.wrong).filter(str).slice(0,2)],w:str(x.why)||''}));
+  if(!p.length||!q.length)throw{code:'empty'};const g={};if(isRecord(v.gloss))Object.entries(v.gloss).slice(0,40).forEach(([k,a])=>{if(str(a))g[k.toLowerCase()]=a.slice(0,80)});
+  const t={id:'ai'+Date.now().toString(36),lv,t:String(v.title||'A short text').slice(0,100),ar:String(v.title_ar||'نص من كلماتك').slice(0,100),p:p.slice(0,6).map(x=>x.slice(0,1500)),q,g},r=rdS();r.ai.push(t);r.ai.splice(0,r.ai.length-5).forEach(x=>delete r.r[x.id]);save();rdOpen(t)}
+ catch(e){rdErr=aiFail(e)}rdBusy=false;if(location.hash=='#read'){rdRender();scrollTo(0,0)}}
+$('rdBox').onclick=e=>{const k=e.target.closest('.tk');if(k){popOpen(k);return}const b=e.target.closest('button');if(!b){popClose();return}const d=b.dataset;
+ if(d.rt){rdOpen(rdAll().find(t=>t.id==d.rt));rdRender();scrollTo(0,0)}
+ else if(d.rq!=null){const i=+d.rq,q=RX.t.q[i],v=RX.o[i][+d.ro];RX.a[i]=v;chime(v==q.o[0]);
+  if(!RX.sv&&RX.a.every(x=>x!=null)){const ok=RX.a.filter((x,j)=>x===RX.t.q[j].o[0]).length,n=RX.a.length;RX.sv=true;rdS().r[RX.t.id]={ok,n,d:today()};S.log[today()]=(S.log[today()]||0)+1;const D=actD(),r=Array.isArray(D.rd)?D.rd:(D.rd=[0,0,0]);r[0]++;r[1]+=ok;r[2]+=n;save();setTimeout(lesBar,0)}
+  const y=scrollY;rdRender();scrollTo(0,y);if(RX.sv)$('rdEnd').scrollIntoView({block:'nearest'})}
+ else if(d.rg=='list'){RX=null;rdRender();scrollTo(0,0)}else if(d.rg=='next'){rdOpen(rdNext());rdRender();scrollTo(0,0)}else if(d.rg=='again'){rdOpen(RX.t);rdRender();scrollTo(0,0)}else if(d.rg=='ai')rdAI()};
+
+/* ---------- quick word games ---------- */
+let GM=null;const gmS=()=>S.gm=isRecord(S.gm)?S.gm:{};
+const gmWords=f=>{const A=all().filter(w=>S.p[w.id]&&w.t!='slang'&&f(w));return shuffle(A.length>=14?A:A.concat(pool('all').filter(w=>!S.p[w.id]&&w.t!='slang'&&f(w)).slice(0,60)))};
+const gmUniq=(L,n)=>{const o=[];for(const w of L){if(o.length==n)break;if(!o.some(x=>x.a==w.a||x.w==w.w))o.push(w)}return o};
+const gmStop=()=>{if(GM){clearInterval(GM.iv);clearTimeout(GM.to)}};
+const gmLeave=()=>{gmStop();GM=null};
+const GMT={m:['توصيل','وصّل 6 كلمات بمعانيها، بأسرع وقت'],l:['ترتيب الحروف','رتّب حروف 6 كلمات'],r:['سباق 60 ثانية','كم معنى صح بتختار بدقيقة؟']};
+const gmBest=k=>{const b=gmS()[k];return b==null?'':k=='m'?`أحسن وقت: ${b} ثانية`:k=='l'?`أحسن نتيجة: ${b} من 6`:`أحسن نتيجة: ${b}`};
+function gmStart(k){
+ gmStop();const t0=Date.now();
+ if(k=='m'){const W=gmUniq(gmWords(w=>w.w.length<18),6);GM={k,W,en:shuffle(W.slice()),ar:shuffle(W.slice()),ok:new Set(),sel:null,bad:null,t0};GM.iv=setInterval(()=>{const e=$('gmT');if(e&&!GM.end)e.textContent=Math.floor((Date.now()-GM.t0)/1000)},500)}
+ else if(k=='l'){GM={k,W:gmUniq(gmWords(w=>/^[a-z]{4,10}$/.test(w.w)),6),i:0,ok:0,miss:[]};gmLet()}
+ else{const W=gmWords(w=>w.w.length<24);GM={k,W,i:0,ok:0,bad:0,miss:[],t0,left:60};gmRaceQ();GM.iv=setInterval(()=>{GM.left=Math.max(0,60-Math.floor((Date.now()-GM.t0)/1000));const e=$('gmT');if(e)e.textContent=GM.left;if(!GM.left)gmEnd(GM.ok)},250)}
+ gmRender()}
+function gmLet(){const w=GM.W[GM.i].w;let s;do s=shuffle([...w]);while(s.join('')==w&&new Set(w).size>1);GM.t=s.map(c=>({c,u:false}));GM.p=[];GM.h=false;GM.st=''}
+function gmRaceQ(){const w=GM.W[GM.i%GM.W.length];let x;do x=GM.W[Math.floor(Math.random()*GM.W.length)];while(x.a==w.a);GM.q=w;GM.o=shuffle([w.a,x.a]);GM.pk=null}
+function gmEnd(score){gmStop();GM.end=true;GM.score=score;const o=gmS(),k=GM.k,b=o[k];GM.rec=(k!='m'&&score>0||k=='m')&&(b==null||(k=='m'?score<b:score>b));if(GM.rec)o[k]=score;arr(GM.miss).forEach(w=>missAdd(w.id,1));S.log[today()]=(S.log[today()]||0)+1;act('gm');save();chime(true);gmRender()}
+function gmRender(){
+ const box=$('gaBox');
+ if(!GM){box.innerHTML=`<h2>ألعاب الكلمات</h2><p class="mut">من الكلمات اللي عم تتعلّمها.</p><div class="glist">${Object.entries(GMT).map(([k,[n,d]])=>`<button class="gitem" data-g="${k}"><span><b>${n}</b><small class="aid">${d}</small></span><i>${gmBest(k)||'العب'}</i></button>`).join('')}</div>`;return}
+ const G=GM,top=`<div class="row" style="justify-content:space-between;align-items:center"><b>${GMT[G.k][0]}</b><button class="chip" data-g="x">رجوع</button></div>`;
+ if(G.end){box.innerHTML=`${top}<div class="prompt" style="margin-top:14px"><div class="score">${G.score}</div><p>${G.k=='m'?'ثانية':G.k=='l'?'من 6':'صح'+(G.bad?` و${G.bad} غلط`:'')}</p>${G.rec?'<p class="wok">رقم جديد إلك!</p>':`<p class="mut small">${gmBest(G.k)}</p>`}</div>${G.miss&&G.miss.length?`<h3>كلمات راجعها</h3>${gmUniq(G.miss,8).map(w=>`<div class="erow"><div><p class="en" lang="en"><b>${esc(w.w)}</b></p><p class="small mut">${esc(w.a)}</p></div>${sayBtns(w.w)}</div>`).join('')}`:''}<div class="row" style="margin-top:16px"><button class="btn main big" data-g="${G.k}">العب كمان مرة</button></div>`;return}
+ if(G.k=='m'){const c=(w,s)=>`<button class="gmb${G.ok.has(w.id)?' ok':''}${G.sel&&G.sel.s==s&&G.sel.id==w.id?' on':''}${G.bad&&G.bad[s]==w.id?' no':''}" data-${s}="${esc(w.id)}"${G.ok.has(w.id)?' disabled':''}${s=='en'?' lang="en" dir="ltr"':''}>${esc(s=='en'?w.w:w.a)}</button>`;
+  box.innerHTML=`${top}<p class="gmt"><span id="gmT">${Math.floor((Date.now()-G.t0)/1000)}</span> ثانية</p><div class="gmm"><div>${G.ar.map(w=>c(w,'ar')).join('')}</div><div>${G.en.map(w=>c(w,'en')).join('')}</div></div>`;return}
+ if(G.k=='l'){const w=G.W[G.i];
+  box.innerHTML=`${top}<p class="small mut" style="margin:10px 0">${G.i+1} من ${G.W.length}</p><div class="prompt"><div class="ar">${esc(w.a)}</div><div class="gml" dir="ltr" lang="en">${[...w.w].map((_,i)=>`<span class="${G.st}">${G.p[i]!=null?esc(G.t[G.p[i]].c):''}</span>`).join('')}</div></div><div class="gml gmk" dir="ltr" lang="en">${G.t.map((x,i)=>`<button data-l="${i}"${x.u||G.st?' disabled':''}>${esc(x.c)}</button>`).join('')}</div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-g="bk"${G.st?' disabled':''}>امسح حرف</button><button class="btn" data-g="hint"${G.st?' disabled':''}>تلميح</button><button class="btn" data-g="give"${G.st?' disabled':''}>ورّيني</button></div>`;return}
+ box.innerHTML=`${top}<p class="gmt"><span id="gmT">${G.left}</span> ثانية · <b>${G.ok}</b> صح</p><div class="prompt"><div class="word" lang="en" dir="ltr">${esc(G.q.w)}</div></div><div class="opts">${G.o.map((o,i)=>`<button class="opt ${G.pk!=null?o==G.q.a?'right':i==G.pk?'wrong':'':''}" data-r="${i}"${G.pk!=null?' disabled':''}><span>${esc(o)}</span></button>`).join('')}</div>`}
+const gmDone=(good,w)=>{const G=GM;G.st=good?'ok':'no';if(good&&!G.h)G.ok++;if(!good)G.miss.push(w);chime(good);if(good)speak(w.w);gmRender();G.to=setTimeout(()=>{if(GM!==G)return;G.i++;if(G.i>=G.W.length)gmEnd(G.ok);else{gmLet();gmRender()}},good?900:1900)};
+const gmPut=i=>{const G=GM,w=G.W[G.i];if(G.st||G.t[i].u)return;G.t[i].u=true;G.p.push(i);if(G.p.length<w.w.length){gmRender();return}
+ if(G.p.map(k=>G.t[k].c).join('')==w.w)gmDone(true,w);else{G.st='no';chime(false);gmRender();G.to=setTimeout(()=>{if(GM!==G)return;G.st='';G.p=[];G.t.forEach(x=>x.u=false);gmRender()},700)}};
+const gmFill=n=>{const G=GM,w=G.W[G.i].w;G.p=[];G.t.forEach(x=>x.u=false);for(const c of w.slice(0,n)){const i=G.t.findIndex(x=>!x.u&&x.c==c);G.t[i].u=true;G.p.push(i)}};
+const gmPre=()=>{const w=GM.W[GM.i].w;let n=0;while(n<GM.p.length&&GM.t[GM.p[n]].c==w[n])n++;return n};
+$('gaBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,G=GM;
+ if(d.g=='x'){gmLeave();gmRender()}else if(GMT[d.g])gmStart(d.g);
+ else if(d.g=='bk'){const i=G.p.pop();if(i!=null)G.t[i].u=false;gmRender()}
+ else if(d.g=='hint'){const w=G.W[G.i],n=gmPre()+1;G.h=true;gmFill(n);if(n>=w.w.length)gmDone(true,w);else gmRender()}
+ else if(d.g=='give'){const w=G.W[G.i];gmFill(w.w.length);gmDone(false,w)}
+ else if(d.l!=null)gmPut(+d.l);
+ else if(d.en||d.ar){const s=d.en?'en':'ar',id=d[s];if(G.bad)return;if(!G.sel||G.sel.s==s){G.sel={s,id};if(s=='en')speak(byId(id).w);gmRender();return}
+  if(G.sel.id==id){G.ok.add(id);G.sel=null;if(G.ok.size==G.W.length)gmEnd(Math.max(1,Math.round((Date.now()-G.t0)/1000)));else gmRender()}
+  else{G.bad={[s]:id,[G.sel.s]:G.sel.id};G.sel=null;gmRender();G.to=setTimeout(()=>{if(GM!==G)return;G.bad=null;gmRender()},450)}}
+ else if(d.r!=null&&G.pk==null){const ok=G.o[+d.r]==G.q.a;G.pk=+d.r;if(ok)G.ok++;else{G.bad++;G.miss.push(G.q);chime(false)}gmRender();G.to=setTimeout(()=>{if(GM!==G||G.end)return;G.i++;gmRaceQ();gmRender()},ok?180:900)}};
+document.addEventListener('keydown',e=>{if(location.hash!='#games'||!GM||GM.end||GM.k!='l'||GM.st||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=='Backspace'){e.preventDefault();const i=GM.p.pop();if(i!=null)GM.t[i].u=false;gmRender();return}const i=GM.t.findIndex(x=>!x.u&&x.c==e.key.toLowerCase());if(i>=0)gmPut(i)});
+
+/* ---------- mock interview: the examiner asks aloud, listens, and asks more about the answer ---------- */
+const MKM={short:{n:'قصيرة',d:'حوالي 5 دقايق',p1:[1,3],prep:30,long:60,p3:2,f1:1,f3:1},full:{n:'كاملة',d:'حوالي 12 دقيقة، متل الامتحان',p1:[2,4],prep:60,long:120,p3:3,f1:2,f3:2}};
+let MK={ph:'idle'},mkRun=0;
+const mkLog=()=>arr(S.mk).filter(isRecord);
+const mkAuto=()=>!!DIC&&!mobile&&!isIOS();
+const canAI=()=>{const m=aiReady();return m=='gemini'||m=='claude'&&!!(window.puter&&window.puter.auth&&window.puter.auth.isSignedIn())};
+/* says a sentence and resolves when it ends; never hangs if the device has no voice */
+const exSay=t=>new Promise(r=>{let d=false;const end=()=>{if(!d){d=true;clearTimeout(h);r()}},h=setTimeout(end,3500+wc(t)*650),a=S.acc||'gb';quiet();
+ const sy=()=>{if(d)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=accLang(a);const v=pickVoice(a);if(v)u.voice=v;u.rate=.9;u.onend=u.onerror=end;UT=[u];speechSynthesis.speak(u)}catch(e){end()}};
+ if(a=='gb'&&!hasGB())gbOnline(t).then(()=>{const g=GA;if(!g||g.ended)end();else g.addEventListener('ended',end,{once:true})},sy);else setTimeout(sy,100)});
+function mkStart(m){
+ mkRun++;const M=MKM[m],ts=shuffle(PQ.slice()).slice(0,M.p1[0]),c=CUE[Math.floor(Math.random()*CUE.length)];
+ MK={ph:'ask',m,M,i:0,c,t0:Date.now(),f1:0,f3:0,rec:null,notes:'',typed:'',err:'',
+  Q:[...ts.flatMap((t,k)=>shuffle(t.q.slice()).slice(0,M.p1[1]).map((q,j)=>({p:1,q,say:(k||j?(j?'':"Let's talk about something else. "):"Hello. Let's start with some questions about you. ")+q}))),{p:2,q:c.ti,say:`Now I'm going to give you a topic. You have ${M.prep==60?'one minute':'thirty seconds'} to prepare, and then please talk for ${M.long==120?'one to two minutes':'one minute'}.`},...c.p3.slice(0,M.p3).map((q,j)=>({p:3,q,say:(j?'':"Now let's discuss some more general questions. ")+q}))]};
+ mkAsk()}
+async function mkAsk(){
+ const it=MK.Q[MK.i],run=mkRun;if(!it)return mkEnd();
+ it.a='';it.s=0;MK.typed='';MK.ph='ask';mkRender();await exSay(it.say);if(run!=mkRun||MK.ph!='ask')return;
+ if(it.p==2){MK.ph='prep';MK.end=Date.now()+MK.M.prep*1000;mkTick();mkRender();return}
+ MK.ph='ans';mkRender();if(mkAuto())mkMic()}
+const mkTick=()=>{clearInterval(MK.iv);MK.iv=setInterval(()=>{const left=MK.end-Date.now(),e=$('mkT');if(e)e.textContent=mmss(left);if(left>0)return;clearInterval(MK.iv);if(MK.ph=='prep'){beep();mkTalk()}else if(MK.ph=='long'){beep();mkDone()}},250)};
+const mkTalk=()=>{MK.ph='long';MK.end=Date.now()+MK.M.long*1000;MK.tries=0;MK.Q[MK.i].t0=Date.now();mkTick();mkRender();if(DIC&&(mkAuto()||!isIOS()))mkMic()};
+function mkMic(){
+ if(!DIC||MK.rec)return;quiet();dicSink=mkSink;const r=MK.rec={text:'',part:'',t0:Date.now(),last:Date.now()};let p;try{p=DIC.start()}catch(e){p=Promise.reject(e)}
+ clearInterval(MK.sil);MK.sil=setInterval(()=>{if(MK.rec!==r){clearInterval(MK.sil);return}if(MK.ph=='ans'&&mkAuto()&&wc(r.text+' '+r.part)>3&&Date.now()-r.last>(MK.Q[MK.i].p==3?4500:3500))stopDic()},300);
+ mkRender();Promise.resolve(p).catch(e=>{if(MK.rec!==r)return;MK.rec=null;micFail(e);if(capWhy!='denied')toast('اضغط عالمايك لتحكي'+micCode(e));mkRender()})}
+const mkLive=()=>{const e=$('mkLive'),r=MK.rec;if(e&&r)e.textContent=((MK.Q[MK.i].a||'')+' '+r.text+' '+r.part).trim()||'…'};
+const mkSink={partial:t=>{const r=MK.rec;if(r){if(t!=r.part)r.last=Date.now();r.part=t;mkLive()}},final:t=>{const r=MK.rec;if(r){r.text=(r.text+' '+t).trim();r.part='';r.last=Date.now();mkLive()}},
+ state:(s,w)=>{if(s!='idle'||!MK.rec)return;const r=MK.rec,it=MK.Q[MK.i],t=(r.text+' '+r.part).trim();MK.rec=null;if(!it)return;it.a=((it.a||'')+' '+t).trim();it.s=(it.s||0)+Math.round((Date.now()-r.t0)/1000);
+  if(MK.fin){MK.fin=false;mkNext();return}
+  if(MK.ph=='long'){if(MK.end-Date.now()>2500&&MK.tries++<12&&!stopWhy(w)&&!isIOS()){setTimeout(()=>{if(MK.ph=='long'&&!MK.rec)mkMic()},250);return}mkRender();return}
+  if(MK.ph!='ans')return;if(!t)toast('ما سمعت شي'+stopWhy(w));if(t&&mkAuto())mkNext();else mkRender()}};
+/* the learner is finished with this answer */
+function mkDone(){if(MK.ph=='long')clearInterval(MK.iv);if(MK.rec){MK.fin=true;stopDic();const run=mkRun;setTimeout(()=>{if(run==mkRun&&MK.fin){MK.fin=false;const r=MK.rec,it=MK.Q[MK.i];MK.rec=null;if(r&&it){it.a=((it.a||'')+' '+r.text+' '+r.part).trim();it.s=Math.round((Date.now()-r.t0)/1000)}mkNext()}},1500)}else mkNext()}
+async function mkNext(){
+ const it=MK.Q[MK.i],run=mkRun,k=it.p==1?'f1':'f3';if(MK.typed.trim()&&!it.a)it.a=MK.typed.trim();if(it.p==2)clearInterval(MK.iv);
+ const more=it.p!=2&&!it.f&&wc(it.a)>4&&MK[k]<MK.M[k]&&canAI()&&(it.p==3||MK.i%3==1);
+ if(more){MK.ph='think';mkRender();MK[k]++;let q='';
+  try{const v=await Promise.race([aiJSON('You are an IELTS Speaking examiner.',`Part ${it.p}. You asked: "${it.q}"\nThe candidate said (speech recognition, may contain mistakes): """${it.a.slice(0,900)}"""\nAsk ONE natural follow-up question about something they actually said. At most 18 words, no comment before it. Return JSON only: {"q":"..."}`),new Promise((_,n)=>setTimeout(()=>n({code:'slow'}),9000))]);q=String(v&&v.q||'').trim().slice(0,200)}catch(e){if(e&&e.code=='slow')cStop()}
+  if(run!=mkRun)return;if(/^[A-Za-z].*\?$/.test(q))MK.Q.splice(MK.i+1,0,{p:it.p,q,say:q,f:1})}
+ MK.i++;mkAsk()}
+function mkEnd(){
+ quiet();const Q=MK.Q.filter(x=>x.a),words=Q.reduce((n,x)=>n+wc(x.a),0);MK.ph='end';
+ if(!words){MK.ph='idle';mkRun++;toast('ما انسجّل ولا جواب');mkRender();return}
+ S.mkL={d:today(),at:Date.now(),m:MK.m,c:MK.c.id,Q:Q.map(x=>({p:x.p,q:x.q,a:x.a.slice(0,3500),s:x.s||0,f:x.f?1:0})),v:null};
+ S.mk=mkLog().concat({d:today(),at:S.mkL.at,m:MK.m,w:words,s:Math.round((Date.now()-MK.t0)/1000)}).slice(-20);
+ S.log[today()]=(S.log[today()]||0)+1;act('mk');save();MK={ph:'idle',show:true};mkRender();if(canAI())mkGrade()}
+async function mkGrade(){
+ const L=S.mkL;if(!L||MK.busy)return;MK.busy=true;MK.err='';mkRender();
+ try{const v=await aiJSON('You are an experienced IELTS Speaking examiner.',`Here is a practice IELTS Speaking interview. The learner's first language is Arabic. Answers are automatic speech-to-text, so ignore punctuation and likely recognition mistakes. Pronunciation cannot be judged from text.\n\n${L.Q.map(x=>`[Part ${x.p}${x.s?`, ${x.s} seconds`:''}] Examiner: ${x.q}\nCandidate: """${x.a}"""`).join('\n\n')}\n\nBe strict and realistic. Give bands 0 to 9 in steps of 0.5 for fluency and coherence (fc), lexical resource (lr), grammar (gra), and overall from these three. Return JSON only:\n{"overall":6,"fc":6,"lr":6,"gra":5.5,"good":["..."],"fix":["..."],"better":[{"from":"...","to":"...","why":"..."}]}\n"good": 2 short strengths and "fix": 3 short, specific improvements, in simple Levantine Arabic. "better": up to 6 real mistakes; "from" is a few words copied exactly from the candidate, "to" is the corrected English, "why" is one short reason in simple Levantine Arabic.`);
+  if(v.overall==null)throw{code:'empty'};const src=L.Q.map(x=>x.a).join(' \n ').toLowerCase();L.v=v;arr(v.better).forEach(x=>{if(x&&x.from&&src.includes(String(x.from).toLowerCase().trim()))fxAdd(x.from,x.to,x.why)});
+  const o=mkLog().find(x=>x.at==L.at);if(o)o.o=band(v.overall);save()}
+ catch(e){MK.err=aiFail(e)}MK.busy=false;if(location.hash=='#mock')mkRender()}
+const mkLeave=()=>{if(['idle','end'].includes(MK.ph))return;mkRun++;clearInterval(MK.iv);clearInterval(MK.sil);const r=MK.rec;MK={ph:'idle'};if(r)stopDic();cStop();quiet()};
+function mkRender(){
+ if(location.hash!='#mock')return;const box=$('mkBox');
+ if(MK.ph=='idle'){
+  const L=S.mkL,H=mkLog().filter(x=>x.o!=null).slice(-5),v=L&&L.v;
+  const res=L&&Array.isArray(L.Q)?`<h3>${MK.show?'نتيجتك':'آخر مقابلة'}</h3>${v?`<div class="panel tai"><div class="tband">${[['overall','تقدير عام'],['fc','Fluency'],['lr','Words'],['gra','Grammar']].map(([k,n])=>`<div><b>${v[k]==null?'–':band(v[k])}</b><span>${n}</span></div>`).join('')}</div><p class="small mut" style="margin:0">تقدير تقريبي من النص، بدون النطق.</p>${arr(v.good).length?`<h4>شو كان منيح</h4><ul>${arr(v.good).slice(0,3).map(x=>`<li>${esc(String(x))}</li>`).join('')}</ul>`:''}${arr(v.fix).length?`<h4>شو تحسّن</h4><ul>${arr(v.fix).slice(0,4).map(x=>`<li>${esc(String(x))}</li>`).join('')}</ul>`:''}${(h=>h?`<h4>أخطاءك (انضافت لدفترك)</h4>${h}`:'')(arr(v.better).slice(0,8).map(x=>fixRow(x,L.Q.map(y=>y.a).join(' \n '))).join(''))}</div>`
+   :aiReady()?`<button class="btn main big" data-mk="grade"${MK.busy?' disabled':''}>${MK.busy?'AI عم يقيّم… ممكن ياخد شوي':'أعطيني العلامة والتصحيح'}</button>`:aiOff}${MK.err?`<p class="small" role="alert" style="color:var(--red);margin-top:8px">${esc(MK.err)}</p>`:''}
+   <details${MK.show&&!v?' open':''}><summary>الأسئلة وأجوبتك</summary>${L.Q.map(x=>`<div class="wfix"><p class="en" lang="en"><b>${esc(x.q)}</b></p><p class="en" lang="en">${esc(x.a)}</p></div>`).join('')}</details>`:'';
+  const pick=`<div class="glist" style="margin-top:14px">${Object.entries(MKM).map(([k,x])=>`<button class="gitem" data-ms="${k}"><span><b>مقابلة ${x.n}</b><small class="aid">${x.d}</small></span><i>ابدأ</i></button>`).join('')}</div>`;
+  box.innerHTML=`<h2>مقابلة كاملة</h2><p class="mut">الممتحن بيسألك بصوته، بتجاوب بالمايك، وبيكمّل متل الامتحان: الأجزاء التلاتة ورا بعض.${canAI()?' وبيسألك كمان عن شي قلته.':''}</p>${aiReady()=='claude'&&!canAI()&&window.puter&&window.puter.auth?'<p class="small">بدك يسألك عن جوابك نفسه؟ <button class="alink" data-mk="sign">سجّل دخول لـ Claude</button> قبل ما تبدأ.</p>':''}${MK.show?res+'<h3>مقابلة جديدة</h3>'+pick:pick+(DIC?'':micNote())+res}${H.length>1?`<p class="small mut">آخر علاماتك: <bdi dir="ltr">${H.map(x=>x.o).join(' → ')}</bdi></p>`:''}`;return}
+ const it=MK.Q[MK.i],on=!!MK.rec,c=MK.c,n=MK.Q.length,
+ head=`<div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">الجزء ${it.p} · ${MK.i+1} من ${n}</span><button class="chip" data-mk="quit">إنهاء</button></div><div class="bar"><i style="width:${MK.i/n*100}%"></i></div>`,
+ cue=`<div class="cue" lang="en" dir="ltr"><b>${esc(c.ti)}</b><p>You should say:</p><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${esc(c.ex)}</p></div>`,
+ mic=`<button class="mic${on?' on':''}" data-mk="mic" aria-label="${on?'وقّف التسجيل':'احكي'}">${MIC}</button>`,
+ live=on||it.a?`<div class="rec" id="mkLive" lang="en" dir="ltr">${esc(((it.a||'')+(on?' '+MK.rec.text+' '+MK.rec.part:'')).trim())||'…'}</div>`:'',
+ typ=DIC?'':`<p class="small mut">المايك مش شغّال، فاكتب جوابك.</p><textarea id="mkTy" lang="en" dir="ltr" rows="3" aria-label="جوابك" placeholder="Type your answer…">${esc(MK.typed)}</textarea>`;
+ let b='';
+ if(MK.ph=='think')b='<div class="prompt"><p class="mut">الممتحن عم يفكّر بسؤال…</p></div>';
+ else if(it.p==2){const t=MK.ph=='ask'?'':`<div class="tbar"><div class="tclock" id="mkT">${mmss(MK.end-Date.now())}</div><span class="small mut">${MK.ph=='prep'?'حضّر وسجّل ملاحظات':'احكي لحد ما يخلص الوقت'}</span></div>`;
+  b=cue+(MK.ph=='ask'?'<p class="mut" style="margin-top:12px">اسمع الممتحن…</p>':MK.ph=='prep'?`${t}<textarea id="mkN" lang="en" dir="ltr" rows="3" aria-label="ملاحظاتك" placeholder="who? when? why?">${esc(MK.notes)}</textarea><button class="btn main big" data-mk="talk" style="margin-top:10px">جاهز، ببلّش</button>`:`${t}${MK.notes?`<div class="tnotes" lang="en" dir="ltr">${esc(MK.notes)}</div>`:''}${DIC&&!on?mic+'<p class="small mut" style="text-align:center">اضغط واحكي</p>':on?'<p class="small"><span class="recdot"></span> عم أسمعك…</p>':''}${live}${typ}<button class="btn main big" data-mk="done" style="margin-top:12px">خلّصت</button>`)}
+ else b=`<div class="prompt"><p class="ex" lang="en" dir="ltr" style="font-size:22px;margin:0 auto 10px">${esc(it.q)}</p>${MK.ph=='ask'?'<p class="mut small">اسمع السؤال…</p>':`${DIC?mic+`<p class="small mut" style="margin:0">${on?(mkAuto()?'عم أسمعك… لما تسكت بنكمّل لحالنا':'عم أسمعك… اضغط لما تخلص'):it.a?'اضغط لتزيد على جوابك':'اضغط وجاوب'}</p>`:''}${live}${typ}`}</div>${MK.ph=='ask'?'':`<div class="row"><button class="btn${it.a||on||!DIC?' main':''} big" data-mk="done" style="flex:1">${it.a||on||!DIC?'السؤال الجاي':'تخطّى'}</button><button class="btn big" data-mk="say"${on?' disabled':''}>عيد السؤال</button></div>`}`;
+ box.innerHTML=head+b}
+$('mkBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ms)mkStart(d.ms);else if(d.mk=='quit'){const some=MK.Q.slice(0,MK.i+1).some(x=>x.a);mkRun++;clearInterval(MK.iv);clearInterval(MK.sil);if(MK.rec){const r=MK.rec,it=MK.Q[MK.i];it.a=((it.a||'')+' '+r.text+' '+r.part).trim();MK.rec=null;stopDic()}cStop();quiet();if(some)mkEnd();else{MK={ph:'idle'};mkRender()}}
+ else if(d.mk=='mic'){if(MK.rec)stopDic();else mkMic()}else if(d.mk=='done')mkDone();else if(d.mk=='talk'){clearInterval(MK.iv);mkTalk()}else if(d.mk=='say')exSay(MK.Q[MK.i].q);else if(d.mk=='grade')mkGrade();else if(d.mk=='sign')window.puter.auth.signIn().then(()=>{if(MK.ph=='idle')mkRender()},()=>{})};
+$('mkBox').oninput=e=>{if(e.target.id=='mkN')MK.notes=e.target.value;if(e.target.id=='mkTy')MK.typed=e.target.value};
+const mkOpen=()=>{mkRender();if(aiReady()=='claude')puterLoad().then(()=>{if(MK.ph=='idle')mkRender()},()=>{})};
+
+/* ---------- the same progress on the computer and the phone ---------- */
+/* Saved in the learner's own free Puter account. Nothing is replaced: both copies are joined, and the copy before joining is kept on this device. */
+const SYK='kalimati-v1',PREV='ielts-kalimati-prev';let syMsg='',syBusy=false;
+const big=(a,b)=>(+a||0)>=(+b||0);
+const SYJ={
+ p:(a,b)=>a.u||b.u?big(a.u,b.u)?a:b:a.b!=b.b?a.b>b.b?a:b:big(a.due,b.due)?a:b,
+ pron:(a,b)=>big(a.n,b.n)?a:b,days:(a,b)=>Math.max(+a||0,+b||0),log:(a,b)=>Math.max(+a||0,+b||0),miss:(a,b)=>Math.max(+a||0,+b||0),
+ act:(a,b)=>{const o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))o[k]=Array.isArray(a[k])&&Array.isArray(b[k])?big(a[k][0],b[k][0])?a[k]:b[k]:Array.isArray(a[k]||b[k])?a[k]||b[k]:Math.max(+a[k]||0,+b[k]||0);return o}};
+/* n = the copy used last, o = the other one */
+function syJoin(n,o){
+ const R=x=>isRecord(x)?x:{},U=(k,f)=>{const A=R(n[k]),B=R(o[k]),r={...B,...A};if(f)for(const i of Object.keys(A))if(i in B)r[i]=f(A[i],B[i]);return r},L=(k,id)=>{const s=new Set(),r=[];for(const x of [...arr(n[k]),...arr(o[k])]){const i=id(x);if(!s.has(i)){s.add(i);r.push(x)}}return r},top=(k,d)=>{const a=n[k],b=o[k];return isRecord(a)&&isRecord(b)?big(a[d],b[d])?a:b:a||b};
+ const r={...o,...n},U2=(A,B,f)=>{const q={...B,...A};for(const i of Object.keys(A))if(i in B)q[i]=f(A[i],B[i]);return q};
+ for(const k of Object.keys(SYJ))r[k]=U(k,(a,b)=>isRecord(a)==isRecord(b)?SYJ[k](a,b):a);
+ for(const k of ['spk','exs'])r[k]=U(k);r.wd=U('wd',(a,b)=>String(a||'').trim()?a:b);
+ r.custom=L('custom',x=>String(x.w).toLowerCase());r.utopics=L('utopics',x=>x.k);r.fav=L('fav',x=>x);r.fx=L('fx',x=>x.f).slice(0,80);
+ const ids=new Map(r.custom.map(w=>[String(w.w).toLowerCase(),w.id]));for(const w of arr(o.custom)){const k=ids.get(String(w.w).toLowerCase());if(k!=w.id&&r.p[w.id]){if(!r.p[k])r.p[k]=r.p[w.id];delete r.p[w.id]}}
+ r.mk=L('mk',x=>x.at).sort((a,b)=>a.at-b.at).slice(-20);r.mkL=top('mkL','at');
+ const g=R(n.gram),h=R(o.gram);r.gram={...h,...g,p:{...R(h.p),...R(g.p)},r:{...R(h.r),...R(g.r)}};
+ const e=R(n.err),f=R(o.err),X=U2(R(e.x),R(f.x),(a,b)=>Math.max(a,b));r.err={m:U2(R(e.m),R(f.m),(a,b)=>big(a.a,b.a)?a:b),x:X,n:Math.max(+e.n||0,+f.n||0)};
+ /* a mistake mastered on one device leaves the notebook on both, unless it was made again after that */
+ for(const k of Object.keys(X)){const i=k.slice(2),m=r.err.m[k];if(m&&(m.a||0)>X[k]){delete X[k];continue}delete r.err.m[k];if(k[0]=='w')delete r.miss[i];else if(k[0]=='g')r.gram.p[i]=1;else r.fx=r.fx.filter(y=>y.i!=i)}
+ const c=R(n.rd),d=R(o.rd);r.rd={r:{...R(d.r),...R(c.r)},ai:[...arr(c.ai),...arr(d.ai).filter(x=>!arr(c.ai).some(y=>y.id==x.id))].slice(0,5)};
+ const w=R(n.wr),v=R(o.wr);r.wr={...v,...w,n:Math.max(+w.n||0,+v.n||0),r:{...R(v.r),...R(w.r)}};
+ const q=R(n.gm),s=R(o.gm);r.gm={...s,...q};for(const k of Object.keys(s))if(k in q)r.gm[k]=k=='m'?Math.min(q[k],s[k]):Math.max(q[k],s[k]);
+ const tk=R(n.talk),tl=R(o.talk);if(tk.done||tl.done)r.talk={n:Math.max(+tk.n||0,+tl.n||0),done:{...R(tl.done),...R(tk.done)}};
+ const qa=R(n.quiz),qb=R(o.quiz);r.quiz=big(qa.n,qb.n)?qa:qb;if(n.dict||o.dict)r.dict=top('dict','n');
+ for(const k of ['newDay','spd','tl'])r[k]=top(k,'d');r.placement=top('placement','d')||null;
+ const D=R(n.day),E=R(o.day);r.day=D.d==E.d?{...E,...D,w:{...R(E.w),...R(D.w)},n:Math.max(+D.n||0,+E.n||0)}:big(D.d,E.d)?D:E;if(isRecord(r.day.w)&&r.day.d)r.days[r.day.d]=Math.max(+r.days[r.day.d]||0,Object.keys(r.day.w).length);
+ return r}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const pipe=async(u,S1)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S1)).arrayBuffer());
+/* the AI chat stays on its own device */
+const syPack=async o=>{const u=new TextEncoder().encode(JSON.stringify({...o,ai:{mode:''}}));return window.CompressionStream?{z:1,x:b64(await pipe(u,new CompressionStream('gzip')))}:{z:0,x:b64(u)}};
+const syOpen=async v=>{let u=Uint8Array.from(atob(v.x),c=>c.charCodeAt(0));if(v.z)u=await pipe(u,new DecompressionStream('gzip'));return readBackup(new TextDecoder().decode(u))};
+const begun=o=>Object.keys(isRecord(o.p)?o.p:{}).length,whenTxt=t=>new Date(t).toLocaleString('ar',{weekday:'long',hour:'numeric',minute:'2-digit'});
+async function syGo(){
+ if(syBusy)return;syBusy=true;syMsg='عم زامن…';syRender();
+ try{const p=await puterLoad();if(!p.auth.isSignedIn())await p.auth.signIn();
+  const v=await p.kv.get(SYK),had=begun(S);let note='هاي أول مرة، فانرفع تقدّم هالجهاز. هلّق افتح الموقع عالجهاز التاني بنفس الحساب، واضغط نفس الزر.';
+  if(v!=null){if(!isRecord(v)||typeof v.x!='string')throw{code:'badcopy'};
+   let o;try{o=await syOpen(v)}catch(e){throw{code:'badcopy'}}
+   const now=JSON.stringify(S),j=(+S.ut||0)>=(+o.ut||0)?syJoin(S,o):syJoin(o,S);j.ai=S.ai;
+   try{localStorage.setItem(PREV,now)}catch(e){throw{code:'nospace'}}
+   const prev=S;S=mergeProgress(j);if(!save(true)){S=prev;save();throw{code:'nospace'}}syncTopics();dropSession();
+   note=`تمام! التقدّم انجمع من الجهازين. كان هون ${had} ${kal(had)} وصاروا ${begun(S)}.`}
+  const k=await syPack(S);if(k.x.length>380000)throw{code:'toobig'};
+  await p.kv.set(SYK,{v:1,at:Date.now(),n:begun(S),...k});
+  S.sy=Date.now();save();let who='';try{const u=await p.auth.getUser();who=u&&u.username||''}catch(e){}
+  syMsg=note+(who?` الحساب: ${who}`:'')}
+ catch(e){const c=e&&e.code;syMsg=c=='badcopy'?'النسخة المحفوظة بالحساب ما انقرأت، فما غيّرت شي.':c=='toobig'?'تقدّمك كبير على مساحة التزامن. استعمل «نسخ احتياطي».':c=='nospace'?'ما في مساحة بالمتصفح لنحفظ. ما تغيّر شي بحسابك.':c=='auth_window_closed'?'سكّرت شباك الدخول قبل ما يخلص. جرّب كمان مرة.':c=='popup_blocked'?'المتصفح منع شباك الدخول. اسمح بالنوافذ المنبثقة وجرّب كمان مرة.':c=='load'?'ما قدرت أفتح خدمة Puter. تأكد من النت أو مانع الإعلانات.':'ما زبط التزامن. تأكد من النت وجرّب كمان مرة. تقدّمك هون ما تأثّر.'}
+ syBusy=false;syRender();if(location.hash==''||location.hash=='#home'){home();homeGram();homeToday()}}
+function syRender(){const b=$('syBox');if(!b)return;let pv=false;try{pv=!!localStorage.getItem(PREV)}catch(e){}
+ b.innerHTML=`<p class="small">سجّل دخول بنفس حساب Puter المجاني عالجهازين، واضغط «زامن» على كل جهاز. ${aS().mode=='gemini'?'هاد حساب تاني غير مفتاح Gemini.':'هو نفسه حساب Claude بقسم «اسأل AI».'}</p><button class="btn main" id="syGo"${syBusy?' disabled':''}>${syBusy?'عم زامن…':'زامن هلّق'}</button>${pv&&!syBusy?' <button class="btn" id="syUn">رجّع اللي كان قبل التزامن</button>':''}<p class="small" role="status" style="margin:10px 0 0">${esc(syMsg||(S.sy?'آخر تزامن: '+whenTxt(S.sy):''))}</p><p class="small mut" style="margin:6px 0 0">ما بينمسح شي: تقدّم الجهازين بينجمع. كلماتك وكتاباتك بينحفظوا بحسابك إنت، ومحادثات AI بتضل عالجهاز.</p>`}
+$('syBox').onclick=e=>{if(e.target.id=='syGo')syGo();if(e.target.id=='syUn'){try{const o=readBackup(localStorage.getItem(PREV));S={...o,ai:S.ai};syncTopics();dropSession();if(save(true)){localStorage.removeItem(PREV);syMsg='رجع اللي كان قبل.'}}catch(x){syMsg='ما قدرت أرجّعه.'}syRender();home();homeGram();homeToday()}};
+/* the library must be ready before the tap, or the sign-in window is blocked */
+$('syD').ontoggle=()=>{if($('syD').open){syRender();puterLoad().catch(()=>{})}};
+
 /* ---------- install as an app, and work without internet ---------- */
 let INST=null;
 const alone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -6815,24 +7321,25 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude/.
 const netBar=()=>{$('netBar').hidden=navigator.onLine!==false};addEventListener('online',netBar);addEventListener('offline',netBar);netBar();
 
 /* ---------- routing ---------- */
-const V=['home','exams','exam','cards','quiz','dict','speak','part1','talk','write','words','skills','level','grammar','gram','gtest','ask'];
+const V=['home','exams','exam','cards','quiz','dict','speak','part1','talk','write','words','skills','level','grammar','gram','gtest','ask','today','errs','week','read','games','mock'];
 // The existing hash URLs remain the entry points, including bookmarked exercises.
 const sections={
  grammar:{grammar:'القواعد',gram:'قاعدة',gtest:'تدريب',ask:'اسأل AI'},
- words:{words:'البنك',cards:'البطاقات',dict:'إملاء',quiz:'اختبار'},
- speak:{speak:'النطق',part1:'الجزء 1',talk:'الجزء 2 و3',write:'الكتابة'},
- exams:{exams:'نماذج',level:'تحديد المستوى',skills:'نصائح'}
+ words:{words:'البنك',cards:'البطاقات',dict:'إملاء',quiz:'اختبار',games:'ألعاب'},
+ speak:{speak:'النطق',mock:'مقابلة',part1:'جزء 1',talk:'جزء 2–3',write:'كتابة'},
+ exams:{exams:'نماذج',read:'قراءة',level:'المستوى',skills:'نصائح'},
+ me:{today:'خطتي',errs:'أخطائي',week:'تقرير الأسبوع'}
 };
 function updateNav(v){
  const group=v=='exam'?'exams':Object.keys(sections).find(k=>sections[k][v])||'home';
  document.querySelectorAll('#nav a').forEach(a=>{
-  const active=a.hash=='#'+group;
+  const active=a.hash=='#'+(group=='me'?'home':group);
   a.classList.toggle('on',active);
   if(active)a.setAttribute('aria-current',group==v?'page':'location');
   else a.removeAttribute('aria-current');
  });
  const sub=$('subnav');
- sub.hidden=group=='home'||group=='grammar'||v=='exam';
+ sub.classList.toggle('five',Object.keys(sections[group]||{}).length>4);sub.hidden=group=='home'||group=='grammar'||v=='exam';
  sub.innerHTML=sub.hidden?'':Object.entries(sections[group]).map(([id,label])=>
   `<a href="#${id}"${id==v?' aria-current="page"':''}>${label}</a>`).join('');
 }
@@ -6848,13 +7355,20 @@ function route(event){
  if(v!='exam'){if(REC)stopDic();if(PLAY!==null)stopAudio()}
  audioMode(v=='cards'?'playback':'auto');if(v!='cards'&&event)quiet();
  if(v!='talk')tLeave();
+ if(v!='mock')mkLeave();if(v!='games')gmLeave();if(v!='read')popClose();
  if(v=='exams')exams();
  if(v=='exam'){exRender();if(EX.k=='W'&&aiReady()=='claude')puterLoad().catch(()=>{})}
  if(v=='level')ptRender();
  if(v=='speak')spRender();
  V.forEach(x=>$('v-'+x).hidden=x!=v);
  updateNav(v);
- if(v=='home')home(),homeGram();
+ if(v=='home')home(),homeGram(),homeToday();
+ if(v=='today')todayRender();
+ if(v=='errs')errRender();
+ if(v=='week')weekRender();
+ if(v=='read')rdRender();
+ if(v=='games')gmRender();
+ if(v=='mock')mkOpen();
  if(v=='cards'){if(ended||qi>=Q.length)startSession();cards()}
  if(v=='quiz')quizSetup(),quiz();
  if(v=='words')words();
@@ -6868,7 +7382,7 @@ function route(event){
   const title=page.querySelector('h2,.exhead b,.card .word,.card .ar')||page;
   title.tabIndex=-1;title.focus({preventScroll:true});
  }
- scrollTo(0,0);if(v=='ask'&&aS().m.length)chatEnd();
+ lesBar();scrollTo(0,0);if(v=='ask'&&aS().m.length)chatEnd();
 }
 addEventListener('hashchange',route);route();
 }
