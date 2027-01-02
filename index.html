@@ -447,6 +447,8 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--pri);outline-
 @media(max-width:600px){.tband.five{gap:5px}.tband.five b{font-size:19px}.tband.five span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.mic.on{animation:none}.btn:hover{transform:none}}
 
+#muBtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}#muBtn:hover{background:var(--soft)}#muBtn.off{color:var(--red)}#muBtn:focus-visible{outline:3px solid var(--pri)}
+@media(max-width:760px){header .wrap{position:relative}#muBtn{position:absolute;inset-inline-end:10px;top:50%;margin-top:-22px}}
 /* daily lesson, notebook, report, reading, games, interview */
 .htoday{background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,30px);margin-bottom:16px}
 .htoday h2{color:var(--pri);margin:0 0 8px}.htoday .go{width:100%;margin-top:4px}
@@ -494,6 +496,7 @@ button.gback{min-height:var(--tap);text-decoration:none}
 <a href="#speak"><svg class="sym" aria-hidden="true"><use href="#iMic"/></svg>احكي واكتب</a>
 <a href="#exams"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6M22 9v7"/></svg>امتحانات</a>
 </nav>
+<button id="muBtn" type="button" aria-label="كتم الصوت"></button>
 </div></header>
 
 <p id="netBar" role="status" hidden>ما في نت. الكلمات والقواعد والكتابة شغالين، بس المايك والـ AI والبحث بدهم نت.</p>
@@ -4951,12 +4954,19 @@ const ttsChunks=t=>{const out=[];let cur='';for(const p of String(t).split(/(?<=
 const gbOnline=(t,sl)=>new Promise((ok,no)=>{const P=ttsChunks(t);let first=true;const one=i=>{try{const a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB'+(sl?'&ttsspeed=0.4':'')+'&q='+encodeURIComponent(P[i]));GA=a;let done=false;const fail=()=>{if(!done){done=true;if(first){first=false;no()}}};a.onerror=fail;a.onended=()=>{if(GA===a&&i+1<P.length)one(i+1)};setTimeout(()=>{if(a.readyState<2)fail()},6000);a.play().then(()=>{done=true;if(first){first=false;ok()}},fail)}catch(e){if(first){first=false;no(e)}}};if(!P.length)return ok();one(0)});
 const viaTTS=(t,a,sl)=>{if(!TTS)return synth(t,a,sl);Promise.resolve().then(()=>TTS.speak(t,{language:accLang(a),voice:a=='us'?'rounded':'airy',rate:sl?.7:.9})).catch(e=>{if(!e||e.code!='busy')synth(t,a,sl)})};
 let sayN=0;
+/* silent mode: nothing is spoken and no sounds play. Kept on this device only, so it is not part of S */
+const MUK='ielts-kalimati-mute';let MUTE=false;try{MUTE=localStorage.getItem(MUK)=='1'}catch(e){}
+const muted=()=>{if(MUTE)toast('الصوت مكتوم. شغّله من الزر اللي فوق.');return MUTE};
+const muDraw=()=>{const b=$('muBtn');b.innerHTML=`<svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="${MUTE?'m17 9.500 5 5m0-5-5 5':'M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12'}"/></svg>`;b.classList.toggle('off',MUTE);b.setAttribute('aria-pressed',MUTE);b.title=MUTE?'شغّل الصوت':'اكتم الصوت'};
+$('muBtn').onclick=()=>{MUTE=!MUTE;try{MUTE?localStorage.setItem(MUK,'1'):localStorage.removeItem(MUK)}catch(e){}
+ if(MUTE){quiet();for(const a of Object.values(TONE))a.pause();if(PLAY!==null){stopAudio();if(location.hash=='#exam')exRender()}}muDraw();toast(MUTE?'انكتم كل الصوت':'رجع الصوت')};
+muDraw();
 const quiet=()=>{sayN++;const h=hush();if(GA){try{GA.pause()}catch(e){}GA=null}return h};
-const speak=(t,a,sl)=>{a=a||S.acc||'gb';const cut=quiet();
+const speak=(t,a,sl)=>{if(MUTE)return;a=a||S.acc||'gb';const cut=quiet();
  if(a=='gb'&&!hasGB())return gbOnline(t,sl).catch(()=>{if(GA){try{GA.pause()}catch(e){}GA=null}viaTTS(t,a,sl)});
  if(pickVoice(a)||!TTS){if(cut)utT=setTimeout(()=>synth(t,a,sl),90);else synth(t,a,sl);return}viaTTS(t,a,sl)};
 /* a card's word: British, then American */
-const sayBoth=t=>{const cut=quiet(),n=sayN,both=()=>synthAll([[t,'gb'],[t,'us']]);
+const sayBoth=t=>{if(MUTE)return;const cut=quiet(),n=sayN,both=()=>synthAll([[t,'gb'],[t,'us']]);
  if(hasGB()){if(cut)utT=setTimeout(both,90);else both();return}
  gbOnline(t).then(()=>new Promise(r=>{const g=GA;if(!g||g.ended)return r();g.addEventListener('ended',r,{once:true});setTimeout(r,4000)})).then(()=>{if(n==sayN)synth(t,'us')},()=>{if(n==sayN)both()})};
 /* right / wrong sounds */
@@ -4966,12 +4976,12 @@ const toneURL=notes=>{const R=22050,n=Math.round(R*.5),b=new DataView(new ArrayB
  for(let k=0;k<n;k++){let y=0;for(const [f,d,len,vol] of notes){const t=k/R-d;if(t>=0&&t<len)y+=vol*Math.min(1,t/.015)*Math.pow(1-t/len,2)*(Math.sin(6.2832*f*t)+.25*Math.sin(12.5664*f*t))}b.setInt16(44+k*2,Math.max(-1,Math.min(1,y))*32767,true)}
  return URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}))};
 const TONE={};
-const chime=ok=>{try{const k=ok?'ok':'no',a=TONE[k]||(TONE[k]=new Audio(toneURL(ok?[[660,0,.2,.45],[990,.13,.36,.45]]:[[247,0,.2,.6],[185,.17,.33,.6]])));a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
+const chime=ok=>{if(MUTE)return;try{const k=ok?'ok':'no',a=TONE[k]||(TONE[k]=new Audio(toneURL(ok?[[660,0,.2,.45],[990,.13,.36,.45]]:[[247,0,.2,.6],[185,.17,.33,.6]])));a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
 /* iPhone only allows sound that starts inside a tap: open it on the first one */
 addEventListener('click',()=>{if(!isIOS()||UT.length)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;UT=[u];speechSynthesis.speak(u)}catch(e){}},{once:true});
 const spkBtn=w=>`<button class="spk" data-say="${esc(w)}" aria-label="استمع للنطق">${SPK}</button>`;
 const sayBtns=w=>`<span class="say2">${['gb','us'].map(a=>`<button class="spk sa" data-say="${esc(w)}" data-acc="${a}" aria-label="${a=='gb'?'النطق البريطاني':'النطق الأمريكي'}" title="${a=='gb'?'نطق بريطاني':'نطق أمريكي'}">${SPK}<b>${a=='gb'?'UK':'US'}</b></button>`).join('')}</span>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();if(b.dataset.acc&&S.acc!=b.dataset.acc){S.acc=b.dataset.acc;save()}speak(b.dataset.say,b.dataset.acc,!!b.dataset.slow)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();if(muted())return;if(b.dataset.acc&&S.acc!=b.dataset.acc){S.acc=b.dataset.acc;save()}speak(b.dataset.say,b.dataset.acc,!!b.dataset.slow)}},true);
 const SPC=['core','hard','fav','slang','mine'];
 const topicOpts=(sel,L)=>{const ok=T.filter(t=>t.k==sel||((t.k!='mine'||S.custom.some(w=>w.t=='mine'))&&(t.k!='fav'||FAV().length)&&(t.k!='hard'||hardN())&&(!L||pool(t.k,L).length))),
   opt=t=>`<option value="${t.k}"${t.k==sel?' selected':''}>${esc(t.ar)}${L?` (${pool(t.k,L).length})`:''}</option>`,own=t=>S.utopics.some(u=>u.k==t.k),
@@ -5741,7 +5751,7 @@ const PHR=`<details class="tphr"><summary>عبارات بتساعدك ترتّب
 let TK={id:null,ph:'idle',sug:[],p3:{}},ADVM=null;
 const TALK=()=>(S.talk=S.talk&&typeof S.talk=='object'&&S.talk.done?S.talk:{n:0,done:{}});
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const beep=()=>{try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.3);setTimeout(()=>a.close(),600)}catch(e){}};
+const beep=()=>{if(MUTE)return;try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.3);setTimeout(()=>a.close(),600)}catch(e){}};
 function tOpts(){const D=TALK().done;$('tCard').innerHTML=Object.keys(CUEC).map(c=>`<optgroup label="${CUEC[c]}">${CUE.filter(x=>x.c==c).map(x=>`<option value="${x.id}"${x.id===TK.id?' selected':''}>${D[x.id]?'✓ ':''}${esc(x.ti.replace(/^Describe /,''))}</option>`).join('')}</optgroup>`).join('')}
 function tSetup(){tOpts();if(TK.id==null)tPick(S.talkLast!=null&&CUE[S.talkLast]?S.talkLast:Math.floor(Math.random()*CUE.length));else tRender()}
 function tPick(id){if(TK.rec)stopDic();clearInterval(TK.iv);const c=CUE[id]||CUE[0];
@@ -5867,7 +5877,7 @@ function dNew(play){
  if(!P.length){DQ=null;$('dBox').innerHTML='<p class="mut">ما في جمل بهالموضوع والمستوى. اختار موضوع أو مستوى تاني.</p>';return}
  let w;for(let k=0;k<5;k++){w=P[Math.floor(Math.random()*P.length)];if(!DQ||w.id!=DQ.w.id)break}
  DQ={w,text:w.e.replace(/[{}]/g,''),typed:'',res:null};dRender();if(play)dPlay(false)}
-const dPlay=sl=>{if(DQ)speak(DQ.text,$('dAcc').value,sl)};
+const dPlay=sl=>{if(DQ&&!muted())speak(DQ.text,$('dAcc').value,sl)};
 function dRender(){
  const st=S.dict||{n:0,ok:0,tot:0},q=DQ,box=$('dBox');if(!q)return;const nW=dRef(q.w.e).length;
  let o=`<p class="small mut">${st.n?`كتبت ${st.n==1?'جملة وحدة':st.n==2?'جملتين':st.n<=10?st.n+' جمل':st.n+' جملة'} لحدّ هلّق · دقّتك ${Math.round(st.ok/Math.max(1,st.tot)*100)}%`:'اضغط «اسمع» واكتب الجملة. ما بنحسب الحروف الكبيرة والفواصل.'}</p>
@@ -6371,7 +6381,7 @@ function exTimer(){const el=$('exTime');if(!el||!EX)return;if(!EX.end){el.textCo
 function stopAudio(){try{if(TTS)TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}PLAY=null}
 function playPart(i){
  if(PLAY===i){stopAudio();exRender();return}
- stopAudio();const p=EX.t.L[i];PLAY=i;EX.plays=EX.plays||{};EX.plays[i]=(EX.plays[i]||0)+1;exRender();
+ if(muted())return;stopAudio();const p=EX.t.L[i];PLAY=i;EX.plays=EX.plays||{};EX.plays[i]=(EX.plays[i]||0)+1;exRender();
  const done=()=>{if(PLAY===i){PLAY=null;if(location.hash=='#exam')exRender()}};
  if(TTS){Promise.resolve().then(()=>TTS.speak(p.lines.map(([v,t])=>({text:t,voice:VOICE[v],language:'en'})))).then(done,e=>{if(PLAY===i)fallbackPlay(p,done)})}
  else fallbackPlay(p,done);
@@ -7179,8 +7189,8 @@ const mkLog=()=>arr(S.mk).filter(isRecord);
 const mkAuto=()=>!!DIC&&!mobile&&!isIOS();
 const canAI=()=>{const m=aiReady();return m=='gemini'||m=='claude'&&!!(window.puter&&window.puter.auth&&window.puter.auth.isSignedIn())};
 /* says a sentence and resolves when it ends; never hangs if the device has no voice */
-const exSay=t=>new Promise(r=>{let d=false;const end=()=>{if(!d){d=true;clearTimeout(h);r()}},h=setTimeout(end,3500+wc(t)*650),a=S.acc||'gb';quiet();
- const sy=()=>{if(d)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=accLang(a);const v=pickVoice(a);if(v)u.voice=v;u.rate=.9;u.onend=u.onerror=end;UT=[u];speechSynthesis.speak(u)}catch(e){end()}};
+const exSay=t=>new Promise(r=>{let d=false;const end=()=>{if(!d){d=true;clearTimeout(h);r()}},h=setTimeout(end,MUTE?1200:3500+wc(t)*650),a=S.acc||'gb';quiet();if(MUTE)return;
+ const sy=()=>{if(d)return;if(MUTE)return end();try{const u=new SpeechSynthesisUtterance(t);u.lang=accLang(a);const v=pickVoice(a);if(v)u.voice=v;u.rate=.9;u.onend=u.onerror=end;UT=[u];speechSynthesis.speak(u)}catch(e){end()}};
  if(a=='gb'&&!hasGB())gbOnline(t).then(()=>{const g=GA;if(!g||g.ended)end();else g.addEventListener('ended',end,{once:true})},sy);else setTimeout(sy,100)});
 function mkStart(m){
  mkRun++;const M=MKM[m],ts=shuffle(PQ.slice()).slice(0,M.p1[0]),c=CUE[Math.floor(Math.random()*CUE.length)];
@@ -7249,7 +7259,7 @@ function mkRender(){
  box.innerHTML=head+b}
 $('mkBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.ms)mkStart(d.ms);else if(d.mk=='quit'){const some=MK.Q.slice(0,MK.i+1).some(x=>x.a);mkRun++;clearInterval(MK.iv);clearInterval(MK.sil);if(MK.rec){const r=MK.rec,it=MK.Q[MK.i];it.a=((it.a||'')+' '+r.text+' '+r.part).trim();MK.rec=null;stopDic()}cStop();quiet();if(some)mkEnd();else{MK={ph:'idle'};mkRender()}}
- else if(d.mk=='mic'){if(MK.rec)stopDic();else mkMic()}else if(d.mk=='done')mkDone();else if(d.mk=='talk'){clearInterval(MK.iv);mkTalk()}else if(d.mk=='say')exSay(MK.Q[MK.i].q);else if(d.mk=='grade')mkGrade();else if(d.mk=='sign')window.puter.auth.signIn().then(()=>{if(MK.ph=='idle')mkRender()},()=>{})};
+ else if(d.mk=='mic'){if(MK.rec)stopDic();else mkMic()}else if(d.mk=='done')mkDone();else if(d.mk=='talk'){clearInterval(MK.iv);mkTalk()}else if(d.mk=='say'){if(!muted())exSay(MK.Q[MK.i].q)}else if(d.mk=='grade')mkGrade();else if(d.mk=='sign')window.puter.auth.signIn().then(()=>{if(MK.ph=='idle')mkRender()},()=>{})};
 $('mkBox').oninput=e=>{if(e.target.id=='mkN')MK.notes=e.target.value;if(e.target.id=='mkTy')MK.typed=e.target.value};
 const mkOpen=()=>{mkRender();if(aiReady()=='claude')puterLoad().then(()=>{if(MK.ph=='idle')mkRender()},()=>{})};
 
